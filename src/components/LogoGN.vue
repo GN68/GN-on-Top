@@ -7,9 +7,13 @@ const isHovered = ref(false);
   <RouterLink to="/" class="custom-link">
     <div class="logo-title" @mouseenter="isHovered = true" @mouseleave="isHovered = false">
       <img src="@/assets/icon.webp" alt="🎩" class="logo" />
-      <div class="labels">
-        <span class="primary">GN</span>
-      <span class="secondary">ANIMATES</span>
+      <div class="row">
+        <div class="labels">
+          <span class="primary">GN</span>
+          <span class="separator">.</span>
+          <span class="secondary">ANIMATES</span>
+        </div>
+        <span class="subtitle">GNON.TOP // 018</span>
       </div>
     </div>
   </RouterLink>
@@ -43,17 +47,37 @@ const isHovered = ref(false);
   padding: 0;
 }
 
-.labels {
-  font-size: 20pt;
-  font-family: "Oswald", sans-serif;
-  word-spacing: -0.8rem;
+.row {
+  margin-top: 0.4rem;
+  line-height: 11pt;
 }
+
+.subtitle {
+  margin-left: 0.2rem;
+  font-size: 9pt;
+  color: var(--light-gray);
+}
+
+.labels {
+  font-size: 16pt;
+  font-weight: 900;
+  font-family: "Oswald", sans-serif;
+
+}
+
 
 .primary {
   color: var(--light-green);
-}
-.secondary {
-  
+  font-style: oblique 8deg;
 }
 
+.separator {
+  font-size: 14pt;
+  font-weight: 500;
+  font-style: oblique 10deg;
+  color: var(--light-gray);
+}
+
+
+.secondary {}
 </style>
