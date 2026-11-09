@@ -122,7 +122,7 @@ const sampleMarkdown = `
 ## Markdown Header 2
 ### Markdown Header 3
 
-This is a regular paragraph featuring **bold green text**, *italic text*, and ~~strikethrough~~. Here is a [link to about](/about) and inline \`code pill\`.
+This is a regular paragraph featuring **bold green text**, *italic text*, and ~~strikethrough~~. [link to about](/about) and inline \`code pill\`.
 
 > Blockquote with left border accent and indentation.
 
