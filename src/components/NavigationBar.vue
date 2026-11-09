@@ -5,10 +5,9 @@
     <ContentPanel class="separator">
       <LogoGN />
       <div class="nav-links">
-        <RouterLink to="/about" class="link">About</RouterLink>
         <RouterLink to="/" class="link">Home</RouterLink>
-        <RouterLink to="/library" class="link">Library</RouterLink>
-        <button @click="toggleMusic">{{ isPlaying ? '♫+' : '♫×' }}</button>
+        <RouterLink to="/about" class="link">About</RouterLink>
+        <RouterLink to="/archives" class="link">Archives</RouterLink>
       </div>
     </ContentPanel>
   </div>
@@ -46,15 +45,18 @@ function toggleMusic() {
 
 
 .separator {
+padding-left: 1rem;
+padding-right: 2rem;
   justify-content: space-between;
 }
 
-button,.nav-links {
+.nav-links {
   width: fit-content;
-  height: 100%;
-  border-radius: 0;
-  background: var(--darker-gray);
-  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.196);
+  margin-left: 1rem;
+  transform:skewX(-10deg);
+  height: calc(100% - 0.5rem);
+  border-radius: 0.5rem !important;
+  background: rgba(12, 15, 20, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: row;
@@ -78,7 +80,8 @@ button,.nav-links {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
   z-index: 100;
-  background-color: var(--darker-gray);
+  background-color: rgba(12, 15, 20, 0.85);
+  backdrop-filter: blur(8px);
 }
 
 
@@ -86,21 +89,23 @@ div.content {
   margin-top: var(--nav-height);
 }
 
-.link {
+button,.link {
   box-sizing: border-box;
   position: relative;
   color: var(--clr-text);
   padding-left: 1rem;
   padding-right: 1rem;
-  width: 6rem;
+  min-width: 6rem;
   background-color: transparent;
   justify-content: center;
   height: 100%;
   display: flex;
   align-items: center;
+  font-weight: 900;
 }
 
 .link.router-link-active {
+  border-radius: 0.5rem;
   background-image: linear-gradient(var(--green), var(--light-green));
   color: black;
   animation: buttonPress 0.1s;
