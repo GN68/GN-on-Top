@@ -2,6 +2,7 @@
 import { shallowRef, ref } from 'vue'
 import ContentPanel from '@/components/ContentPanel.vue'
 import ButtonSecondary from '@/components/buttons/ButtonSecondary.vue'
+import MarkdownPage from '@/components/MarkdownPage.vue'
 import { Icon } from '@iconify/vue'
 
 import BackgroundAgent from '@/components/backgrounds/BackgroundAgent.vue'
@@ -28,7 +29,7 @@ const backgrounds = [
 
 const activeBg = shallowRef(backgrounds[0])
 const sampleInput = ref('GNUI Design System v2.0')
-const sampleTextarea = ref('Multi-line forum text input. Click here or type to verify zero layout shifting!')
+const sampleTextarea = ref('Multi-line forum text input test.')
 const activeChip = ref('godot')
 const copiedVar = ref<string | null>(null)
 
@@ -42,14 +43,13 @@ function copyColorVar(varName: string) {
   }, 1800)
 }
 
-// Complete Endesga-64 Color Palette from src/assets/colors.css
 const colorGroups = [
   {
-    name: 'GREENS (Primary Accent & Nature)',
+    name: 'GREENS',
     colors: [
-      { var: '--gn-green', hex: '#a2fa00', name: 'GN Green (Brand)' },
+      { var: '--gn-green', hex: '#a2fa00', name: 'GN Green' },
       { var: '--lighter-green', hex: '#d3fc7e', name: 'Lighter Green' },
-      { var: '--light-green', hex: '#99e65f', name: 'Light Green (Primary)' },
+      { var: '--light-green', hex: '#99e65f', name: 'Light Green' },
       { var: '--green', hex: '#5ac54f', name: 'Green' },
       { var: '--dark-green', hex: '#33984b', name: 'Dark Green' },
       { var: '--darker-green', hex: '#1e6f50', name: 'Darker Green' },
@@ -57,7 +57,7 @@ const colorGroups = [
     ],
   },
   {
-    name: 'YELLOWS & ORANGES (Warnings, Hazards & Highlights)',
+    name: 'YELLOWS & ORANGES',
     colors: [
       { var: '--light-yellow', hex: '#ffeb57', name: 'Light Yellow' },
       { var: '--yellow', hex: '#ffc825', name: 'Yellow' },
@@ -70,7 +70,7 @@ const colorGroups = [
     ],
   },
   {
-    name: 'REDS (Danger, Errors & Critical Status)',
+    name: 'REDS',
     colors: [
       { var: '--lighter-red', hex: '#f68187', name: 'Lighter Red' },
       { var: '--light-red', hex: '#f5555d', name: 'Light Red' },
@@ -81,7 +81,7 @@ const colorGroups = [
     ],
   },
   {
-    name: 'BLUES (Tech, Cyan & Digital Accents)',
+    name: 'BLUES',
     colors: [
       { var: '--lighter-blue', hex: '#94fdff', name: 'Lighter Blue' },
       { var: '--light-blue', hex: '#0cf1ff', name: 'Light Blue' },
@@ -92,10 +92,10 @@ const colorGroups = [
     ],
   },
   {
-    name: 'BLUE-GRAYS (Dimmed Text & Slate Layers)',
+    name: 'BLUE-GRAYS',
     colors: [
-      { var: '--lighter-blue-gray', hex: '#c7cfdd', name: 'Lighter Blue-Gray (Main Text)' },
-      { var: '--light-blue-gray', hex: '#92a1b9', name: 'Light Blue-Gray (Secondary)' },
+      { var: '--lighter-blue-gray', hex: '#c7cfdd', name: 'Lighter Blue-Gray' },
+      { var: '--light-blue-gray', hex: '#92a1b9', name: 'Light Blue-Gray' },
       { var: '--blue-gray', hex: '#424c6e', name: 'Blue-Gray' },
       { var: '--dark-blue-gray', hex: '#2a2f4e', name: 'Dark Blue-Gray' },
       { var: '--darker-blue-gray', hex: '#1a1932', name: 'Darker Blue-Gray' },
@@ -103,7 +103,7 @@ const colorGroups = [
     ],
   },
   {
-    name: 'GRAYS & NEUTRALS (Canvas, Surfaces & Borders)',
+    name: 'GRAYS & NEUTRALS',
     colors: [
       { var: '--white', hex: '#ffffff', name: 'White' },
       { var: '--bright-gray', hex: '#b4b4b4', name: 'Bright Gray' },
@@ -111,11 +111,38 @@ const colorGroups = [
       { var: '--light-gray', hex: '#5d5d5d', name: 'Light Gray' },
       { var: '--gray', hex: '#3d3d3d', name: 'Gray' },
       { var: '--dark-gray', hex: '#272727', name: 'Dark Gray' },
-      { var: '--darker-gray', hex: '#0c0d10', name: 'Darker Gray (Canvas)' },
+      { var: '--darker-gray', hex: '#0c0d10', name: 'Darker Gray' },
       { var: '--black', hex: '#000000', name: 'Black' },
     ],
   },
 ]
+
+const sampleMarkdown = `
+# Markdown Header 1
+## Markdown Header 2
+### Markdown Header 3
+
+This is a regular paragraph featuring **bold green text**, *italic text*, and ~~strikethrough~~. [link to about](/about) and inline \`code pill\`.
+
+> Blockquote with left border accent and indentation.
+
+- Bullet point item A
+- Bullet point item B with **bold accent**
+- Bullet point item C
+
+1. Numbered item 01
+2. Numbered item 02
+3. Numbered item 03
+
+\`\`\`lua
+-- Lua code highlighting test
+function onInit()
+    local name = "GN"
+    print("Welcome " .. name)
+    return true
+end
+\`\`\`
+`
 </script>
 
 <template>
@@ -128,9 +155,6 @@ const colorGroups = [
       <div class="page-title-wrap">
         <div class="page-tag">// DESIGN SYSTEM & STYLE STANDARDS</div>
         <h1 class="page-title">UI STANDARDS SHOWCASE</h1>
-        <p class="page-subtitle">
-          Unified style standard CSS preview with blue-ish dark gray surfaces, thick monospaced titles, and brutalist cards.
-        </p>
       </div>
 
       <!-- 00. Background Switcher -->
@@ -138,14 +162,9 @@ const colorGroups = [
         <div class="gn-section-head">
           <div class="gn-head-left">
             <span class="gn-head-num">// 00</span>
-            <h2 class="gn-head-title">CANVAS BACKGROUND PRESETS</h2>
+            <h2 class="gn-head-title">CANVAS BACKGROUNDS</h2>
           </div>
-          <span class="gn-head-badge">9 PRESETS</span>
         </div>
-
-        <p class="gn-body">
-          Toggle backgrounds to check contrast, buttons, borders, and typography:
-        </p>
 
         <div class="bg-switcher">
           <button
@@ -163,24 +182,18 @@ const colorGroups = [
         </div>
       </section>
 
-      <!-- 01. ALL CSS COLOR PALETTES (src/assets/colors.css) -->
+      <!-- 01. ALL CSS COLOR PALETTES -->
       <section class="gn-section-box">
         <div class="gn-section-head">
           <div class="gn-head-left">
             <span class="gn-head-num">// 01</span>
-            <h2 class="gn-head-title">COMPLETE CSS COLOR PALETTE</h2>
+            <h2 class="gn-head-title">COLOR PALETTE</h2>
           </div>
-          <span class="gn-head-badge">41 VARIABLES · ENDESGA-64</span>
         </div>
-
-        <p class="gn-body">
-          Every single CSS color from <code class="gn-code">src/assets/colors.css</code> rendered live via <code class="gn-code">var(--name)</code>. Click any swatch to copy its code:
-        </p>
 
         <div v-for="group in colorGroups" :key="group.name" class="color-group-block">
           <div class="group-header">
             <span class="group-title">// {{ group.name }}</span>
-            <span class="group-count">{{ group.colors.length }} SHADES</span>
           </div>
 
           <div class="swatches-grid">
@@ -216,12 +229,10 @@ const colorGroups = [
             <span class="gn-head-num">// 02</span>
             <h2 class="gn-head-title">TYPOGRAPHY HIERARCHY</h2>
           </div>
-          <span class="gn-head-badge">SPACE MONO · OSWALD</span>
         </div>
 
-        <!-- Display Hero matching LogoGN.vue -->
+        <!-- Display Hero -->
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 02.A DISPLAY HERO (Consistent with LogoGN.vue)</div>
           <div class="hero-logo-box">
             <div class="gn-hero-logo">
               <img src="@/assets/icon.webp" alt="🎩" class="gn-hero-icon" />
@@ -237,9 +248,8 @@ const colorGroups = [
           </div>
         </div>
 
-        <!-- Section Headings with Thick Monospaced Font -->
+        <!-- Section Headings -->
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 02.B THICK MONOSPACED HEADINGS (Space Mono / JetBrains Mono)</div>
           <div class="headings-stack">
             <div class="heading-row">
               <span class="type-pill">H1 · 1.95rem</span>
@@ -262,7 +272,6 @@ const colorGroups = [
 
         <!-- Technical Metadata -->
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 02.C TECHNICAL METADATA (JetBrains Mono)</div>
           <div class="gn-meta">
             <span class="slash">///</span>
             <span>FILIPINO</span>
@@ -277,12 +286,11 @@ const colorGroups = [
 
         <!-- Body & Paragraphs -->
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 02.D BODY & PARAGRAPHS (Inter - Dimmed Off-White)</div>
           <p class="gn-lead">
-            Lead paragraph style with <strong class="gn-hl">green highlight</strong> emphasis and balanced contrast.
+            Lead paragraph style with <strong class="gn-hl">green highlight text</strong> and <code class="gn-code">inline-code-pill</code>.
           </p>
           <p class="gn-body">
-            Standard paragraph text is dimmed to <code class="gn-code">#c7cfdd</code> (<code class="gn-code">--text-primary</code>) and secondary copy to <code class="gn-code">#8e9bb0</code> to eliminate glare against deep dark canvases.
+            Standard paragraph text sitting comfortably against deep dark surfaces.
           </p>
         </div>
       </section>
@@ -292,20 +300,11 @@ const colorGroups = [
         <div class="gn-section-head">
           <div class="gn-head-left">
             <span class="gn-head-num">// 03</span>
-            <h2 class="gn-head-title">CONTAINERS & BRUTALIST CARDS</h2>
+            <h2 class="gn-head-title">CONTAINERS & CARDS</h2>
           </div>
-          <span class="gn-head-badge">BAUHAUS POSTER STYLE</span>
         </div>
 
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 03.A SECTION BOX CONTAINER (.gn-section-box)</div>
-          <p class="gn-body">
-            Blue-ish dark gray surface (<code class="gn-code">rgba(12, 15, 20, 0.92)</code>) with diagonal pinstripes hatching, top green micro-accent bar, and backdrop blur.
-          </p>
-        </div>
-
-        <div class="demo-subgroup">
-          <div class="subgroup-label">// 03.B COMPACT BRUTALIST ARSENAL CARDS (.gn-card)</div>
           <div class="cards-preview-grid">
             <!-- Blender 3D -->
             <a href="https://www.blender.org/" target="_blank" rel="noopener noreferrer" class="gn-card">
@@ -390,7 +389,6 @@ const colorGroups = [
         </div>
 
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 03.C CALLOUT BANNER (.gn-callout)</div>
           <div class="gn-callout">
             <div class="gn-callout-icon">
               <Icon icon="simple-icons:sketchfab" width="26" />
@@ -412,21 +410,16 @@ const colorGroups = [
         </div>
       </section>
 
-      <!-- 04. Buttons & Interactive Controls (Blue-ish Dark Gray) -->
+      <!-- 04. Buttons & Interactive Controls -->
       <section class="gn-section-box">
         <div class="gn-section-head">
           <div class="gn-head-left">
             <span class="gn-head-num">// 04</span>
-            <h2 class="gn-head-title">BUTTONS & INTERACTIVE CONTROLS</h2>
+            <h2 class="gn-head-title">BUTTONS & CONTROLS</h2>
           </div>
-          <span class="gn-head-badge">BLUE-ISH DARK GRAY</span>
         </div>
 
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 04.A PRIMARY ACTION BUTTONS (.gn-btn) - ARCADE GLITCH HOVER</div>
-          <p class="gn-body">
-            All buttons use the standardized blue-ish dark gray (<code class="gn-code">rgba(12, 15, 20, 0.88)</code>) with the terminal flash glitch hover effect:
-          </p>
           <div class="btn-demo-row">
             <button class="gn-btn">
               <span class="btn-title-row">
@@ -454,7 +447,6 @@ const colorGroups = [
         </div>
 
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 04.B SECONDARY LINK BUTTONS (ButtonSecondary with Hazard Corners)</div>
           <div class="secondary-btn-stack">
             <ButtonSecondary
               icon="simple-icons:github"
@@ -470,7 +462,6 @@ const colorGroups = [
         </div>
 
         <div class="demo-subgroup">
-          <div class="subgroup-label">// 04.C CHIP & GHOST BUTTONS</div>
           <div class="chips-demo-row">
             <button
               v-for="chip in ['godot', 'blender', 'blockbench', 'inkscape', 'aseprite']"
@@ -490,35 +481,38 @@ const colorGroups = [
         </div>
       </section>
 
-      <!-- 05. Themed Form Inputs (Zero Shift On Focus) -->
+      <!-- 05. Themed Form Inputs -->
       <section class="gn-section-box">
         <div class="gn-section-head">
           <div class="gn-head-left">
             <span class="gn-head-num">// 05</span>
-            <h2 class="gn-head-title">FORM INPUTS & FORUM TEXTAREA</h2>
-          </div>
-          <span class="gn-head-badge">ZERO LAYOUT SHIFT</span>
-        </div>
-
-        <div class="demo-subgroup">
-          <div class="subgroup-label">// 05.A SINGLE LINE INPUT (.gn-input)</div>
-          <div class="forms-demo-stack">
-            <div class="input-wrap">
-              <label class="input-label">// SYSTEM INPUT</label>
-              <input v-model="sampleInput" type="text" class="gn-input" />
-            </div>
+            <h2 class="gn-head-title">FORM INPUTS</h2>
           </div>
         </div>
 
-        <div class="demo-subgroup">
-          <div class="subgroup-label">// 05.B MULTI-LINE TEXTAREA (Fixed 1px border - no layout shifting)</div>
-          <div class="forms-demo-stack">
-            <div class="input-wrap">
-              <label class="input-label">// FORUM / COMMENT TEXTAREA</label>
-              <textarea v-model="sampleTextarea" rows="3" class="gn-input"></textarea>
-            </div>
+        <div class="forms-demo-stack">
+          <div class="input-wrap">
+            <label class="input-label">// SYSTEM INPUT</label>
+            <input v-model="sampleInput" type="text" class="gn-input" />
+          </div>
+
+          <div class="input-wrap">
+            <label class="input-label">// MULTI-LINE TEXTAREA</label>
+            <textarea v-model="sampleTextarea" rows="3" class="gn-input"></textarea>
           </div>
         </div>
+      </section>
+
+      <!-- 06. Markdown Test (Straight to the point) -->
+      <section class="gn-section-box">
+        <div class="gn-section-head">
+          <div class="gn-head-left">
+            <span class="gn-head-num">// 06</span>
+            <h2 class="gn-head-title">MARKDOWN TEST</h2>
+          </div>
+        </div>
+
+        <MarkdownPage :content="sampleMarkdown" />
       </section>
     </ContentPanel>
   </div>
@@ -563,54 +557,40 @@ const colorGroups = [
   letter-spacing: -0.01em;
 }
 
-.page-subtitle {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
-}
-
 /* Background Switcher */
 .bg-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.75rem;
 }
 
 /* Color Palette Display */
 .color-group-block {
-  margin-top: 1.25rem;
-  padding-top: 0.95rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border-divider);
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.5rem;
+}
+
+.color-group-block:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .group-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
 
 .group-title {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-accent);
   letter-spacing: 0.05em;
-}
-
-.group-count {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  background: rgba(146, 161, 185, 0.08);
-  border: 1px solid var(--border-subtle);
-  padding: 0.1rem 0.4rem;
-  border-radius: 2px;
 }
 
 .swatches-grid {
@@ -706,31 +686,29 @@ const colorGroups = [
 
 /* Demo Subgroups */
 .demo-subgroup {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border-divider);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
 
-.subgroup-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-accent);
-  letter-spacing: 0.06em;
+.demo-subgroup:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .hero-logo-box {
-  padding: 0.75rem 0;
+  padding: 0.5rem 0;
 }
 
 /* Headings Stack */
 .headings-stack {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .heading-row {
