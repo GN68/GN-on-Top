@@ -9,32 +9,43 @@ import WidgetsView from '@/views/WidgetsView.vue'
 import BackgroundGrid from '@/components/backgrounds/BackgroundGrid.vue'
 import BackgroundWidgets from '@/components/backgrounds/backgroundWidgets.vue'
 import BackgroundAbout from '@/components/backgrounds/backgroundAbout.vue'
+import BackgroundAgent from '@/components/backgrounds/BackgroundAgent.vue'
+import BackgroundHollow from '@/components/backgrounds/BackgroundHollow.vue'
+import BackgroundCorrupted from '@/components/backgrounds/BackgroundCorrupted.vue'
+import BackgroundBauhaus from '@/components/backgrounds/BackgroundBauhaus.vue'
+import BackgroundMissing from '@/components/backgrounds/BackgroundMissing.vue'
 
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'home',
     component: HomeView,
+    meta: {
+      background: BackgroundHollow
+    },
   },
   {
     path: '/about',
     name: 'about',
     component: () => import('../views/AboutView.vue'),
      meta: {
-      background: BackgroundAbout
+      background: BackgroundAgent
     },
   },
   {
     path: '/vent',
     name: 'vent',
     component: () => import('../views/KebabView.vue'),
+    meta: {
+      background: BackgroundCorrupted
+    },
   },
   {
-    path: '/library',
-    name: 'library',
+    path: '/archives',
+    name: 'archives',
     component: GalleryView,
     meta: {
-      background: BackgroundGrid
+      background: BackgroundAgent
     },
   },
   {
@@ -67,7 +78,14 @@ const routes: RouteRecordRaw[] = [
     name: 'script',
     component: DownloadView
   },
-  { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFoundView }, // last resort fallback 404
+  { 
+    path: '/:pathMatch(.*)*', 
+    name: 'NotFound', 
+    component: NotFoundView,
+    meta: {
+      background: BackgroundMissing
+    }
+  }, // last resort fallback 404
 ]
 
 const router = createRouter({

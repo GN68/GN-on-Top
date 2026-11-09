@@ -51,11 +51,8 @@ import TextRandom from '@/components/TextRandom.vue';
         ]'></TextRandom>
         <div class="socials">
           <ButtonSecondary class="social" icon="material-symbols:chat-info" title="About" to="/about" />
-          <ButtonSecondary class="social" icon="wordpress:gallery" title="Gallery" to="/gallery" />
+          <ButtonSecondary class="social" icon="wordpress:gallery" title="Archives" to="/archives" />
         </div>
-      </div>
-      <div class="credits">
-        Screenshot by: "csecure." w Chronospic Shaders by "<a href="https://www.patreon.com/u49201970">Jessie</a>"
       </div>
     </ContentPanel>
   </div>

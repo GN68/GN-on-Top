@@ -5,7 +5,7 @@ const props = defineProps<{
 }>()
 
 const computedWidth = computed(() => {
-  return `min(100vw - 2rem, ${props.width ?? 70}rem)`
+  return `min(100vw - 2rem, ${props.width ?? 60}rem)`
 })
 </script>
 

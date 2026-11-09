@@ -3,6 +3,8 @@ Color Palette by Endesga
 https://lospec.com/palette-list/endesga-64
 */
 :root {
+  --gn-green: #a2fa00;
+  
   --light-yellow: #ffeb57;
   --yellow: #ffc825;
   --dark-yellow: #ffa214;
@@ -17,7 +19,7 @@ https://lospec.com/palette-list/endesga-64
   --darkest-blue-gray: #0e071b;
   --black: #000000;
 
-  --darker-gray: #131313;
+  --darker-gray: #0C0D10;
   --dark-gray: #272727;
   --gray: #3d3d3d;
   --light-gray: #5d5d5d;

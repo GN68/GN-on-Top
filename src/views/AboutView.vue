@@ -1,106 +1,527 @@
 <script setup lang="ts">
-import ContentPanel from '@/components/ContentPanel.vue';
-import ButtonSecondary from '@/components/buttons/ButtonSecondary.vue';
-import MarkdownPage from '@/components/MarkdownPage.vue';
+import ContentPanel from '@/components/ContentPanel.vue'
+import ButtonSecondary from '@/components/buttons/ButtonSecondary.vue'
+import { Icon } from '@iconify/vue'
+
+interface ToolItem {
+  num: string
+  name: string
+  role: string
+  desc: string
+  url: string
+  icon: string
+}
+
+const weapons: ToolItem[] = [
+  {
+    num: '01',
+    name: 'Blender 3D',
+    role: 'MODELING & FILMS',
+    desc: 'Where I make 3D Characters and Films!',
+    url: 'https://www.blender.org/',
+    icon: 'simple-icons:blender',
+  },
+  {
+    num: '02',
+    name: 'Godot Engine',
+    role: 'GAME DEVELOPMENT',
+    desc: 'Making simple games, and funny tools',
+    url: 'https://godotengine.org/',
+    icon: 'simple-icons:godotengine',
+  },
+  {
+    num: '03',
+    name: 'Blockbench',
+    role: 'BLOCKY & MINECRAFT',
+    desc: 'Custom Minecraft RPs and Figua avatars',
+    url: 'https://www.blockbench.net/',
+    icon: 'simple-icons:blockbench',
+  },
+  {
+    num: '04',
+    name: 'Inkscape',
+    role: 'GRAPHIC DESIGN',
+    desc: 'Vector arts, UI assets, and stupid emojis',
+    url: 'https://inkscape.org/',
+    icon: 'simple-icons:inkscape',
+  },
+  {
+    num: '05',
+    name: 'Aseprite',
+    role: 'PIXEL ART & SPRITES',
+    desc: 'Where I do my pixel arts for Minecraft',
+    url: 'https://www.aseprite.org/',
+    icon: 'simple-icons:aseprite',
+  },
+]
 </script>
 
 <template>
-  <ContentPanel :width=46 class="cover">
-    <div class="profile">
-      <img src="@/assets/icons/gn.webp" alt="" class="profile-icon"/>
-      <div class="side-info">
-        <h1 class="nameplate">GN<span class="smallcaps">ANIMATES</span></h1>
-        <MarkdownPage content='
-
-/// Filipino · Male · 21 Years old
-
-Sup, im Marc; aka **GN**. You may know me as **GNUI**, **GN68s** or **GNanimates**.
-'></MarkdownPage>
+  <ContentPanel :width="54" class="about-page">
+    <section class="gn-section-box profile-box">
+      <div class="profile-header-tag">
+        <span class="box-tag">// 01 DOSSIER</span>
+        <span class="box-serial">ID: GN-018</span>
       </div>
+
+      <div class="profile-content">
+        <div class="avatar-wrap">
+          <img src="@/assets/icons/gn.webp" alt="GN Profile" class="profile-icon" />
+        </div>
+
+        <div class="side-info">
+          <div class="gn-hero-logo">
+            <div class="gn-hero-labels">
+              <span class="gn-hero-primary">GN</span>
+              <span class="gn-hero-separator">.</span>
+              <span class="gn-hero-secondary">ANIMATES</span>
+            </div>
+          </div>
+
+          <div class="profile-meta">
+            <span class="meta-slash">///</span>
+            <span>FILIPINO</span>
+            <span class="meta-sep">·</span>
+            <span>MALE</span>
+            <span class="meta-sep">·</span>
+            <span>21 YEARS OLD</span>
+          </div>
+
+          <p class="profile-bio">
+            Sup, I'm Marc; aka <strong class="hl">GN</strong>. You may know me as
+            <strong class="hl">GNUI</strong>, <strong class="hl">GN68s</strong>, or
+            <strong class="hl">GNanimates</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gn-section-box">
+      <div class="gn-section-head">
+        <div class="gn-head-left">
+          <span class="gn-head-num">// 02</span>
+          <h2 class="gn-head-title">INTERESTS N' HOBBIES</h2>
+        </div>
+      </div>
+
+      <div class="arsenal-intro">
+        <p class="intro-main">
+          I am a
+          <strong class="hl">3D Digital Artist</strong>, a
+          <strong class="hl">Animator</strong>, and a
+          <strong class="hl">Programmer</strong>!
+        </p>
+        <p class="intro-sub">
+          Here is my primary arsenal of tools and weapons I use to make my beautiful abominations:
+        </p>
+      </div>
+
+      <div class="tools-grid">
+        <a
+          v-for="tool in weapons"
+          :key="tool.num"
+          :href="tool.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gn-card"
+        >
+          <div class="gn-card-left">
+            <div class="gn-card-icon">
+              <Icon :icon="tool.icon" width="22" />
+            </div>
+            <div class="gn-card-content">
+              <div class="gn-card-title-row">
+                <span class="gn-card-title">{{ tool.name }}</span>
+                <span class="gn-card-role">{{ tool.role }}</span>
+              </div>
+              <p class="gn-card-desc">{{ tool.desc }}</p>
+            </div>
+          </div>
+          <div class="gn-card-right">
+            <span class="gn-card-num">{{ tool.num }}</span>
+            <Icon icon="material-symbols:arrow-outward" width="14" class="gn-card-arrow" />
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="gn-callout">
+        <div class="gn-callout-icon">
+          <Icon icon="simple-icons:sketchfab" width="24" />
+        </div>
+        <div class="gn-callout-info">
+          <div class="gn-callout-tag">// SHOWCASE ARCHIVE</div>
+          <p class="gn-callout-msg">
+            pls out the <strong>Gallery</strong> section for the things I proudly made! All my
+            work comes from hours of blood, sweat, and washing machines.
+          </p>
+        </div>
+        <RouterLink to="/archive" class="gn-btn">
+          <span class="btn-title-row">
+            <span>VIEW ARCHIVE</span>
+            <Icon icon="material-symbols:arrow-forward" width="14" />
+          </span>
+          <span class="btn-subtag">/archive</span>
+        </RouterLink>
+      </div>
+    
+    <section class="gn-section-box">
+      <div class="gn-section-head">
+        <div class="gn-head-left">
+          <span class="gn-head-num">// 03</span>
+          <h2 class="gn-head-title">NETWORKS & REPOSITORIES</h2>
+        </div>
+        <span class="gn-head-badge">CHANNELS</span>
+      </div>
+
+      <div class="shops-socials-grid">
+        <div class="link-column">
+          <div class="col-header">
+            <span class="col-tag">// 03.A</span>
+            <h3 class="col-title">SHOPS</h3>
+          </div>
+          <div class="buttons-stack">
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:kofi"
+              title="Ko-fi    | Figura Avatars, as GN_ [+3 new]"
+              to="https://ko-fi.com/gn_"
+            />
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:itchdotio"
+              title="Itch.io  | My Games, as gnui.itch.io [+1 new]"
+              to="https://gnui.itch.io"
+            />
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:modrinth"
+              title="Modrinth | My MC Resource Packs, GN"
+              to="https://modrinth.com/user/GN"
+            />
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:sketchfab"
+              title="Fab      | My Models [Empty]"
+              to="https://modrinth.com/user/GN"
+            />
+          </div>
+        </div>
+
+        
+        <div class="link-column">
+          <div class="col-header">
+            <span class="col-tag">// 03.B</span>
+            <h3 class="col-title">SOCIALS</h3>
+          </div>
+          <div class="buttons-stack">
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:bluesky"
+              title="Bluesky  | Rarely used, as gnon.top"
+              to="https://bsky.app/profile/gnon.top"
+            />
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:discord"
+              title="Discord  | My Discord, as @GN68s"
+              to="https://discord.com/"
+            />
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:gmail"
+              title="Email    | My Work Email, as gn@gnon.top"
+              to="mailto:mail@gnon.top"
+            />
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:github"
+              title="Github   | My Repositories, as GN68"
+              to="https://github.com/GN68"
+            />
+            <ButtonSecondary
+              class="linkBtns"
+              icon="simple-icons:youtube"
+              title="Youtube  | My Animations, as GNanimates"
+              to="https://www.youtube.com/@GNamimates"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gn-section-box">
+      <div class="gn-section-head">
+        <div class="gn-head-left">
+          <span class="gn-head-num">// 04</span>
+          <h2 class="gn-head-title">EDUCATION</h2>
+        </div>
+        <span class="gn-head-badge">ACADEMICS</span>
+      </div>
+
+      <div class="education-card">
+        <div class="edu-badge-icon">
+          <Icon icon="material-symbols:school-outline" width="30" />
+        </div>
+        <div class="edu-text">
+          <div class="edu-degree">Bachelor of Science in Computer Science</div>
+          <p class="edu-desc">
+            Currently in my <strong class="hl">3rd Year of College</strong>! Staying strong because this is LITERALLY all I do all day
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="secret-spacer">
+      <a href="vent/" class="ven">...</a>
     </div>
-
-    <MarkdownPage content="
-
-## INTERESTS N' HOBBIES
-I am a **3D Digital Artist** and a **Programmer**. and I like...  
-- Making games and tools with [Godot](https://godotengine.org/),
-- Making models and animating characters with [Blender](https://www.blender.org/), [Blockbench](https://www.blockbench.net/),
-- Making graphic designs in [Inkscape](https://inkscape.org/),
-- Making Sprites with [Aseprite](https://www.aseprite.org/),
-- Editing Films with [Blender](https://www.blender.org/), [Davinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve)
-
-Check out the Gallery section for the things I proudly made!  
-All my work are from hours of blood sweat and tears
-"
-></MarkdownPage>
-<MarkdownPage content="## SHOPS"></MarkdownPage>
-<ButtonSecondary class="linkBtns" icon="simple-icons:kofi"      title="Ko-fi    | Figura Avatars, as GN_ [+3 new]" to="https://ko-fi.com/gn_"></ButtonSecondary>
-<ButtonSecondary class="linkBtns" icon="simple-icons:itchdotio" title="Itch.io  | My Games, as gnui.itch.io [+1 new]" to="https://gnui.itch.io"></ButtonSecondary>
-<ButtonSecondary class="linkBtns" icon="simple-icons:modrinth"  title="Modrinth | My MC Resource Packs, GN" to="https://modrinth.com/user/GN"></ButtonSecondary>
-<ButtonSecondary class="linkBtns" icon="simple-icons:sketchfab" title="Fab      | My Models [Empty]" to="https://modrinth.com/user/GN"></ButtonSecondary>
-<MarkdownPage content="## SOCIALS"></MarkdownPage>
-<ButtonSecondary class="linkBtns" icon="simple-icons:bluesky"   title="Bluesky  | Rarely used, as gnon.top" to="https://bsky.app/profile/gnon.top"></ButtonSecondary>
-<ButtonSecondary class="linkBtns" icon="simple-icons:discord"   title="Discord  | My Discord, as @GN68s" to="https://discord.com/"></ButtonSecondary>
-<ButtonSecondary class="linkBtns" icon="simple-icons:gmail"     title="Email    | My Work Email, as gn@gnon.top" to="mailto:mail@gnon.top"></ButtonSecondary>
-<ButtonSecondary class="linkBtns" icon="simple-icons:github"    title="Github   | My Repositories, as GN68" to="https://github.com/GN68"></ButtonSecondary>
-<ButtonSecondary class="linkBtns" icon="simple-icons:youtube"   title="Youtube  | My Animations, as GNanimates" to="https://www.youtube.com/@GNamimates"></ButtonSecondary>
-<MarkdownPage content="
-## EDUCATION
-I am currently in my 3rd year of Computer Science in College!
-"
-    ></MarkdownPage>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-  <center><a  href="vent/" class="ven">...</a></center>
   </ContentPanel>
 </template>
 
 <style scoped>
-.profile {
+.about-page {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* Highlights */
+.hl {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+/* Profile Box */
+.profile-header-tag {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.profile-content {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 1rem;
+  gap: 1.75rem;
 }
 
-.cover {
-  background-color: var(--darker-gray);
-  padding-left: 2rem;
-  padding-right: 2rem;
-  border: 1px solid var(--dark-gray);
-  border-radius: 2rem;
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
 }
 
-.ven {
-  color: var(--dark-gray);
+.profile-icon {
+  border-radius: 999rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: cover;
+  display: block;
+  border: 2px solid rgba(153, 230, 95, 0.5);
+  box-shadow: 0 0 24px rgba(153, 230, 95, 0.2);
 }
 
 .side-info {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-@media screen and (max-width: 600px) {
-  .profile {
-    flex-direction: column;
+.gn-hero-labels {
+  font-size: 3.2rem;
+}
+
+.profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  flex-wrap: wrap;
+}
+
+.meta-slash {
+  color: var(--text-accent);
+}
+
+.meta-sep {
+  color: rgba(146, 161, 185, 0.4);
+}
+
+.profile-bio {
+  margin: 0.25rem 0 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Interests / Arsenal Section */
+.arsenal-intro {
+  margin-bottom: 1.25rem;
+}
+
+.intro-main {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem 0;
+  line-height: 1.4;
+}
+
+.intro-sub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Shops & Socials Grid */
+.shops-socials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.link-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.col-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.col-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-accent);
+}
+
+.col-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  border-bottom: none;
+  padding: 0;
+}
+
+.buttons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Education Card */
+.education-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 1rem 1.25rem;
+  border-radius: 3px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.edu-badge-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: rgba(153, 230, 95, 0.08);
+  border: 1px solid rgba(153, 230, 95, 0.25);
+  color: var(--text-accent);
+}
+
+.edu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.edu-degree {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.edu-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Secret Vent Link */
+.secret-spacer {
+  margin-top: 8rem;
+  text-align: center;
+}
+
+.ven {
+  color: rgba(146, 161, 185, 0.25);
+  text-decoration: none;
+  font-family: var(--font-mono);
+}
+
+.ven:hover {
+  color: var(--text-accent);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shops-socials-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
-.nameplate {
-  font-size: 5rem;
-  font-weight: bold;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  background-image: linear-gradient(var(--dark-green), var(--light-green));
-  text-shadow: 0 0 1rem #9ae65f36,0 0 3rem #9ae65f38;
-}
+@media screen and (max-width: 600px) {
+  .profile-content {
+    flex-direction: column;
+    text-align: center;
+  }
 
-.smallcaps {
-  font-size: 4rem;
-}
+  .profile-meta {
+    justify-content: center;
+  }
 
-.profile-icon {
-  border-radius: 999rem;
-  width: 12rem;
+  .gn-hero-labels {
+    font-size: 2.4rem;
+  }
 }
 </style>

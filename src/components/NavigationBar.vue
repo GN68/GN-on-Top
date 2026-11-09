@@ -1,28 +1,17 @@
 <!-- src/components/NavBar.vue -->
 <template>
-  <div class="nav-bar">
-    <audio
-    ref="audio"
-    :src="musicFile"
-    loop
-  />
-    <ContentPanel :width="50">
-      <div class="separator">
-        <LogoGN />
-        <div class="combiner">
-          <div class="nav-links">
-            <RouterLink to="/about" class="link">About</RouterLink>
-            <RouterLink to="/" class="link">Home</RouterLink>
-            <RouterLink to="/library" class="link">Library</RouterLink>
-          </div>
-          <button @click="toggleMusic">
-            {{ isPlaying ? '♫+' : '♫×' }}
-          </button>
-        </div>
+  <div class="navigation-bar">
+    <audio ref="audio" :src="musicFile" loop />
+    <ContentPanel class="separator">
+      <LogoGN />
+      <div class="nav-links">
+        <RouterLink to="/" class="link">Home</RouterLink>
+        <RouterLink to="/about" class="link">About</RouterLink>
+        <RouterLink to="/archives" class="link">Archives</RouterLink>
       </div>
     </ContentPanel>
   </div>
-  <div class="nav-bar-push"></div>
+  <div class="navigation-bar-margin"></div>
 </template>
 
 <script setup lang="ts">
@@ -53,53 +42,33 @@ function toggleMusic() {
 
 
 <style scoped>
-.combiner {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap:0.5rem;
-  height: 100%;
-}
-button {
-  border: 1px solid rgba(255, 255, 255, 0.121);
-  background-color: var(--darker-gray);
-  border-radius: 3rem;
-  height: 2.5rem;
-  width: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-}
+
 
 .separator {
-  width: 100%;
-  height: 120%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+padding-left: 1rem;
+padding-right: 2rem;
   justify-content: space-between;
 }
 
 .nav-links {
   width: fit-content;
-  height: 2.5rem;
-  background: var(--darker-gray);
-  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.196);
-  border: 1px solid rgba(255, 255, 255, 0.121);
-  border-radius: 3rem;
+  margin-left: 1rem;
+  transform:skewX(-10deg);
+  height: calc(100% - 0.5rem);
+  border-radius: 0.5rem !important;
+  background: rgba(12, 15, 20, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
 }
 
-.nav-bar-push {
+.navigation-bar-margin {
   height: var(--nav-height);
 }
 
-.nav-bar {
+.navigation-bar {
   position: fixed;
   top: 0;
   width: 100vw;
@@ -107,22 +76,12 @@ button {
 
   display: flex;
   align-items: center;
+  
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
   z-index: 100;
-}
-
-.nav-bar-left {
-  display: flex;
-  align-items: center;
-  margin: 0;
-}
-
-.nav-bar-center {
-  display: flex;
-  align-items: center;
-  margin: 0;
-  margin-left: auto;
-  margin-right: auto;
+  background-color: rgba(12, 15, 20, 0.85);
+  backdrop-filter: blur(8px);
 }
 
 
@@ -130,37 +89,40 @@ div.content {
   margin-top: var(--nav-height);
 }
 
-.link {
-  border-radius: 4rem;
+button,.link {
   box-sizing: border-box;
   position: relative;
   color: var(--clr-text);
   padding-left: 1rem;
   padding-right: 1rem;
-  width: 6rem;
+  min-width: 6rem;
   background-color: transparent;
   justify-content: center;
-  height: 2.5rem;
+  height: 100%;
   display: flex;
   align-items: center;
+  font-weight: 900;
 }
 
 .link.router-link-active {
-  background-image: linear-gradient(var(--green),var(--light-green));
+  border-radius: 0.5rem;
+  background-image: linear-gradient(var(--green), var(--light-green));
   color: black;
   animation: buttonPress 0.1s;
 }
 
 
 @keyframes buttonPress {
-  0%  {
+  0% {
     background: black;
     color: white;
   }
-  25%   { 
+
+  25% {
     background: white;
     color: black;
   }
+
   50% {
     background: black;
     color: white;

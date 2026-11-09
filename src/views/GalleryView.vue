@@ -1,18 +1,24 @@
 <template>
   <div>
     <ContentPanel>
-        <div class="category" v-for="category in categories" :key="category.name">
-        <h1>{{ category.name }}</h1>
-        <div>{{ category.description}}</div>
+      <div class="category" v-for="category in categories" :key="category.name">
+        <div class="gn-section-head">
+          <div class="gn-head-left">
+            <span class="gn-head-num">// ARCHIVE</span>
+            <h2 class="gn-head-title">{{ category.name }}</h2>
+          </div>
+          <span class="gn-head-badge">{{ category.items.length }} ENTRIES</span>
+        </div>
+        <p class="category-desc">{{ category.description }}</p>
         <div class="thumbnails" :style="{ 'grid-template-columns': `repeat(${(aspectRatio > 1) ? category.columns : 1}, 1fr)` }">
           <ThumbnailButton
-          v-for="item in category.items" 
-          :key="item.id"
-          :id="item.id"
-          :title="item.name"
-          :desc="item.description"
-          :tags="item.tags"
-          :img="item.img"
+            v-for="item in category.items" 
+            :key="item.id"
+            :id="item.id"
+            :title="item.name"
+            :desc="item.description"
+            :tags="item.tags"
+            :img="item.img"
           >
           </ThumbnailButton>
         </div>
@@ -306,24 +312,21 @@ const categories = [
 </script>
 
 <style scoped>
-
-h1 {
-  margin: 0rem 0rem;
-  margin-top: 5rem;
-  padding: 0 0;
-  line-height: 4rem;
-  font-size: 4rem;
-}
-
-.thumbnails {
-  display: grid;
-  gap: 1rem;
-}
-
 .category {
   width: 100%;
   display: flex;
   flex-direction: column;
+  margin-top: 2.5rem;
+}
+
+.category-desc {
+  margin: -0.25rem 0 1rem 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.thumbnails {
+  display: grid;
   gap: 1rem;
 }
 

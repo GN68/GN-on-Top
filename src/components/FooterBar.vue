@@ -20,8 +20,8 @@ import LogoGN from './LogoGN.vue';
 <style scoped>
 
 .footer-bar {
-  background-color: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(6px);
+  background-color: rgba(12, 15, 20, 0.88);
+  backdrop-filter: blur(8px);
   border-top: 1px solid var(--clr-outline);
   padding: 1rem;
   margin-top: 2rem;

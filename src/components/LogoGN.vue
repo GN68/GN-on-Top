@@ -1,27 +1,37 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-const isHovered = ref(false)
+import { ref } from "vue";
+const isHovered = ref(false);
 </script>
 
-
 <template>
-  <div
-  class="logo-title"
-  @mouseenter="isHovered = true"
-  @mouseleave="isHovered = false"
-  >
-    <img src="@/assets/icon.webp" alt="🎩" class="logo">
-    <RouterLink to="/" class="custom-link">
-    <transition name="fade">
-        <span :key="isHovered ? 'hovered' : 'default'" class="text-layer">
-          {{ isHovered ? "GNanimates" : "GN68s" }}
-        </span>
-      </transition>
-    </RouterLink>
-  </div>
+  <RouterLink to="/" class="custom-link">
+    <div class="logo-title" @mouseenter="isHovered = true" @mouseleave="isHovered = false">
+      <img src="@/assets/icon.webp" alt="🎩" class="logo" />
+      <div class="row">
+        <div class="labels">
+          <span class="primary">GN</span>
+          <span class="separator">.</span>
+          <span class="secondary">ANIMATES</span>
+        </div>
+        <span class="subtitle">GNON.TOP // 018</span>
+      </div>
+    </div>
+  </RouterLink>
 </template>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
+.logo-title {
+  gap: 0.1rem;
+  position: relative;
+  width: fit-content;
+  justify-content: baseline;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  user-select: none;
+}
 
 .custom-link {
   text-decoration: none;
@@ -33,47 +43,41 @@ const isHovered = ref(false)
   padding-left: 0.5rem;
   height: 2rem;
   width: 2rem;
+  margin: 0;
+  padding: 0;
 }
 
+.row {
+  margin-top: 0.4rem;
+  line-height: 11pt;
+}
 
-.logo-title {
-  font-weight: bold;
+.subtitle {
+  margin-left: 0.2rem;
+  font-size: 9pt;
+  color: var(--light-gray);
+}
+
+.labels {
   font-size: 16pt;
-  position: relative;
-  width: calc(var(--nav-height) - 10px + 10rem); /* lock size */
-  height: 2.5rem;
-  border-radius: 3rem;
-  justify-content: baseline;
-  display: flex;
-  flex-direction: column;
-  user-select: none;
-  border: 1px solid rgba(255, 255, 255, 0.101);
-  background-color: var(--darker-gray);
+  font-weight: 900;
+  font-family: "Oswald", sans-serif;
+
 }
 
-.text-layer {
-  position: absolute;
-  top: 0.3rem;
-  left: calc(4.5rem - 20px);
-  right: 0;
-  bottom: 0;
 
-  line-height: 1.5em;
-  text-align: left;
-  justify-content: left;
-  align-items: center;
+.primary {
+  color: var(--light-green);
+  font-style: oblique 8deg;
 }
 
-/* Fade effect */
-.fade-enter-active {
-  transition: opacity 0.2s cubic-bezier(0.33, 1, 1, 1);
+.separator {
+  font-size: 14pt;
+  font-weight: 500;
+  font-style: oblique 10deg;
+  color: var(--light-gray);
 }
-.fade-leave-active {
-  transition: opacity 0.2s cubic-bezier( 1, 0.33, 1, 1);
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
+
+
+.secondary {}
 </style>
-
