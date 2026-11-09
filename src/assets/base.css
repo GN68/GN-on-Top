@@ -1,16 +1,58 @@
 
 @import './colors.css';
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Oswald:wght@700;900&family=Space+Mono:ital,wght@0,700;1,700&display=swap');
 
 :root {
-  --clr-background: var(--darker-gray);
-  --clr-outline: var(--dark-gray);
-  --clr-border: var(--light-gray);
-  --clr-text: var(--lighter-blue-gray);
-  --clr-primary: var(--lighter-green);
-  --clr-text-secondary: var(--lighter-blue-gray);
+  /* --- Typography Standards --- */
+  --font-display: 'Oswald', sans-serif;
+  --font-title: 'Space Mono', 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* --- Dimmed Text Standards (Eye Comfort on Deep Dark Backgrounds) --- */
+  --text-primary: var(--lighter-blue-gray, #c7cfdd);
+  --text-secondary: #8e9bb0;
+  --text-muted: #687489;
+  --text-accent: var(--light-green, #99e65f);
+  --text-bright: #e8eef8;
+
+  /* --- Blue-ish Dark Gray Surfaces (Standardized) --- */
+  --bg-dark-base: #060608;
+  --bg-surface: rgba(12, 15, 20, 0.92);
+  --bg-surface-hover: rgba(18, 22, 30, 0.95);
+  --bg-card: rgba(10, 13, 18, 0.78);
+  --bg-card-hover: rgba(16, 21, 29, 0.92);
+  --bg-btn: rgba(12, 15, 20, 0.88);
+
+  /* --- Borders & Outlines --- */
+  --border-subtle: rgba(146, 161, 185, 0.18);
+  --border-divider: rgba(146, 161, 185, 0.12);
+  --border-active: rgba(153, 230, 95, 0.45);
+  --border-focus: var(--light-green, #99e65f);
+
+  /* --- Diagonal Lines Hatch Patterns --- */
+  --pattern-hatch: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  --pattern-hatch-accent: repeating-linear-gradient(
+    -45deg,
+    rgba(153, 230, 95, 0.035) 0px,
+    rgba(153, 230, 95, 0.035) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+
+  /* --- Legacy Compatibility Mappings --- */
+  --clr-background: var(--darker-gray, #0c0d10);
+  --clr-outline: var(--dark-gray, #272727);
+  --clr-border: var(--border-subtle);
+  --clr-text: var(--text-primary);
+  --clr-text-secondary: var(--text-secondary);
+  --clr-primary: var(--text-accent);
   --nav-height: 3rem;
 }
 
