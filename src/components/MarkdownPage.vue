@@ -1,47 +1,71 @@
 <script setup lang="ts">
-import { VueMarkdown ,type CustomAttrs } from '@crazydos/vue-markdown';
-import remarkGfm from 'remark-gfm';
+import { VueMarkdown, type CustomAttrs } from '@crazydos/vue-markdown'
+import remarkGfm from 'remark-gfm'
+
 const props = defineProps<{
   content: string
 }>()
 
 const customAttrs: CustomAttrs = {
-  // use html tag name as key
-  code: { 'class': ["code"] },
-  //a: { target: '_blank', rel: "noopener noreferrer" }
+  code: { class: ['gn-code'] },
 }
 </script>
 
 <template>
-  <VueMarkdown :markdown="props.content" :custom-attrs="customAttrs" :remark-plugins="[remarkGfm]" />
+  <div class="markdown-container">
+    <VueMarkdown :markdown="props.content" :custom-attrs="customAttrs" :remark-plugins="[remarkGfm]" />
+  </div>
 </template>
 
 <style scoped>
-
-.paragraph {
-  color: var(--clr-text-secondary);
-  line-height: 1.2rem;
+.markdown-container :deep(p) {
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0.5rem 0;
 }
 
-.line-item {
-  color: var(--clr-text-secondary);
-  margin: 0.4rem 0;
+.markdown-container :deep(li) {
+  color: var(--text-primary);
+  margin: 0.35rem 0;
 }
 
-.bold {
-  font-weight: bold;
-  color: var(--lighter-green);
+.markdown-container :deep(strong) {
+  font-weight: 700;
+  color: var(--text-accent);
 }
 
-.md-header {
-  font-family: "Roboto Condensed";
-  font-weight: normal;
+.markdown-container :deep(h1),
+.markdown-container :deep(h2),
+.markdown-container :deep(h3),
+.markdown-container :deep(h4) {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
-@media screen and (max-width: 600px) {
-  .header1 {
-    font-size: 3.5rem;
-  }
+.markdown-container :deep(h1) {
+  font-size: 2.2rem;
+  margin: 1.25rem 0 0.5rem;
 }
 
+.markdown-container :deep(h2) {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.4rem;
+}
+
+.markdown-container :deep(h3) {
+  font-size: 1.2rem;
+  margin: 0.75rem 0 0.35rem;
+}
+
+.markdown-container :deep(a) {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+
+.markdown-container :deep(a:hover) {
+  opacity: 0.85;
+}
 </style>
