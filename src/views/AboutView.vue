@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ContentPanel from '@/components/ContentPanel.vue'
 import ButtonSecondary from '@/components/buttons/ButtonSecondary.vue'
+import SmartLink from '@/components/utils/SmartLink.vue'
 import { Icon } from '@iconify/vue'
 
 interface ToolItem {
@@ -59,11 +60,6 @@ const weapons: ToolItem[] = [
 <template>
   <ContentPanel :width="54" class="about-page">
     <section class="gn-section-box profile-box">
-      <div class="profile-header-tag">
-        <span class="box-tag">// 01 DOSSIER</span>
-        <span class="box-serial">ID: GN-018</span>
-      </div>
-
       <div class="profile-content">
         <div class="avatar-wrap">
           <img src="@/assets/icons/gn.webp" alt="GN Profile" class="profile-icon" />
@@ -82,9 +78,9 @@ const weapons: ToolItem[] = [
             <span class="meta-slash">///</span>
             <span>FILIPINO</span>
             <span class="meta-sep">·</span>
-            <span>MALE</span>
+            <span>HE/HIM</span>
             <span class="meta-sep">·</span>
-            <span>21 YEARS OLD</span>
+            <span>21</span>
           </div>
 
           <p class="profile-bio">
@@ -99,7 +95,7 @@ const weapons: ToolItem[] = [
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">// 02</span>
+          <span class="gn-head-num">02</span>
           <h2 class="gn-head-title">INTERESTS N' HOBBIES</h2>
         </div>
       </div>
@@ -150,25 +146,25 @@ const weapons: ToolItem[] = [
           <Icon icon="simple-icons:sketchfab" width="24" />
         </div>
         <div class="gn-callout-info">
-          <div class="gn-callout-tag">// SHOWCASE ARCHIVE</div>
+          <div class="gn-callout-tag">SHOWCASE ARCHIVE</div>
           <p class="gn-callout-msg">
             pls out the <strong>Gallery</strong> section for the things I proudly made! All my
             work comes from hours of blood, sweat, and washing machines.
           </p>
         </div>
-        <RouterLink to="/archive" class="gn-btn">
+        <SmartLink to="/archives" class="gn-btn">
           <span class="btn-title-row">
             <span>VIEW ARCHIVE</span>
             <Icon icon="material-symbols:arrow-forward" width="14" />
           </span>
           <span class="btn-subtag">/archive</span>
-        </RouterLink>
+        </SmartLink>
       </div>
     
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">// 03</span>
+          <span class="gn-head-num">03</span>
           <h2 class="gn-head-title">NETWORKS & REPOSITORIES</h2>
         </div>
         <span class="gn-head-badge">CHANNELS</span>
@@ -177,7 +173,7 @@ const weapons: ToolItem[] = [
       <div class="shops-socials-grid">
         <div class="link-column">
           <div class="col-header">
-            <span class="col-tag">// 03.A</span>
+            <span class="col-tag">03.A</span>
             <h3 class="col-title">SHOPS</h3>
           </div>
           <div class="buttons-stack">
@@ -211,7 +207,7 @@ const weapons: ToolItem[] = [
         
         <div class="link-column">
           <div class="col-header">
-            <span class="col-tag">// 03.B</span>
+            <span class="col-tag">03.B</span>
             <h3 class="col-title">SOCIALS</h3>
           </div>
           <div class="buttons-stack">
@@ -243,7 +239,7 @@ const weapons: ToolItem[] = [
               class="linkBtns"
               icon="simple-icons:youtube"
               title="Youtube  | My Animations, as GNanimates"
-              to="https://www.youtube.com/@GNamimates"
+              to="https://www.youtube.com/@GN68s"
             />
           </div>
         </div>
@@ -253,7 +249,29 @@ const weapons: ToolItem[] = [
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">// 04</span>
+          <span class="gn-head-num">04</span>
+          <h2 class="gn-head-title">EDUCATION</h2>
+        </div>
+        <span class="gn-head-badge">ACADEMICS</span>
+      </div>
+
+      <div class="education-card">
+        <div class="edu-badge-icon">
+          <Icon icon="material-symbols:school-outline" width="30" />
+        </div>
+        <div class="edu-text">
+          <div class="edu-degree">Bachelor of Science in Computer Science</div>
+          <p class="edu-desc">
+            Currently in my <strong class="hl">3rd Year of College</strong>! Staying strong because this is LITERALLY all I do all day
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="gn-section-box">
+      <div class="gn-section-head">
+        <div class="gn-head-left">
+          <span class="gn-head-num">05</span>
           <h2 class="gn-head-title">EDUCATION</h2>
         </div>
         <span class="gn-head-badge">ACADEMICS</span>
@@ -318,7 +336,7 @@ const weapons: ToolItem[] = [
 }
 
 .profile-icon {
-  border-radius: 999rem;
+  border-radius: 0.5rem;
   width: 8.5rem;
   height: 8.5rem;
   object-fit: cover;
@@ -330,6 +348,7 @@ const weapons: ToolItem[] = [
 .side-info {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
   min-width: 0;
 }

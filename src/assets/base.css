@@ -240,8 +240,7 @@ textarea {
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 1.5rem 1.75rem;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+ 
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.38);
   overflow: hidden;
   font-family: var(--font-body);
@@ -276,7 +275,7 @@ textarea {
 
 .gn-head-num {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-accent);
   letter-spacing: 0.05em;
@@ -468,7 +467,7 @@ textarea {
 
 .gn-callout-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-accent);
   letter-spacing: 0.08em;
@@ -486,9 +485,10 @@ textarea {
   color: var(--text-primary);
 }
 
-/* Hero Logo Display (Matching LogoGN.vue) */
+/* Hero Logo Display */
 .gn-hero-logo {
   display: flex;
+  width: fit-content;
   align-items: center;
   gap: 1rem;
   user-select: none;

@@ -69,6 +69,8 @@ const isHovered = ref(false);
 .primary {
   color: var(--light-green);
   font-style: oblique 8deg;
+  font-size: 17pt;
+  position: relative;
 }
 
 .separator {
