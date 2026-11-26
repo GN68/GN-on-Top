@@ -13,13 +13,19 @@
       "Free"
     ],
     "description": [
-      "### Hallway — GMTK Game Jam 2024",
+      "a simple platformer game where you travel though hallways that act as portals.",
+      "Note that the game was only made in 2 days, more may come after the jam!",
       "",
-      "A short atmospheric psychological horror game built in Godot for the GMTK Game Jam 2024.",
+      "(almost everything in this game was made from scratch; a day after the GMTK game jam 2024 started, excluding the player controller, SFX, and font )",
+      "## Warning",
       "",
-      "- **Engine:** Godot Engine",
-      "- **Theme:** Liminal space loops and psychological tension",
-      "- **Platform:** Completely free to play on Itch.io"
+      "Please be advised that this game involves frequent and significant changes in camera orientation, including rotations in various directions. These movements may cause discomfort or nausea for some players, especially during extended play sessions.",
+      "",
+      "If you are prone to motion sickness or experience any symptoms such as dizziness, headaches, or nausea while playing, we recommend taking breaks or discontinuing playing the game.",
+      "",
+      "## CREDITS",
+      "- Font: https://fonts.google.com/specimen/Bebas+",
+      "- Music, Textures, Shaders, Music, SFX, etc: GNamimates (me)"
     ]
   },
   {
@@ -37,12 +43,37 @@
       "Free"
     ],
     "description": [
-      "### GN's Apparatus — Godot Wild Jam #37",
+      "# In a nutshell",
       "",
-      "A complex machine and contraption puzzle sandbox created with Godot 3.5.",
+      "GNs apparatus is a game submission to the Godot Wild Jam #37",
       "",
-      "- **Category:** Physics sandbox and puzzle engine",
-      "- **Theme:** Apparatus / contraption mechanics"
+      "The game is just about mechanical steam punk styled game where you do simple tasks in each levels, more stuff gets shown to you the more you progress, there are cogs, cranks, valves, belts and more!",
+      "# Question and Answer ",
+      "what is this game?",
+      "",
+      "the answer is in the \"in a nutshell\" part of this page",
+      "are there any plans for more stuff to be added?",
+      "",
+      "yes, I have concepts of stuff ready to be made, and feel free to give your ideas also!",
+      "will there be a level editor?",
+      "",
+      "its most likely yes, I would love to see what the community makes with it!",
+      "hidden controls?",
+      "",
+      "yes but I dont think ill add any way to know this combinations but here they are currently:",
+      "Are there more features comming?",
+      "",
+      "why not :)",
+      "toggle full screen and window mode",
+      " Credits ",
+      "",
+      "GNamimates ",
+      "art,  sound, level design, coding and author ",
+      "",
+      "ParaLayzer",
+      "beta tester",
+      "",
+      "-GNamimates"
     ]
   },
   {
@@ -57,6 +88,29 @@
       "Game",
       "Godot",
       "Web"
+    ],
+    "description": [
+      "A painting puzzle game about you, the Artist, who is asked to paint shapes for Cer, an evil floating red dog who brings them to life with his magical paint!",
+      "",
+      "But magical paint is scarce, so you only have a limited number of strokes to complete each painting.",
+      "",
+      "Cotrols:",
+      "",
+      "```",
+      "Left Mouse : Paint",
+      "Scroll     : Switch Brush Shape",
+      "Ctrl + Z   : Undo",
+      "Ctrl + R   : Redo ",
+      "```",
+      "",
+      "## Credits",
+      "",
+      "All assets were made during the jam, except for:",
+      "",
+      "|       |                                                                   |                                                                             |",
+      "|-------|-------------------------------------------------------------------|-----------------------------------------------------------------------------|",
+      "| Font  | [Sour Gummy](https://fonts.google.com/specimen/Sour+Gummy)        | by [Stefie Justprince](https://fonts.google.com/?query=Stefie%20Justprince) |",
+      "| Music | [Cafe Lofi](https://freemusicarchive.org/music/vibedepot/contact) | by [Vibe Depot](https://freemusicarchive.org/music/vibedepot/contact)       |"
     ]
   }
 ]

@@ -28,43 +28,43 @@ export const archiveCategories: ArchiveCategory[] = [
     name: 'My Games',
     description: 'Games I made during game jams! they are all completely free to play',
     columns: 3,
-    items: games as ArchiveItem[]
+    items: games as unknown as ArchiveItem[]
   },
   {
     name: 'My Web Projects',
     description: 'online projects you can play around with!',
     columns: 3,
-    items: webProjects as ArchiveItem[]
+    items: webProjects as unknown as ArchiveItem[]
   },
   {
     name: 'Minecraft Resource Packs',
     description: 'Resource packs I made for Minecraft',
     columns: 3,
-    items: resourcePacks as ArchiveItem[]
+    items: resourcePacks as unknown as ArchiveItem[]
   },
   {
     name: 'Avatars Store',
     description: 'Avatars I made for the Figura Mod, that are downloadable, note that some are paid and some are free, check the tags',
     columns: 4,
-    items: avatarsStore as ArchiveItem[]
+    items: avatarsStore as unknown as ArchiveItem[]
   },
   {
     name: 'Private Avatars',
     description: 'My Personal Avatars for the Figura mod, or Avatar Commissions that allowed me to display their avatars here, most did not agree',
     columns: 4,
-    items: privateAvatars as ArchiveItem[]
+    items: privateAvatars as unknown as ArchiveItem[]
   },
   {
     name: '3D Animations',
     description: 'Collection of 3D character animations, walk cycles, combat clips, and previz',
     columns: 4,
-    items: animations as ArchiveItem[]
+    items: animations as unknown as ArchiveItem[]
   },
   {
     name: 'Wallpapers',
     description: 'Click them to view at full screen',
     columns: 1,
-    items: wallpapers as ArchiveItem[]
+    items: wallpapers as unknown as ArchiveItem[]
   }
 ]
 

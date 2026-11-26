@@ -32,10 +32,10 @@
   /* --- Diagonal Lines Hatch Patterns --- */
   --pattern-hatch: repeating-linear-gradient(
     -45deg,
-    rgba(255, 255, 255, 0.04) 0px,
-    rgba(255, 255, 255, 0.04) 2px,
-    transparent 2px,
-    transparent 8px
+    rgba(255, 255, 255, 0.01) 0px,
+    rgba(255, 255, 255, 0.01) 4px,
+    transparent 4px,
+    transparent 10px
   );
   --pattern-hatch-accent: repeating-linear-gradient(
     -45deg,
@@ -740,6 +740,28 @@ textarea {
   background-color: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   color: var(--text-accent);
+}
+
+pre code.gn-code,
+pre .gn-code {
+  display: block;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+
+pre {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+  margin: 0.85rem 0;
+  overflow-x: auto;
 }
 
 .gn-input {

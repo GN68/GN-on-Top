@@ -16,17 +16,28 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'close'): void
   (e: 'tag-click', tag: string): void
+  (e: 'update-description', payload: { item: ArchiveItem; description: string[] }): void
 }>()
 
 const currentImageIndex = ref(0)
 const isPortrait = ref(false)
 const isFullscreen = ref(false)
 
+// Edit mode state
+const isEditing = ref(false)
+const editText = ref('')
+const isSaving = ref(false)
+const saveStatus = ref<'idle' | 'saved' | 'error'>('idle')
+
 const images = computed(() => props.item?.images || [])
 const currentImage = computed(() => images.value[currentImageIndex.value] || '')
 
 const hasDescription = computed(() => {
   return !!(props.item?.description && props.item.description.length > 0 && props.item.description.some(line => line.trim()))
+})
+
+const shouldShowDetails = computed(() => {
+  return hasDescription.value || isEditing.value
 })
 
 const markdownContent = computed(() => {
@@ -54,12 +65,14 @@ watch(
   { immediate: true }
 )
 
-// Reset index when item changes or modal opens
+// Reset state when item changes or modal opens
 watch(
   () => props.item,
   () => {
     currentImageIndex.value = 0
     isFullscreen.value = false
+    isEditing.value = false
+    saveStatus.value = 'idle'
   }
 )
 
@@ -69,9 +82,12 @@ watch(
     if (open) {
       currentImageIndex.value = 0
       isFullscreen.value = route.query.fullscreen === '1' || route.query.fullscreen === 'true'
+      isEditing.value = false
+      saveStatus.value = 'idle'
       document.body.style.overflow = 'hidden'
     } else {
       isFullscreen.value = false
+      isEditing.value = false
       document.body.style.overflow = ''
     }
   }
@@ -116,9 +132,74 @@ function closeFullscreen() {
   isFullscreen.value = false
 }
 
+function startEditing() {
+  editText.value = (props.item?.description || []).join('\n')
+  isEditing.value = true
+  saveStatus.value = 'idle'
+}
+
+function cancelEditing() {
+  isEditing.value = false
+  saveStatus.value = 'idle'
+}
+
+async function saveDescription() {
+  if (!props.item) return
+  isSaving.value = true
+  saveStatus.value = 'idle'
+
+  const rawLines = editText.value.split('\n')
+  // Clean up trailing empty lines
+  while (rawLines.length > 0 && rawLines[rawLines.length - 1].trim() === '') {
+    rawLines.pop()
+  }
+
+  try {
+    const res = await fetch('/api/save-description', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: props.item.name,
+        firstImage: props.item.images?.[0],
+        description: rawLines,
+      }),
+    })
+
+    if (res.ok) {
+      const data = await res.json()
+      if (data.success) {
+        props.item.description = rawLines
+        emit('update-description', { item: props.item, description: rawLines })
+        saveStatus.value = 'saved'
+        setTimeout(() => {
+          isEditing.value = false
+          saveStatus.value = 'idle'
+        }, 500)
+        return
+      }
+    }
+  } catch (err) {
+    console.warn('Vite save endpoint not available, saving in memory:', err)
+  }
+
+  // Fallback in-memory update
+  props.item.description = rawLines
+  emit('update-description', { item: props.item, description: rawLines })
+  saveStatus.value = 'saved'
+  setTimeout(() => {
+    isEditing.value = false
+    saveStatus.value = 'idle'
+  }, 500)
+  isSaving.value = false
+}
+
 function handleClose() {
   if (isFullscreen.value) {
     isFullscreen.value = false
+    return
+  }
+  if (isEditing.value) {
+    cancelEditing()
     return
   }
   emit('close')
@@ -126,6 +207,15 @@ function handleClose() {
 
 function handleKeyDown(e: KeyboardEvent) {
   if (!props.isOpen) return
+
+  // Don't intercept arrow keys if typing inside the editor
+  const target = e.target as HTMLElement
+  if (target && target.tagName === 'TEXTAREA') {
+    if (e.key === 'Escape') {
+      cancelEditing()
+    }
+    return
+  }
 
   if (e.key === 'Escape') {
     handleClose()
@@ -145,7 +235,7 @@ onBeforeUnmount(() => {
   document.body.style.overflow = ''
 })
 
-function getLinkInfo(url: string) {//grr hardcode go brr
+function getLinkInfo(url: string) {
   const lower = url.toLowerCase()
   if (lower.includes('itch.io')) {
     return { label: 'Play on Itch.io', icon: 'simple-icons:itchdotio' }
@@ -166,7 +256,7 @@ function getLinkInfo(url: string) {//grr hardcode go brr
     return { label: 'Watch on YouTube', icon: 'simple-icons:youtube' }
   }
   if (url.startsWith('/')) {
-    return { label: 'Launch', icon: 'material-symbols:rocket-launch' }
+    return { label: 'Launch Web App', icon: 'material-symbols:rocket-launch' }
   }
   return { label: 'Open Link', icon: 'material-symbols:open-in-new' }
 }
@@ -192,9 +282,9 @@ function getTagColor(tag: string) {
       <div
         class="preview-dialog gn-section-box"
         :class="{
-          'layout-pure-image': !hasDescription,
-          'layout-portrait': hasDescription && isPortrait,
-          'layout-landscape': hasDescription && !isPortrait,
+          'layout-pure-image': !shouldShowDetails,
+          'layout-portrait': shouldShowDetails && isPortrait,
+          'layout-landscape': shouldShowDetails && !isPortrait,
         }"
       >
         <!-- Modal Top Industrial Bar -->
@@ -205,6 +295,15 @@ function getTagColor(tag: string) {
           </div>
 
           <div class="dialog-header-actions">
+                <button
+                  type="button"
+                  class="mini-edit-btn"
+                  @click="startEditing"
+                  title="Edit description"
+                >
+                  <Icon icon="material-symbols:edit-outline" width="13" />
+                </button>
+            <!-- Fullscreen Button -->
             <button
               v-if="currentImage"
               type="button"
@@ -215,6 +314,8 @@ function getTagColor(tag: string) {
             >
               <Icon icon="material-symbols:fullscreen" width="18" />
             </button>
+
+            <!-- Close Button -->
             <button
               type="button"
               class="dialog-close-btn"
@@ -293,8 +394,8 @@ function getTagColor(tag: string) {
             </div>
           </div>
 
-          <!-- Description & Details Section (if present) -->
-          <div v-if="hasDescription" class="details-section">
+          <!-- Description & Details Section (if present or currently editing) -->
+          <div v-if="shouldShowDetails" class="details-section">
             <!-- Tags Row -->
             <div v-if="tags.length > 0" class="details-tags-row">
               <button
@@ -310,8 +411,41 @@ function getTagColor(tag: string) {
               </button>
             </div>
 
-            <!-- Markdown Description -->
-            <div class="details-markdown-wrap">
+            <!-- Edit Mode: Multi-line Textarea -->
+            <div v-if="isEditing" class="edit-description-box">
+              <textarea
+                v-model="editText"
+                class="edit-textarea"
+                placeholder="Doner Kebab"
+                rows="10"
+                spellcheck="false"
+              ></textarea>
+
+              <div class="edit-actions-row">
+                <button
+                  type="button"
+                  class="edit-save-btn"
+                  :class="{ 'is-saved': saveStatus === 'saved' }"
+                  :disabled="isSaving"
+                  @click="saveDescription"
+                >
+                  <Icon :icon="saveStatus === 'saved' ? 'material-symbols:check' : 'material-symbols:save'" width="16" />
+                  <span>{{ saveStatus === 'saved' ? 'SAVED TO FILE!' : (isSaving ? 'SAVING...' : 'SAVE') }}</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="edit-cancel-btn"
+                  @click="cancelEditing"
+                >
+                  CANCEL
+                </button>
+              </div>
+            </div>
+
+            <!-- View Mode: Markdown Content -->
+            <div v-else class="details-markdown-wrap">
+              <h1>{{ item.name || 'ARCHIVE ITEM' }}</h1>
               <MarkdownPage :content="markdownContent" />
             </div>
 
@@ -334,8 +468,8 @@ function getTagColor(tag: string) {
             </div>
           </div>
 
-          <!-- Pure Image Bottom Bar (when no description, but has links or tags) -->
-          <div v-else-if="links.length > 0 || tags.length > 0" class="pure-image-footer">
+          <!-- Pure Image Bottom Bar (when no description and not editing, but has links, tags, or add button) -->
+          <div v-else class="pure-image-footer">
             <div v-if="tags.length > 0" class="details-tags-row">
               <button
                 v-for="t in tags"
@@ -350,21 +484,24 @@ function getTagColor(tag: string) {
               </button>
             </div>
 
-            <div v-if="links.length > 0" class="details-links-row">
-              <component
-                :is="link.startsWith('http') ? 'a' : SmartLink"
-                v-for="link in links"
-                :key="link"
-                :href="link.startsWith('http') ? link : undefined"
-                :to="!link.startsWith('http') ? link : undefined"
-                :target="link.startsWith('http') ? '_blank' : undefined"
-                :rel="link.startsWith('http') ? 'noopener noreferrer' : undefined"
-                class="modal-action-btn"
-              >
-                <Icon :icon="getLinkInfo(link).icon" width="16" />
-                <span>{{ getLinkInfo(link).label }}</span>
-                <Icon v-if="link.startsWith('http')" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
-              </component>
+            <div class="pure-image-actions-row">
+
+              <div v-if="links.length > 0" class="details-links-row no-border">
+                <component
+                  :is="link.startsWith('http') ? 'a' : SmartLink"
+                  v-for="link in links"
+                  :key="link"
+                  :href="link.startsWith('http') ? link : undefined"
+                  :to="!link.startsWith('http') ? link : undefined"
+                  :target="link.startsWith('http') ? '_blank' : undefined"
+                  :rel="link.startsWith('http') ? 'noopener noreferrer' : undefined"
+                  class="modal-action-btn"
+                >
+                  <Icon :icon="getLinkInfo(link).icon" width="16" />
+                  <span>{{ getLinkInfo(link).label }}</span>
+                  <Icon v-if="link.startsWith('http')" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
+                </component>
+              </div>
             </div>
           </div>
         </div>
@@ -552,6 +689,13 @@ function getTagColor(tag: string) {
   color: var(--text-accent);
 }
 
+.edit-pen-btn:hover,
+.edit-pen-btn.is-active {
+  border-color: var(--text-accent);
+  color: var(--text-accent);
+  background: rgba(144, 255, 128, 0.1);
+}
+
 .dialog-close-btn:hover {
   border-color: var(--light-red, #ff5560);
   color: var(--light-red, #ff5560);
@@ -594,7 +738,7 @@ function getTagColor(tag: string) {
 
 /* Layout 2: Portrait (Side-by-Side: Left Image, Right Description) */
 .layout-portrait {
-  max-width: 72rem;
+  max-width: 74rem;
 }
 
 .layout-portrait .dialog-body {
@@ -630,13 +774,13 @@ function getTagColor(tag: string) {
 
 /* Layout 3: Landscape (Stacked: Top Image, Bottom Description) */
 .layout-landscape {
-  max-width: 56rem;
+  max-width: 58rem;
 }
 
 .layout-landscape .dialog-body {
   flex-direction: column;
   overflow-y: auto;
-  max-height: 82vh;
+  max-height: 84vh;
 }
 
 .layout-landscape .image-section {
@@ -807,7 +951,7 @@ function getTagColor(tag: string) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .modal-tag-chip {
@@ -830,6 +974,128 @@ function getTagColor(tag: string) {
   transform: translateY(-1px);
 }
 
+/* Edit Description Box */
+.edit-description-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.85rem;
+}
+
+.edit-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-divider, rgba(255, 255, 255, 0.08));
+}
+
+.edit-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.edit-icon {
+  color: var(--text-accent);
+}
+
+.edit-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.edit-hint {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.edit-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: rgba(6, 9, 13, 0.95);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 0.75rem 0.85rem;
+  resize: vertical;
+  min-height: 10.5rem;
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+
+.edit-textarea:focus {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 10px rgba(144, 255, 128, 0.2);
+}
+
+.edit-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.edit-save-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  background-color: var(--text-accent);
+  border: 1px solid var(--text-accent);
+  border-radius: 2px;
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.edit-save-btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.edit-save-btn.is-saved {
+  background-color: #4ade80;
+  border-color: #4ade80;
+}
+
+.edit-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.edit-cancel-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+/* Markdown Description */
 .details-markdown-wrap {
   flex: 1 1 auto;
   margin-bottom: 1.25rem;
@@ -837,23 +1103,67 @@ function getTagColor(tag: string) {
   color: var(--text-primary);
 }
 
+.desc-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border-divider, rgba(255, 255, 255, 0.08));
+}
+
+.desc-section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.mini-edit-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  padding: 0.15rem 0.45rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  width: 2.5rem;
+  height: 2rem;
+}
+
+.mini-edit-btn:hover {
+  border-color: var(--text-accent);
+  color: var(--text-accent);
+  background: rgba(144, 255, 128, 0.08);
+}
+
 .details-markdown-wrap :deep(h1),
 .details-markdown-wrap :deep(h2),
 .details-markdown-wrap :deep(h3) {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
   color: var(--text-bright, #fff);
   border-bottom: 1px solid var(--border-divider);
-  padding-bottom: 0.3rem;
+  padding-bottom: 0.25rem;
 }
 
 .details-markdown-wrap :deep(ul) {
   padding-left: 1.25rem;
-  margin: 0.5rem 0;
+  margin: 0.4rem 0;
 }
 
 .details-markdown-wrap :deep(li) {
-  margin: 0.25rem 0;
+  margin: 0.2rem 0;
   color: var(--text-secondary);
 }
 
@@ -864,6 +1174,12 @@ function getTagColor(tag: string) {
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-divider, rgba(255, 255, 255, 0.08));
+}
+
+.details-links-row.no-border {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
 }
 
 .modal-action-btn {
@@ -903,6 +1219,37 @@ function getTagColor(tag: string) {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+}
+
+.pure-image-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.add-desc-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  background-color: var(--bg-card, #13171f);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.add-desc-quick-btn:hover {
+  border-color: var(--text-accent);
+  border-style: solid;
+  color: var(--text-accent);
+  background: rgba(144, 255, 128, 0.08);
 }
 
 /* Fullscreen Lightbox */

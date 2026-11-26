@@ -201,6 +201,7 @@
       :item="selectedItem"
       @close="closePreview"
       @tag-click="addTag"
+      @update-description="handleUpdateDescription"
     />
   </div>
 </template>
@@ -222,6 +223,10 @@ const router = useRouter();
 
 const selectedItem = ref<ArchiveItem | null>(null);
 const isModalOpen = ref(false);
+
+function handleUpdateDescription(payload: { item: ArchiveItem; description: string[] }) {
+  payload.item.description = payload.description;
+}
 
 function openPreview(item: ArchiveItem) {
   selectedItem.value = item;
@@ -646,7 +651,6 @@ const totalFilteredCount = computed(() => {
   border: 1px solid var(--border-focus);
   border-radius: 4px;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(12px);
   z-index: 100;
   overflow: hidden;
   display: flex;

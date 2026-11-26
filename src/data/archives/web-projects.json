@@ -10,6 +10,11 @@
     "tags": [
       "Javascript",
       "Web"
+    ],
+    "description": [
+      "**Reversi** is an abstract strategy board game for two players, played on an 8×8 uncheckered board. It was invented in 1883. **Othello**, a variant with a fixed initial setup of the board, was patented in 1971.",
+      "",
+      "Two players compete, using 64 identical game pieces (\"disks\") that are light on one side and dark on the other. Each player chooses one color to use throughout the game. Players take turns placing one disk on an empty square, with their assigned color facing up. After a play is made, any disks of the opponent's color that lie in a straight line bounded by the one just played and another one in the current player's color are turned over. When all playable empty squares are filled, the player with more disks showing in their own color wins the game."
     ]
   },
   {
@@ -24,6 +29,11 @@
       "Javascript",
       "Web",
       "Tool"
+    ],
+    "description": [
+      "View Panoramas / HDRI / 360 images as a sphere!",
+      "",
+      "how they are meant to be viewed in the first place"
     ]
   },
   {
