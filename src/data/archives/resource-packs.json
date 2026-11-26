@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Fancy Fences",
+    "links": [
+      "https://modrinth.com/resourcepack/gn-fancy-fences"
+    ],
+    "images": [
+      "https://cdn.modrinth.com/data/6Nchtej4/images/5684a49e3eae78f967ad5d3054fe8e47bb92fdfb.png"
+    ],
+    "tags": [
+      "Resource Pack",
+      "Minecraft",
+      "Modrinth"
+    ]
+  },
+  {
+    "name": "3D Redstone",
+    "links": [
+      "https://modrinth.com/resourcepack/gn-redstone3d"
+    ],
+    "images": [
+      "https://cdn.modrinth.com/data/tIgl7EnR/images/628725a84bb1bdb3db624e7fd3305a579d3b5689.png"
+    ],
+    "tags": [
+      "Resource Pack",
+      "Minecraft",
+      "Redstone"
+    ]
+  },
+  {
+    "name": "Opaque Cores",
+    "links": [
+      "https://modrinth.com/resourcepack/opaque-sticky-cores"
+    ],
+    "images": [
+      "https://cdn.modrinth.com/data/CEwbv3sR/images/761accd11ee18afd84756e6272c38e6ec0d0861a.png"
+    ],
+    "tags": [
+      "Resource Pack",
+      "Minecraft",
+      "Modrinth"
+    ]
+  }
+]

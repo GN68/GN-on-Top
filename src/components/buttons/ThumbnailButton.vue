@@ -1,18 +1,28 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import SmartLink from '@/components/utils/SmartLink.vue'
 
 const props = defineProps<{
   title?: string
-  desc?: string
+  images?: string[]
   img?: string
-  id?: string
+  links?: string[]
   tags?: string[]
+  description?: string[]
+  desc?: string
+  id?: string
 }>()
 
-const hasContent = computed(() => !!(props.title || props.desc))
-const isDisabled = computed(() => !props.id)
-const isUrl = computed(() => props.title?.startsWith('https://') ?? false)
+defineEmits<{
+  (e: 'tag-click', tag: string): void
+  (e: 'click'): void
+}>()
+
+const primaryImage = computed(() => {
+  if (props.images && props.images.length > 0) return props.images[0]
+  return props.img || ''
+})
+
+const hasContent = computed(() => !!props.title)
 
 function tagColor(tag: string) {
   let hash = 0
@@ -23,178 +33,237 @@ function tagColor(tag: string) {
   const hue = Math.abs(hash) % 360
   return `hsl(${hue}, 40%, 60%)`
 }
-
 </script>
 
 <template>
-  <component :is="id ? SmartLink : 'div'" :to="id" class="card" :class="{
-    'image-only': !hasContent,
-    'disabled': isDisabled
-  }">
-    <div class="thumbnail" :style="img ? { backgroundImage: `url(${img})` } : undefined" />
+  <div
+    class="card"
+    :class="{
+      'image-only': !hasContent,
+    }"
+    role="button"
+    tabindex="0"
+    @click="$emit('click')"
+    @keydown.enter.prevent="$emit('click')"
+    @keydown.space.prevent="$emit('click')"
+  >
+    <div class="thumbnail-wrap">
+      <img
+        v-if="primaryImage"
+        :src="primaryImage"
+        loading="lazy"
+        class="thumbnail"
+        alt=""
+      />
+      <div v-else class="thumbnail" />
+
+      <span v-if="images && images.length > 1" class="image-count-badge">
+        {{ images.length }} IMGS
+      </span>
+    </div>
 
     <div v-if="hasContent" class="card-content">
-      <img v-if="isUrl" :src="title" style="max-height: 4rem; max-width: 100%;" class="title" />
-
-      <h1 v-else-if="title" class="title">
+      <h1 v-if="title" class="title">
         {{ title }}
       </h1>
 
-      <div v-if="desc" class="description">
-        {{ desc }}
-      </div>
       <div class="tag-list">
-        <div v-for="item in tags" :key="item" class="tag" :style="{backgroundColor: tagColor(item)}">
-        {{item}}
-      </div>
+        <button
+          v-for="item in tags"
+          :key="item"
+          type="button"
+          class="tag"
+          :style="{ backgroundColor: tagColor(item) }"
+          @click.stop.prevent="$emit('tag-click', item)"
+          :title="`Filter by ${item}`"
+        >
+          {{ item }}
+        </button>
       </div>
     </div>
-  </component>
+  </div>
 </template>
 
 <style scoped>
 .card {
   color: var(--clr-text);
   border-radius: 2px;
-  height: 25rem;
+  height: 18.5rem;
+  width: 100%;
+  min-width: 0;
 
   display: flex;
   position: relative;
   flex-direction: column;
-  justify-content: start;
+  justify-content: flex-start;
   box-sizing: border-box;
 
-  background-color: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.178);
+  background-color: var(--bg-card, rgba(10, 13, 18, 0.88));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.15));
 
-  background-size: cover;
-  background-position: center;
-
-  transition: all 0.1s ease-in-out;
+  transition: all 0.12s ease-in-out;
+  cursor: pointer;
+  user-select: none;
 }
 
 .tag {
-  border-radius: 0.25rem;
-  padding-left: 0.2rem;
-  padding-right: 0.1rem;
-  white-space-collapse: collapse;
-  color: black;
-  text-wrap: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 2px;
+  padding: 0.15rem 0.35rem;
+  color: #000;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.tag:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+
+.tag:active {
+  transform: translateY(0);
 }
 
 .tag-list {
   display: flex;
-  gap: 0.2rem;
-  flex-wrap:wrap;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  width: 100%;
+  min-width: 0;
+  max-height: 2.2rem;
+  overflow: hidden;
 }
 
 .card:hover {
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--text-bright, #ffffff);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
-
 
 .card::after {
   --clr-outline: var(--white);
   --corner-size: 16px;
+  --corner-width: 2px;
+  --corner-space: -1px;
 
-  position: absolute;
   content: "";
-  inset: -3px;
-
+  position: absolute;
+  top: var(--corner-space);
+  left: var(--corner-space);
+  bottom: var(--corner-space);
+  right: var(--corner-space);
+  pointer-events: none;
   background:
-    linear-gradient(to right, var(--clr-outline) 1px, transparent 1px) 0 0,
-    linear-gradient(to bottom, var(--clr-outline) 1px, transparent 1px) 0 0,
-    linear-gradient(to left, var(--clr-outline) 1px, transparent 1px) 100% 0,
-    linear-gradient(to bottom, var(--clr-outline) 1px, transparent 1px) 100% 0,
-
-    linear-gradient(to right, var(--clr-outline) 1px, transparent 1px) 0 100%,
-    linear-gradient(to top, var(--clr-outline) 1px, transparent 1px) 0 100%,
-    linear-gradient(to left, var(--clr-outline) 1px, transparent 1px) 100% 100%,
-    linear-gradient(to top, var(--clr-outline) 1px, transparent 1px) 100% 100%;
-
+    linear-gradient(to right, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 0 0,
+    linear-gradient(to right, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 0 100%,
+    linear-gradient(to left, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 100% 0,
+    linear-gradient(to left, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 100% 100%,
+    linear-gradient(to bottom, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 0 0,
+    linear-gradient(to bottom, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 100% 0,
+    linear-gradient(to top, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 0 100%,
+    linear-gradient(to top, var(--clr-outline) var(--corner-width), transparent var(--corner-width)) 100% 100%;
   background-repeat: no-repeat;
   background-size: var(--corner-size) var(--corner-size);
-
-  border: 1px solid rgba(255, 255, 255, 0.158);
-  transition: all 0.1s ease-in-out;
+  z-index: 2;
+  opacity: 0.35;
+  transition: all 0.12s ease-in-out;
 }
 
 .card:hover::after {
-  --clr-outline: var(--light-green);
-  inset: -8px;
-}
-
-/* Disabled */
-
-.card.disabled {
-  cursor: default;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.card.disabled .card-content {
-  opacity: 0.6;
-}
-
-.card.disabled::after,
-.card.disabled:hover::after {
-  --clr-outline: #666;
-  inset: -3px;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.card.disabled:hover {
-  color: var(--clr-text);
-  border-color: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+  --clr-outline: var(--text-accent);
 }
 
 /* Thumbnail */
+.thumbnail-wrap {
+  position: relative;
+  width: 100%;
+  height: 68%;
+  min-height: 68%;
+  overflow: hidden;
+}
 
 .thumbnail {
   width: 100%;
-  height: 70%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   background-size: cover;
   background-position: center;
   z-index: 0;
+  border-bottom: 1px solid var(--border-divider, rgba(255, 255, 255, 0.08));
+  display: block;
 }
 
+.card.image-only {
+  height: 22rem;
+}
+
+.card.image-only .thumbnail-wrap,
 .card.image-only .thumbnail {
   height: 100%;
+  border-bottom: none;
+}
+
+.image-count-badge {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  padding: 0.15rem 0.4rem;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Content */
-
 .card-content {
-  width: auto;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  justify-content: start;
+  align-items: flex-start;
+  justify-content: space-between;
 
-  padding-left: 0.25rem;
-  min-height: 8rem;
-  padding-right: 0.25rem;
-  padding-bottom: 0.25rem;
-
-  text-overflow: ellipsis;
+  padding: 0.55rem 0.65rem 0.55rem 0.65rem;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .title {
   margin: 0;
   display: block;
   z-index: 1;
-  text-overflow: ellipsis;
-}
-
-.description {
-  margin-top: 0.25rem;
-  z-index: 1;
-  flex-grow: 1;
+  width: 100%;
+  min-width: 0;
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0;
   width: 100%;
+  min-width: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;

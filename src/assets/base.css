@@ -190,15 +190,15 @@ button:hover {
 @keyframes buttonPress {
   0% {
     background: #000000;
-    color: #ffffff;
+    color: var(--text-accent);
   }
   25% {
-    background: #ffffff;
+    background: var(--text-accent);
     color: #000000;
   }
   50% {
     background: #000000;
-    color: #ffffff;
+    color: var(--text-accent);
   }
 }
 
