@@ -23,6 +23,9 @@ const currentImageIndex = ref(0)
 const isPortrait = ref(false)
 const isFullscreen = ref(false)
 
+// Dev-only editor flag
+const isDev = import.meta.env.DEV
+
 // Edit mode state
 const isEditing = ref(false)
 const editText = ref('')
@@ -37,7 +40,7 @@ const hasDescription = computed(() => {
 })
 
 const shouldShowDetails = computed(() => {
-  return hasDescription.value || isEditing.value
+  return hasDescription.value || (isDev && isEditing.value)
 })
 
 const markdownContent = computed(() => {
@@ -133,6 +136,7 @@ function closeFullscreen() {
 }
 
 function startEditing() {
+  if (!isDev) return
   editText.value = (props.item?.description || []).join('\n')
   isEditing.value = true
   saveStatus.value = 'idle'
@@ -144,7 +148,7 @@ function cancelEditing() {
 }
 
 async function saveDescription() {
-  if (!props.item) return
+  if (!isDev || !props.item) return
   isSaving.value = true
   saveStatus.value = 'idle'
 
@@ -198,7 +202,7 @@ function handleClose() {
     isFullscreen.value = false
     return
   }
-  if (isEditing.value) {
+  if (isDev && isEditing.value) {
     cancelEditing()
     return
   }
@@ -210,7 +214,7 @@ function handleKeyDown(e: KeyboardEvent) {
 
   // Don't intercept arrow keys if typing inside the editor
   const target = e.target as HTMLElement
-  if (target && target.tagName === 'TEXTAREA') {
+  if (isDev && target && target.tagName === 'TEXTAREA') {
     if (e.key === 'Escape') {
       cancelEditing()
     }
@@ -295,14 +299,16 @@ function getTagColor(tag: string) {
           </div>
 
           <div class="dialog-header-actions">
-                <button
-                  type="button"
-                  class="mini-edit-btn"
-                  @click="startEditing"
-                  title="Edit description"
-                >
-                  <Icon icon="material-symbols:edit-outline" width="13" />
-                </button>
+            <!-- Edit Button (Dev Only) -->
+            <button
+              v-if="isDev"
+              type="button"
+              class="mini-edit-btn"
+              @click="startEditing"
+              title="Edit description"
+            >
+              <Icon icon="material-symbols:edit-outline" width="13" />
+            </button>
             <!-- Fullscreen Button -->
             <button
               v-if="currentImage"
@@ -411,8 +417,8 @@ function getTagColor(tag: string) {
               </button>
             </div>
 
-            <!-- Edit Mode: Multi-line Textarea -->
-            <div v-if="isEditing" class="edit-description-box">
+            <!-- Edit Mode: Multi-line Textarea (Dev Only) -->
+            <div v-if="isDev && isEditing" class="edit-description-box">
               <textarea
                 v-model="editText"
                 class="edit-textarea"

@@ -10,16 +10,6 @@
     ]
   },
   {
-    "name": "Aeliana Spooky",
-    "images": [
-      "/animations/aeliana_spooky.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Aeliana"
-    ]
-  },
-  {
     "name": "Aljarra Run",
     "images": [
       "/animations/aljarra_run.gif"
@@ -51,15 +41,6 @@
       "Anby",
       "ZZZ",
       "Combat"
-    ],
-    "description": [
-      "### Anby Demara — Combat Combo",
-      "",
-      "A fast slash attack animation clip created for **Anby Demara** from Zenless Zone Zero.",
-      "",
-      "- **Character:** Anby Demara",
-      "- **Category:** 3D Combat Action",
-      "- **Software:** Blender"
     ]
   },
   {
@@ -118,18 +99,6 @@
     ]
   },
   {
-    "name": "Anby Walk Back",
-    "images": [
-      "/animations/anby_walk_back.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Anby",
-      "ZZZ",
-      "Locomotion"
-    ]
-  },
-  {
     "name": "Anby Walk",
     "images": [
       "/animations/anby_walk.gif"
@@ -142,24 +111,14 @@
     ]
   },
   {
-    "name": "Calamari Run",
+    "name": "Anby Walk Back",
     "images": [
-      "/animations/calamari_run.gif"
+      "/animations/anby_walk_back.gif"
     ],
     "tags": [
       "Animation",
-      "Calamari",
-      "Locomotion"
-    ]
-  },
-  {
-    "name": "Calamari Walk",
-    "images": [
-      "/animations/calamari_walk.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Calamari",
+      "Anby",
+      "ZZZ",
       "Locomotion"
     ]
   },
@@ -227,17 +186,6 @@
     ]
   },
   {
-    "name": "Commander Solina Run Front",
-    "images": [
-      "/animations/commanderSolina_run_front.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Solina",
-      "Locomotion"
-    ]
-  },
-  {
     "name": "Commander Solina Run",
     "images": [
       "/animations/commanderSolina_run.gif"
@@ -249,9 +197,9 @@
     ]
   },
   {
-    "name": "Commander Solina Slowwalk V2",
+    "name": "Commander Solina Run Front",
     "images": [
-      "/animations/commanderSolina_slowwalk%20v2.gif"
+      "/animations/commanderSolina_run_front.gif"
     ],
     "tags": [
       "Animation",
@@ -271,9 +219,9 @@
     ]
   },
   {
-    "name": "Commander Solina Walk Front",
+    "name": "Commander Solina Slowwalk V2",
     "images": [
-      "/animations/commanderSolina_walk_front.gif"
+      "/animations/commanderSolina_slowwalk%20v2.gif"
     ],
     "tags": [
       "Animation",
@@ -293,6 +241,17 @@
     ]
   },
   {
+    "name": "Commander Solina Walk Front",
+    "images": [
+      "/animations/commanderSolina_walk_front.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Solina",
+      "Locomotion"
+    ]
+  },
+  {
     "name": "Death",
     "images": [
       "/animations/death.gif"
@@ -302,7 +261,18 @@
     ]
   },
   {
-    "name": "Ezgif 3d6866825d36e1",
+    "name": "Ena Climb",
+    "images": [
+      "/animations/ena%20climb.gif"
+    ],
+    "tags": [
+      "Animation",
+      "ENA",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "ENA FULL PREVIEW",
     "images": [
       "/animations/ezgif-3d6866825d36e1.gif"
     ],
@@ -311,32 +281,34 @@
     ]
   },
   {
-    "name": "Ezgif 833ad762c6363092",
+    "name": "Ena Run",
+    "images": [
+      "/animations/ena%20run.gif"
+    ],
+    "tags": [
+      "Animation",
+      "ENA",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Ena Walk",
+    "images": [
+      "/animations/ena%20walk.gif"
+    ],
+    "tags": [
+      "Animation",
+      "ENA",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "FIGSHIPS THUMBNAIL",
     "images": [
       "/animations/ezgif-833ad762c6363092.gif"
     ],
     "tags": [
       "Animation"
-    ]
-  },
-  {
-    "name": "Ghasty Skate",
-    "images": [
-      "/animations/ghasty_skate.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Ghasty"
-    ]
-  },
-  {
-    "name": "Ghasty Staff",
-    "images": [
-      "/animations/ghasty_staff.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Ghasty"
     ]
   },
   {
@@ -380,7 +352,28 @@
     ]
   },
   {
-    "name": "Gnanime Dance",
+    "name": "GN California",
+    "images": [
+      "/animations/gn%20california.gif"
+    ],
+    "tags": [
+      "Animation",
+      "GN",
+      "Dance"
+    ]
+  },
+  {
+    "name": "GN Collapse",
+    "images": [
+      "/animations/gn%20collapse.gif"
+    ],
+    "tags": [
+      "Animation",
+      "GN"
+    ]
+  },
+  {
+    "name": "GN LOW POLY Dance",
     "images": [
       "/animations/gnanime_dance.gif"
     ],
@@ -391,9 +384,31 @@
     ]
   },
   {
-    "name": "Gnanime Run",
+    "name": "GN LOW POLY Run",
     "images": [
       "/animations/gnanime_run.gif"
+    ],
+    "tags": [
+      "Animation",
+      "GN",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "GN Run",
+    "images": [
+      "/animations/gn%20run.gif"
+    ],
+    "tags": [
+      "Animation",
+      "GN",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "GN Walk",
+    "images": [
+      "/animations/gn%20walk.gif"
     ],
     "tags": [
       "Animation",
@@ -428,6 +443,17 @@
     ],
     "tags": [
       "Animation",
+      "GN"
+    ]
+  },
+  {
+    "name": "Gnundam Walk",
+    "images": [
+      "/animations/gnundam%20walk.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Locomotion",
       "GN"
     ]
   },
@@ -533,23 +559,51 @@
     ]
   },
   {
-    "name": "Miku1",
+    "name": "Mesmerizer Miku Run",
     "images": [
-      "/animations/miku1.gif"
+      "/animations/mesmerizer%20miku%20run.gif"
     ],
     "tags": [
       "Animation",
-      "Miku"
+      "Miku",
+      "Mesmerizer",
+      "Locomotion"
     ]
   },
   {
-    "name": "Miku2",
+    "name": "Mesmerizer Miku Walk",
     "images": [
-      "/animations/miku2.gif"
+      "/animations/mesmerizer%20miku%20walk.gif"
     ],
     "tags": [
       "Animation",
-      "Miku"
+      "Miku",
+      "Mesmerizer",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Mesmerizer Teto Run",
+    "images": [
+      "/animations/mesmerizer%20teto%20run.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Teto",
+      "Mesmerizer",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Mesmerizer Teto Walk",
+    "images": [
+      "/animations/mesmerizer%20teto%20walk.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Teto",
+      "Mesmerizer",
+      "Locomotion"
     ]
   },
   {
@@ -582,43 +636,13 @@
     ]
   },
   {
-    "name": "Previz1",
+    "name": "Robot",
     "images": [
-      "/animations/previz1.gif"
+      "/animations/robot.gif"
     ],
     "tags": [
       "Animation",
-      "Previz"
-    ]
-  },
-  {
-    "name": "Previz2",
-    "images": [
-      "/animations/previz2.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Previz"
-    ]
-  },
-  {
-    "name": "Previz3",
-    "images": [
-      "/animations/previz3.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Previz"
-    ]
-  },
-  {
-    "name": "Previz4",
-    "images": [
-      "/animations/previz4.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Previz"
+      "Robot"
     ]
   },
   {
@@ -632,33 +656,36 @@
     ]
   },
   {
-    "name": "Robot",
+    "name": "Shiji Attack Left",
     "images": [
-      "/animations/robot.gif"
+      "/animations/shiji%20attack%20left.gif"
     ],
     "tags": [
       "Animation",
-      "Robot"
+      "Shiji",
+      "Combat"
     ]
   },
   {
-    "name": "Shiji Bell Spam Faster",
+    "name": "Shiji Attack Right",
     "images": [
-      "/animations/shiji%20bell%20spam%20faster.gif"
+      "/animations/shiji%20attack%20right.gif"
     ],
     "tags": [
       "Animation",
-      "Shiji"
+      "Shiji",
+      "Combat"
     ]
   },
   {
-    "name": "Shiji Bell Spam",
+    "name": "Shiji Attack Spin",
     "images": [
-      "/animations/shiji%20bell%20spam.gif"
+      "/animations/shiji%20attack%20spin.gif"
     ],
     "tags": [
       "Animation",
-      "Shiji"
+      "Shiji",
+      "Combat"
     ]
   },
   {
@@ -672,9 +699,9 @@
     ]
   },
   {
-    "name": "Shiji Chair Explode",
+    "name": "Shiji Fumo",
     "images": [
-      "/animations/shiji%20chair%20explode.gif"
+      "/animations/shiji%20fumo.gif"
     ],
     "tags": [
       "Animation",
@@ -682,9 +709,9 @@
     ]
   },
   {
-    "name": "Shiji Left Sword Unequip [WIP]",
+    "name": "Shiji Hood",
     "images": [
-      "/animations/shiji%20left%20sword%20unequip%20%5BWIP%5D.gif"
+      "/animations/shiji%20hood.gif"
     ],
     "tags": [
       "Animation",
@@ -692,20 +719,19 @@
     ]
   },
   {
-    "name": "Shiji Lonely Dance",
+    "name": "Shiji Naruto",
     "images": [
-      "/animations/shiji%20lonely%20dance.gif"
+      "/animations/shiji%20naruto.gif"
     ],
     "tags": [
       "Animation",
-      "Shiji",
-      "Dance"
+      "Shiji"
     ]
   },
   {
-    "name": "Shiji Sneeze Strong",
+    "name": "Shiji Recover",
     "images": [
-      "/animations/shiji%20sneeze%20strong.gif"
+      "/animations/shiji%20recover.gif"
     ],
     "tags": [
       "Animation",
@@ -723,13 +749,34 @@
     ]
   },
   {
-    "name": "Shiji Throw",
+    "name": "Shiji Stool",
     "images": [
-      "/animations/shiji%20throw.gif"
+      "/animations/shiji%20stool.gif"
     ],
     "tags": [
       "Animation",
       "Shiji"
+    ]
+  },
+  {
+    "name": "Shiji Stool Throw",
+    "images": [
+      "/animations/shiji%20stool%20throw.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Shiji"
+    ]
+  },
+  {
+    "name": "Shiji Walk",
+    "images": [
+      "/animations/shiji%20walk.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Shiji",
+      "Locomotion"
     ]
   },
   {

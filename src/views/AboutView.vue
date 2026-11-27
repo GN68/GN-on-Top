@@ -2,6 +2,7 @@
 import ContentPanel from '@/components/ContentPanel.vue'
 import ButtonSecondary from '@/components/buttons/ButtonSecondary.vue'
 import SmartLink from '@/components/utils/SmartLink.vue'
+import SupportersWordCloud from '@/components/SupportersWordCloud.vue'
 import { Icon } from '@iconify/vue'
 
 interface ToolItem {
@@ -62,7 +63,7 @@ const weapons: ToolItem[] = [
     <section class="gn-section-box profile-box">
       <div class="profile-content">
         <div class="avatar-wrap">
-          <img src="@/assets/icons/gn.webp" alt="GN Profile" class="profile-icon" />
+          <img src="@/assets/icons/gn pfp.png" alt="GN Profile" class="profile-icon" />
         </div>
 
         <div class="side-info">
@@ -113,14 +114,8 @@ const weapons: ToolItem[] = [
       </div>
 
       <div class="tools-grid">
-        <a
-          v-for="tool in weapons"
-          :key="tool.num"
-          :href="tool.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="gn-card"
-        >
+        <a v-for="tool in weapons" :key="tool.num" :href="tool.url" target="_blank" rel="noopener noreferrer"
+          class="gn-card">
           <div class="gn-card-left">
             <div class="gn-card-icon">
               <Icon :icon="tool.icon" width="22" />
@@ -142,25 +137,25 @@ const weapons: ToolItem[] = [
     </section>
 
     <div class="gn-callout">
-        <div class="gn-callout-icon">
-          <Icon icon="simple-icons:sketchfab" width="24" />
-        </div>
-        <div class="gn-callout-info">
-          <div class="gn-callout-tag">SHOWCASE ARCHIVE</div>
-          <p class="gn-callout-msg">
-            pls out the <strong>Gallery</strong> section for the things I proudly made! All my
-            work comes from hours of blood, sweat, and washing machines.
-          </p>
-        </div>
-        <SmartLink to="/archives" class="gn-btn">
-          <span class="btn-title-row">
-            <span>VIEW ARCHIVE</span>
-            <Icon icon="material-symbols:arrow-forward" width="14" />
-          </span>
-          <span class="btn-subtag">/archive</span>
-        </SmartLink>
+      <div class="gn-callout-icon">
+        <Icon icon="simple-icons:sketchfab" width="24" />
       </div>
-    
+      <div class="gn-callout-info">
+        <div class="gn-callout-tag">SHOWCASE ARCHIVE</div>
+        <p class="gn-callout-msg">
+          pls out the <strong>Gallery</strong> section for the things I proudly made! All my
+          work comes from hours of blood, sweat, and washing machines.
+        </p>
+      </div>
+      <SmartLink to="/archives" class="gn-btn">
+        <span class="btn-title-row">
+          <span>VIEW ARCHIVE</span>
+          <Icon icon="material-symbols:arrow-forward" width="14" />
+        </span>
+        <span class="btn-subtag">/archive</span>
+      </SmartLink>
+    </div>
+
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
@@ -177,73 +172,50 @@ const weapons: ToolItem[] = [
             <h3 class="col-title">SHOPS</h3>
           </div>
           <div class="buttons-stack">
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:kofi"
-              title="Ko-fi    | Figura Avatars, as GN_ [+3 new]"
-              to="https://ko-fi.com/gn_"
-            />
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:itchdotio"
-              title="Itch.io  | My Games, as gnui.itch.io [+1 new]"
-              to="https://gnui.itch.io"
-            />
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:modrinth"
-              title="Modrinth | My MC Resource Packs, GN"
-              to="https://modrinth.com/user/GN"
-            />
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:sketchfab"
-              title="Fab      | My Models [Empty]"
-              to="https://modrinth.com/user/GN"
-            />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:kofi"
+              title="Ko-fi    | Figura Avatars, as GN_ [+3 new]" to="https://ko-fi.com/gn_" />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:itchdotio"
+              title="Itch.io  | My Games, as gnui.itch.io [+1 new]" to="https://gnui.itch.io" />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:modrinth" title="Modrinth | My MC Resource Packs, GN"
+              to="https://modrinth.com/user/GN" />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:sketchfab" title="Fab      | My Models [Empty]"
+              to="https://modrinth.com/user/GN" />
           </div>
         </div>
 
-        
+
         <div class="link-column">
           <div class="col-header">
             <span class="col-tag">03.B</span>
             <h3 class="col-title">SOCIALS</h3>
           </div>
           <div class="buttons-stack">
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:bluesky"
-              title="Bluesky  | Rarely used, as gnon.top"
-              to="https://bsky.app/profile/gnon.top"
-            />
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:discord"
-              title="Discord  | My Discord, as @GN68s"
-              to="https://discord.com/"
-            />
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:gmail"
-              title="Email    | My Work Email, as gn@gnon.top"
-              to="mailto:mail@gnon.top"
-            />
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:github"
-              title="Github   | My Repositories, as GN68"
-              to="https://github.com/GN68"
-            />
-            <ButtonSecondary
-              class="linkBtns"
-              icon="simple-icons:youtube"
-              title="Youtube  | My Animations, as GNanimates"
-              to="https://www.youtube.com/@GN68s"
-            />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:bluesky" title="Bluesky  | Rarely used, as gnon.top"
+              to="https://bsky.app/profile/gnon.top" />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:discord" title="Discord  | My Discord, as @GN68s"
+              to="https://discord.com/" />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:gmail" title="Email    | My Work Email, as gn@gnon.top"
+              to="mailto:mail@gnon.top" />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:github" title="Github   | My Repositories, as GN68"
+              to="https://github.com/GN68" />
+            <ButtonSecondary class="linkBtns" icon="simple-icons:youtube"
+              title="Youtube  | My Animations, as GNanimates" to="https://www.youtube.com/@GN68s" />
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="gn-section-box">
+      <div class="gn-section-head">
+        <div class="gn-head-left">
+          <span class="gn-head-num">05</span>
+          <h1 class="gn-head-title">SUPPORTERS</h1>
+        </div>
+        
+        <span class="gn-head-badge">&lt;3</span>
+      </div>
+      <SupportersWordCloud />
+
     </section>
 
     <section class="gn-section-box">
@@ -262,33 +234,14 @@ const weapons: ToolItem[] = [
         <div class="edu-text">
           <div class="edu-degree">Bachelor of Science in Computer Science</div>
           <p class="edu-desc">
-            Currently in my <strong class="hl">3rd Year of College</strong>! Staying strong because this is LITERALLY all I do all day
+            Currently in my <strong class="hl">3rd Year of College</strong>! Staying strong because this is LITERALLY
+            all I do all day
           </p>
         </div>
       </div>
     </section>
-    
-    <section class="gn-section-box">
-      <div class="gn-section-head">
-        <div class="gn-head-left">
-          <span class="gn-head-num">05</span>
-          <h2 class="gn-head-title">EDUCATION</h2>
-        </div>
-        <span class="gn-head-badge">ACADEMICS</span>
-      </div>
 
-      <div class="education-card">
-        <div class="edu-badge-icon">
-          <Icon icon="material-symbols:school-outline" width="30" />
-        </div>
-        <div class="edu-text">
-          <div class="edu-degree">Bachelor of Science in Computer Science</div>
-          <p class="edu-desc">
-            Currently in my <strong class="hl">3rd Year of College</strong>! Staying strong because this is LITERALLY all I do all day
-          </p>
-        </div>
-      </div>
-    </section>
+
 
     <div class="secret-spacer">
       <a href="vent/" class="ven">...</a>
@@ -336,19 +289,25 @@ const weapons: ToolItem[] = [
 }
 
 .profile-icon {
-  border-radius: 0.5rem;
+  border-radius: 5rem;
   width: 8.5rem;
   height: 8.5rem;
   object-fit: cover;
   display: block;
-  border: 2px solid rgba(153, 230, 95, 0.5);
-  box-shadow: 0 0 24px rgba(153, 230, 95, 0.2);
+  border: 2px solid rgba(75, 75, 75, 0.5);
+  box-shadow: 0 0 24px rgba(177, 177, 177, 0.2);
+}
+
+.h2-icons {
+  height: 2rem;
+  width: 2rem;
+  transform: translate(0,0.3rem);
 }
 
 .side-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
   min-width: 0;
 }
@@ -533,6 +492,10 @@ const weapons: ToolItem[] = [
   .profile-content {
     flex-direction: column;
     text-align: center;
+  }
+
+  .side-info {
+    align-items: center;
   }
 
   .profile-meta {

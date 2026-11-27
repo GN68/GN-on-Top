@@ -1,51 +1,51 @@
 [
-  {
-    "id": "games",
-    "name": "My Games",
-    "description": "Games I made during game jams! they are all completely free to play",
-    "columns": 3,
-    "file": "games.json"
-  },
-  {
-    "id": "web-projects",
-    "name": "My Web Projects",
-    "description": "online projects you can play around with!",
-    "columns": 3,
-    "file": "web-projects.json"
-  },
-  {
-    "id": "resource-packs",
-    "name": "Minecraft Resource Packs",
-    "description": "Resource packs I made for Minecraft",
-    "columns": 3,
-    "file": "resource-packs.json"
-  },
-  {
-    "id": "avatars-store",
-    "name": "Avatars Store",
-    "description": "Avatars I made for the Figura Mod, that are downloadable, note that some are paid and some are free, check the tags",
-    "columns": 4,
-    "file": "avatars-store.json"
-  },
-  {
-    "id": "private-avatars",
-    "name": "Private Avatars",
-    "description": "My Personal Avatars for the Figura mod, or Avatar Commissions that allowed me to display their avatars here, most did not agree",
-    "columns": 4,
-    "file": "private-avatars.json"
-  },
-  {
-    "id": "animations",
-    "name": "3D Animations",
-    "description": "Collection of 3D character animations, walk cycles, combat clips, and previz",
-    "columns": 4,
-    "file": "animations.json"
-  },
-  {
-    "id": "wallpapers",
-    "name": "Wallpapers",
-    "description": "Click them to view at full screen",
-    "columns": 1,
-    "file": "wallpapers.json"
-  }
+	{
+		"id": "avatars-store",
+		"name": "Avatars Store",
+		"description": "Avatars I made for the Figura Mod, that are downloadable, note that some are paid and some are free, check the tags",
+		"columns": 4,
+		"file": "avatars-store.json"
+	},
+	{
+		"id": "web-projects",
+		"name": "My Web Projects",
+		"description": "online projects you can play around with!",
+		"columns": 3,
+		"file": "web-projects.json"
+	},
+	{
+		"id": "animations",
+		"name": "3D Animations",
+		"description": "Collection of 3D character animations, walk cycles, combat clips, and previz",
+		"columns": 4,
+		"file": "animations.json"
+	},
+	{
+		"id": "games",
+		"name": "My Games",
+		"description": "Games I made during game jams! they are all completely free to play",
+		"columns": 3,
+		"file": "games.json"
+	},
+	{
+		"id": "resource-packs",
+		"name": "Minecraft Resource Packs",
+		"description": "Resource packs I made for Minecraft",
+		"columns": 3,
+		"file": "resource-packs.json"
+	},
+	{
+		"id": "private-avatars",
+		"name": "Private Avatars",
+		"description": "My Personal Avatars for the Figura mod, or Avatar Commissions that allowed me to display their avatars here, most did not agree",
+		"columns": 4,
+		"file": "private-avatars.json"
+	},
+	{
+		"id": "wallpapers",
+		"name": "Wallpapers",
+		"description": "Click them to view at full screen",
+		"columns": 1,
+		"file": "wallpapers.json"
+	}
 ]
