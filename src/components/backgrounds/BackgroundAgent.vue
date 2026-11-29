@@ -166,11 +166,11 @@
 }
 
 .marquee-loop.top-band {
-  animation: agentDrift 600s linear infinite;
+  animation: agentDrift 200s linear infinite;
 }
 
 .marquee-loop.bottom-band {
-  animation: agentDrift 650s linear infinite reverse;
+  animation: agentDrift 250s linear infinite reverse;
 }
 
 .agent-unit {

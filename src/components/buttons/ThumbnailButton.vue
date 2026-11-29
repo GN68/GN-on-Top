@@ -88,7 +88,7 @@ function tagColor(tag: string) {
 .card {
   color: var(--clr-text);
   border-radius: 2px;
-  height: 18.5rem;
+  height: 30.5rem;
   width: 100%;
   min-width: 0;
 

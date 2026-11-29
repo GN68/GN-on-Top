@@ -81,7 +81,6 @@ padding-right: 2rem;
 
   z-index: 100;
   background-color: rgba(12, 15, 20, 0.85);
-  backdrop-filter: blur(8px);
 }
 
 

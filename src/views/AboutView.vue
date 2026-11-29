@@ -4,6 +4,7 @@ import ButtonSecondary from '@/components/buttons/ButtonSecondary.vue'
 import SmartLink from '@/components/utils/SmartLink.vue'
 import SupportersWordCloud from '@/components/SupportersWordCloud.vue'
 import { Icon } from '@iconify/vue'
+import { ref } from 'vue'
 
 interface ToolItem {
   num: string
@@ -25,12 +26,13 @@ const weapons: ToolItem[] = [
   },
   {
     num: '02',
-    name: 'Godot Engine',
-    role: 'GAME DEVELOPMENT',
-    desc: 'Making simple games, and funny tools',
-    url: 'https://godotengine.org/',
-    icon: 'simple-icons:godotengine',
+    name: 'VS Code',
+    role: 'PROGRAMMING',
+    desc: 'My main editor for anything and everything',
+    url: 'https://code.visualstudio.com/',
+    icon: 'simple-icons:visualstudiocode',
   },
+
   {
     num: '03',
     name: 'Blockbench',
@@ -41,21 +43,49 @@ const weapons: ToolItem[] = [
   },
   {
     num: '04',
-    name: 'Inkscape',
-    role: 'GRAPHIC DESIGN',
-    desc: 'Vector arts, UI assets, and stupid emojis',
-    url: 'https://inkscape.org/',
-    icon: 'simple-icons:inkscape',
-  },
-  {
-    num: '05',
     name: 'Aseprite',
     role: 'PIXEL ART & SPRITES',
     desc: 'Where I do my pixel arts for Minecraft',
     url: 'https://www.aseprite.org/',
     icon: 'simple-icons:aseprite',
   },
+  {
+    num: '05',
+    name: 'Godot Engine',
+    role: 'GAME DEVELOPMENT',
+    desc: 'Making simple games, and funny tools',
+    url: 'https://godotengine.org/',
+    icon: 'simple-icons:godotengine',
+  },
+  
+  
+  {
+    num: '06',
+    name: 'Audacity',
+    role: 'AUDIO DESIGN',
+    desc: 'Where I compress or edit audio files',
+    url: 'https://inkscape.org/',
+    icon: 'simple-icons:audacity',
+  },
+  {
+    num: '07',
+    name: 'Intellij Idea',
+    role: 'programming Java',
+    desc: 'My main editor for java',
+    url: 'https://code.visualstudio.com/',
+    icon: 'simple-icons:intellijidea',
+  },
+  {
+    num: '08',
+    name: 'Inkscape',
+    role: 'GRAPHIC DESIGN',
+    desc: 'Vector arts, UI assets, and stupid emojis',
+    url: 'https://inkscape.org/',
+    icon: 'simple-icons:inkscape',
+  },
 ]
+
+const isOpen = ref(false)
 </script>
 
 <template>
@@ -63,9 +93,10 @@ const weapons: ToolItem[] = [
     <section class="gn-section-box profile-box">
       <div class="profile-content">
         <div class="avatar-wrap">
-          <img src="@/assets/icons/gn pfp.png" alt="GN Profile" class="profile-icon" />
+          <img src="@/assets/icons/gn pfp.png" v-if="isOpen" alt="GN Profile" class="profile-icon" />
+          <img src="@/assets/icons/gn.webp" v-else alt="GN Profile" class="profile-icon" />
+          <button @click="isOpen = !isOpen" class="pfp-btn-toggle"></button>
         </div>
-
         <div class="side-info">
           <div class="gn-hero-logo">
             <div class="gn-hero-labels">
@@ -208,10 +239,11 @@ const weapons: ToolItem[] = [
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">05</span>
-          <h1 class="gn-head-title">SUPPORTERS</h1>
+          <span class="gn-head-num">04</span>
+          <h1 class="gn-head-title">MY SUPPORTERS</h1>
+          thankyou to all my ko-fi supporters!
         </div>
-        
+
         <span class="gn-head-badge">&lt;3</span>
       </div>
       <SupportersWordCloud />
@@ -221,7 +253,7 @@ const weapons: ToolItem[] = [
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">04</span>
+          <span class="gn-head-num">05</span>
           <h2 class="gn-head-title">EDUCATION</h2>
         </div>
         <span class="gn-head-badge">ACADEMICS</span>
@@ -298,10 +330,21 @@ const weapons: ToolItem[] = [
   box-shadow: 0 0 24px rgba(177, 177, 177, 0.2);
 }
 
+.pfp-btn-toggle {
+  position: absolute;
+  bottom: 0.3rem;
+  right: 0.3rem;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border-radius: 1rem;
+}
+
 .h2-icons {
   height: 2rem;
   width: 2rem;
-  transform: translate(0,0.3rem);
+  transform: translate(0, 0.3rem);
 }
 
 .side-info {

@@ -603,8 +603,9 @@ function getTagColor(tag: string) {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background-color: rgba(4, 6, 9, 0.88);
-  backdrop-filter: blur(10px);
+  background-image: var(--pattern-hatch);
+  background-color: rgba(19, 19, 19, 0.774);
+
   overflow-y: auto;
 }
 
