@@ -21,6 +21,7 @@ const routes: RouteRecordRaw[] = [
     name: 'home',
     component: HomeView,
     meta: {
+      title: 'Home',
       background: BackgroundHollow
     },
   },
@@ -29,6 +30,7 @@ const routes: RouteRecordRaw[] = [
     name: 'about',
     component: () => import('../views/AboutView.vue'),
      meta: {
+      title: 'About',
       background: BackgroundAgent
     },
   },
@@ -37,6 +39,7 @@ const routes: RouteRecordRaw[] = [
     name: 'vent',
     component: () => import('../views/KebabView.vue'),
     meta: {
+      title: 'Vent',
       background: BackgroundCorrupted
     },
   },
@@ -45,6 +48,7 @@ const routes: RouteRecordRaw[] = [
     name: 'archives',
     component: GalleryView,
     meta: {
+      title: 'Archives',
       background: BackgroundAgent
     },
   },
@@ -53,6 +57,7 @@ const routes: RouteRecordRaw[] = [
     name: 'input',
     component: InputView,
      meta: {
+      title: 'Input',
       background: BackgroundAbout
     },
   },
@@ -60,6 +65,7 @@ const routes: RouteRecordRaw[] = [
     path: '/widgets',
     name: 'widgets',
     meta: {
+      title: 'Widgets',
       background: BackgroundWidgets
     },
     component: WidgetsView
@@ -70,19 +76,24 @@ const routes: RouteRecordRaw[] = [
     component: GalleryItemView,
     props: true,
     meta: {
+      title: 'Gallery',
       background: BackgroundGrid
     },
   },
   {
     path: '/script',
     name: 'script',
-    component: DownloadView
+    component: DownloadView,
+    meta: {
+      title: 'Script'
+    }
   },
   { 
     path: '/:pathMatch(.*)*', 
     name: 'NotFound', 
     component: NotFoundView,
     meta: {
+      title: 'Not Found',
       background: BackgroundMissing
     }
   }, // last resort fallback 404
@@ -127,5 +138,17 @@ router.beforeEach(async (to, from, next) => {
 })
 
 
+
+const BASE_TITLE = 'GN on Top'
+
+router.afterEach((to) => {
+  if (to.name === 'archives' && typeof to.query.item === 'string' && to.query.item.trim()) {
+    document.title = `${BASE_TITLE} - ${to.query.item.trim()}`
+    return
+  }
+
+  const pageTitle = typeof to.meta.title === 'string' ? to.meta.title : ''
+  document.title = pageTitle ? `${BASE_TITLE} - ${pageTitle}` : BASE_TITLE
+})
 
 export default router

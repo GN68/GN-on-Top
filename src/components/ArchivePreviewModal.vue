@@ -417,6 +417,24 @@ function getTagColor(tag: string) {
               </button>
             </div>
 
+            <!-- Links Row -->
+            <div v-if="links.length > 0" class="details-links-row">
+              <component
+                :is="link.startsWith('http') ? 'a' : SmartLink"
+                v-for="link in links"
+                :key="link"
+                :href="link.startsWith('http') ? link : undefined"
+                :to="!link.startsWith('http') ? link : undefined"
+                :target="link.startsWith('http') ? '_blank' : undefined"
+                :rel="link.startsWith('http') ? 'noopener noreferrer' : undefined"
+                class="modal-action-btn"
+              >
+                <Icon :icon="getLinkInfo(link).icon" width="16" />
+                <span>{{ getLinkInfo(link).label }}</span>
+                <Icon v-if="link.startsWith('http')" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
+              </component>
+            </div>
+            
             <!-- Edit Mode: Multi-line Textarea (Dev Only) -->
             <div v-if="isDev && isEditing" class="edit-description-box">
               <textarea
@@ -453,24 +471,6 @@ function getTagColor(tag: string) {
             <div v-else class="details-markdown-wrap">
               <h1>{{ item.name || 'ARCHIVE ITEM' }}</h1>
               <MarkdownPage :content="markdownContent" />
-            </div>
-
-            <!-- Links Row -->
-            <div v-if="links.length > 0" class="details-links-row">
-              <component
-                :is="link.startsWith('http') ? 'a' : SmartLink"
-                v-for="link in links"
-                :key="link"
-                :href="link.startsWith('http') ? link : undefined"
-                :to="!link.startsWith('http') ? link : undefined"
-                :target="link.startsWith('http') ? '_blank' : undefined"
-                :rel="link.startsWith('http') ? 'noopener noreferrer' : undefined"
-                class="modal-action-btn"
-              >
-                <Icon :icon="getLinkInfo(link).icon" width="16" />
-                <span>{{ getLinkInfo(link).label }}</span>
-                <Icon v-if="link.startsWith('http')" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
-              </component>
             </div>
           </div>
 

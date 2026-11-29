@@ -361,6 +361,19 @@ watch(() => route.query, () => {
   parseFromRoute();
 });
 
+watch(
+  [isModalOpen, selectedItem],
+  ([open, item]) => {
+    if (route.name !== 'archives') return;
+    if (open && item?.name) {
+      document.title = `GN on Top - ${item.name}`;
+    } else {
+      document.title = 'GN on Top - Archives';
+    }
+  },
+  { immediate: true }
+);
+
 async function copyShareLink() {
   try {
     syncFiltersToUrl(true);
