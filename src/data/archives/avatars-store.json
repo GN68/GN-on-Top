@@ -1,27 +1,89 @@
 [
   {
+    "name": "Anby Demara",
+    "links": [
+      "https://ko-fi.com/s/0c2f75275c"
+    ],
+    "images": [
+      "/animations/anby_demo1.gif",
+      "/animations/anby_demo2.gif",
+      "https://storage.ko-fi.com/cdn/useruploads/display/2fe45a05-87d7-4f3c-8f80-4de9d482df3d_2026-10-29_00.50.29.png"
+    ],
+    "tags": [
+      "Ko-Fi",
+      "Paid",
+      "Animations",
+      "Blender"
+    ],
+    "description": [
+      "a 3D model remake of a Anby Demara from the hit game Zenless Zone Zero, fully made from scratch in Blender, while keeping the size to under 100kb for you to be able to upload!",
+      "the model is extremely optimized and a one of a kind, a rare feat of quality and file size working together",
+      "",
+      "this model took me more than a month, though its because I have college, I only do this in my free time",
+      "",
+      "## Comes with:",
+      "Comes with:",
+      "   - Walking",
+      "   - Running",
+      "   - Swimming",
+      "   - Jumping",
+      "   - Sneaking",
+      "   - Mining",
+      "   - Sleeping",
+      "   - Attack",
+      "   - Sitting",
+      "   - Flying",
+      "   - and more!",
+      "- ALL fully custom scripts tailored for this avatar specifically to make her look as good as possible! (absolutely all made by me!)",
+      "",
+      "This is the first model ive made taking advantage of bilinear filtering and UVs, allowing for higher quality models with an incredibly small file size!",
+      "I dint just increase the quality of the model, the animations are the best of what I can make in blockbench, who spends 4 hours on a walking animation!?!?",
+      "-# (Blender project file not included)",
+      "",
+      "By purchasing this Avatar, you get future updates for free! note that future updates will only likely to include bug fixes found, as there is literally no more space to add anything, shes literally 98kb right now"
+    ]
+  },
+  {
     "name": "Mesmerizer Miku",
     "links": [
       "https://ko-fi.com/s/ba0e6c2e09"
     ],
     "images": [
+      "/animations/miku49.gif",
+      "/animations/tetonmiku.gif",
       "https://storage.ko-fi.com/cdn/useruploads/display/e79f0f9b-47f4-48a6-994e-d23d96350a06_2026-07-08_02.52.58.png"
     ],
     "tags": [
       "Ko-Fi",
       "Paid",
       "Animations",
-      "Blender",
-      "Lite Face rig"
+      "Blender"
     ],
     "description": [
-      "### Mesmerizer Hatsune Miku",
+      "a 3D model remake of a Blue hair cafe waitress,",
+      "Made completely from scratch in Blender and optimized to fit under 100 KB, making it uploadable while still packing in advanced scripting, animations, and high visual fidelity!",
       "",
-      "Custom Figura avatar model inspired by the *Mesmerizer* music video by 32ki.",
+      "Comes with:",
+      "- Animations for all sorts of player situations!",
+      "   - Walking, ",
+      "   - Running,",
+      "   - Swimming",
+      "   - Jumping / Falling",
+      "   - Sneaking",
+      "   - Mining",
+      "   - Sleeping",
+      "   - and More!",
+      "- Chat yapping (this barely fits)",
+      "- ALL fully custom scripts tailored for this avatar specifically to make her look as good as possible! (absolutely all made by me!)",
+      "- Fallback mode when Shaders are on (must reload the avatar to apply)",
+      "- First Person Mod support!",
       "",
-      "- **Features:** Full 3D model, facial expression rig, custom animations",
-      "- **Compatibility:** Minecraft Java with Figura Mod",
-      "- Available for download on Ko-fi!"
+      "By purchasing this Avatar, you get future updates for free! note that future updates will only likely to include bug fixes found, as there is literally no more space to add anything",
+      "",
+      "",
+      "Making her 3D model was fun! I developed new tools with lots of math for making models similar to her for the future, (red curly hair cafe waitress in the future?)",
+      "",
+      "(Blender project file not included)"
     ]
   },
   {
@@ -30,47 +92,85 @@
       "https://ko-fi.com/s/b47bdb6851"
     ],
     "images": [
-      "https://storage.ko-fi.com/cdn/useruploads/display/3d4a2ace-6e4d-494b-bcad-bb76c2c78561_2026-07-16_18.36.13.png"
+      "https://storage.ko-fi.com/cdn/useruploads/display/3d4a2ace-6e4d-494b-bcad-bb76c2c78561_2026-07-16_18.36.13.png",
+      "/animations/tetonmiku.gif"
     ],
     "tags": [
       "Ko-Fi",
       "Paid",
       "Animations",
-      "Blender",
-      "Lite Face rig"
+      "Blender"
     ],
     "description": [
-      "### Mesmerizer Hatsune Miku",
+      "a 3D model remake of a Red hair cafe waitress,",
+      "Made completely from scratch in Blender and optimized to fit under 100 KB, making it uploadable while still packing in advanced scripting, animations, and high visual fidelity!",
       "",
-      "Custom Figura avatar model inspired by the *Mesmerizer* music video by 32ki.",
+      "Comes with:",
+      "- Animations for all sorts of player situations!",
+      "   - Walking, ",
+      "   - Running,",
+      "   - Swimming",
+      "   - Jumping / Falling",
+      "   - Sneaking",
+      "   - Mining",
+      "   - Sleeping",
+      "   - and More!",
+      "- Chat yapping (this barely fits)",
+      "- ALL fully custom scripts tailored for this avatar specifically to make her look as good as possible! (absolutely all made by me!)",
+      "- Fallback mode when Shaders are on (must reload the avatar to apply)",
+      "- First Person Mod support!",
+      "- [NEW] Dance Emote! (plays in sync with miku!)",
       "",
-      "- **Features:** Full 3D model, facial expression rig, custom animations",
-      "- **Compatibility:** Minecraft Java with Figura Mod",
-      "- Available for download on Ko-fi!"
+      "By purchasing this Avatar, you get future updates for free! note that future updates will only likely to include bug fixes found, as there is literally no more space to add anything",
+      "",
+      "",
+      "Making her 3D model was fun! I developed new tools with lots of math for making models similar to her for the future, (red curly hair cafe waitress in the future?)",
+      "",
+      "NOTE: the blue hair one is a separate sale! not bundled with this purchase",
+      "",
+      "(Blender project file not included)"
     ]
   },
   {
     "name": "ENA Dream BBQ",
     "links": [
-      "https://github.com/lua-gods/ena-bbq"
+      "https://ko-fi.com/s/fc64b59ab2"
     ],
     "images": [
+      "/animations/ezgif-3d6866825d36e1.gif",
       "https://storage.ko-fi.com/cdn/useruploads/display/2b80a6c0-d85c-41cc-ba50-392caca8c34b_2026-07-09_00.01.17.jpg"
     ],
     "tags": [
       "Ko-Fi",
-      "Paid",
+      "Free",
       "Animations",
-      "Blender",
-      "Lite Face rig"
+      "Blender"
     ],
     "description": [
-      "WHERE THE HELL IS THE BOSS!?!?!?!?!",
-      "# FREE"
+      "a 3D model remake of ENA from ENA Dream BBQ, made from scratch, every little polygon was placed by hand to make sure each polygon counts to avoid going over the 100kb limit!",
+      "",
+      "Comes with:",
+      "- Animations for all sorts of player situations!",
+      "   - Walking ",
+      "   - Running",
+      "   - Swimming",
+      "   - Jumping / Falling",
+      "   - Sneaking",
+      "   - Mining",
+      "   - and More!",
+      "- ALL fully custom scripts tailored for this avatar specifically to make her look as accurate as possible! just like the blue hair cafe waitress ",
+      "- Fallback mode when Shaders are on (automatically applies when shaders are enabled / disabled)",
+      "",
+      "",
+      "follow for updates on this avatar in the FiguraMC Discord server in this channel discord.com/channels/1129805506354085959/1414220528171876403",
+      "",
+      "I made this model long ago, it has been public and my most successful post ever in the FiguraMC discord",
+      "",
+      "(Blender project file not included)"
     ]
   },
   {
-    "name": "RC Car",
+    "name": "RC Car [Legacy]",
     "links": [
       "https://github.com/lua-gods/RC-Car-Reborn"
     ],
@@ -81,20 +181,6 @@
       "Github",
       "Free",
       "Physics"
-    ]
-  },
-  {
-    "name": "Physics Blackhole",
-    "links": [
-      "https://discord.com/channels/1129805506354085959/1508087298892497010"
-    ],
-    "images": [
-      "https://file.garden/amzn9DRaFl15oZ6U/blackhole.png"
-    ],
-    "tags": [
-      "Discord",
-      "FiguraMC",
-      "Free"
     ]
   },
   {

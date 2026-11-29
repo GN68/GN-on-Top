@@ -88,7 +88,7 @@ function tagColor(tag: string) {
 .card {
   color: var(--clr-text);
   border-radius: 2px;
-  height: 30.5rem;
+  height: 25.5rem;
   width: 100%;
   min-width: 0;
 
@@ -186,7 +186,7 @@ function tagColor(tag: string) {
 .thumbnail-wrap {
   position: relative;
   width: 100%;
-  height: 68%;
+  height: calc(100% - 5rem);
   min-height: 68%;
   overflow: hidden;
 }
@@ -204,7 +204,7 @@ function tagColor(tag: string) {
 }
 
 .card.image-only {
-  height: 22rem;
+  height: 20rem;
 }
 
 .card.image-only .thumbnail-wrap,
