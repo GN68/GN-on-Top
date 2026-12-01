@@ -22,7 +22,7 @@ const routes: RouteRecordRaw[] = [
     component: HomeView,
     meta: {
       title: 'Home',
-      background: BackgroundHollow
+      background: BackgroundBauhaus
     },
   },
   {
@@ -31,7 +31,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/AboutView.vue'),
      meta: {
       title: 'About',
-      background: BackgroundAgent
+      background: BackgroundBauhaus
     },
   },
   {

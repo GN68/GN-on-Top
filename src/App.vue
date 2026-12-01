@@ -33,7 +33,7 @@ function onPageEnter(el: Element) {
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: all 0.25s ease;
+  transition: all 0.1s ease;
 }
 
 .fade-enter-from,
