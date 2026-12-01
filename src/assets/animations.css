@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Page Entrance Animations
+   Slide (left/right) and Flash are kept as two separate @keyframes animations
+   so you can tweak their timing, easing, colors, or keyframes independently.
+   ========================================================================== */
+
+:root {
+  /* --- Slide Animation Tuning --- */
+  --gn-enter-distance: 5rem;
+  --gn-enter-slide-duration: 0.2s;
+  --gn-enter-slide-easing: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Flash Animation Tuning --- */
+  --gn-enter-flash-duration: 0.1s;
+  --gn-enter-flash-easing: steps(1, end);
+  --gn-enter-flash-delay-offset: 0.03s;
+}
+
+/* 1. Slide Entrance Keyframes (Left & Right) */
+@keyframes gn-enter-slide-left {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--gn-enter-distance) * -1));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gn-enter-slide-right {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--gn-enter-distance));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gn-enter-flash {
+  0% {
+    background-color: rgba(153, 230, 95, 0.25);
+    filter: brightness(0.85);
+  }
+  25% {
+    background-color: rgba(153, 230, 95, 0.55);
+    box-shadow: 0 0 12px rgba(153, 230, 95, 0.16);
+    filter: brightness(1.12);
+  }
+  50% {
+    background-color: rgba(153, 230, 95, 0.2);
+    filter: brightness(0.92);
+  }
+  100% {
+    /* Hands back control cleanly to the element's normal styles */
+  }
+}
+
+/* Applied classes combining the two separate animations */
+.gn-enter-left {
+  animation:
+    gn-enter-slide-left var(--gn-enter-slide-duration) var(--gn-enter-slide-easing)
+      var(--gn-enter-delay, 0ms) both,
+    gn-enter-flash var(--gn-enter-flash-duration) var(--gn-enter-flash-easing)
+      calc(var(--gn-enter-delay, 0ms) + var(--gn-enter-flash-delay-offset)) both;
+  will-change: transform, opacity, filter;
+}
+
+.gn-enter-right {
+  animation:
+    gn-enter-slide-right var(--gn-enter-slide-duration) var(--gn-enter-slide-easing)
+      var(--gn-enter-delay, 0ms) both,
+    gn-enter-flash var(--gn-enter-flash-duration) var(--gn-enter-flash-easing)
+      calc(var(--gn-enter-delay, 0ms) + var(--gn-enter-flash-delay-offset)) both;
+  will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gn-enter-left,
+  .gn-enter-right {
+    animation: none !important;
+  }
+}

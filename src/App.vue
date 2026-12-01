@@ -4,17 +4,22 @@ import FooterBar from './components/FooterBar.vue';
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import BackgroundTrees from './components/backgrounds/backgroundTrees.vue';
+import { triggerPageEnter } from './utils/pageEnterAnimation';
 
 const route = useRoute()
 const currentBackground = computed(() => route.meta.background || BackgroundTrees)
+
+function onPageEnter(el: Element) {
+  triggerPageEnter(el)
+}
 </script>
 
 <template>
   <NavigationBar />
   <div class="background">
     <RouterView v-slot="{ Component }">
-      <Transition name="fade" mode="out-in">
-        <component :is="Component" />
+      <Transition name="fade" mode="out-in" appear @enter="onPageEnter">
+        <component :is="Component" :key="route.path" />
       </Transition>
     </RouterView>
   </div>
