@@ -21,6 +21,39 @@ const SPECIAL_WORDS = {
   v3: 'V3',
 };
 
+// Default tag applied to every scanned animation
+const DEFAULT_TAGS = ['Animation'];
+
+// Tag dictionary:
+// Key   = Tag name to assign
+// Value = Array of lowercase keywords; if any keyword appears in the filename, the tag is added
+const TAG_KEYWORDS = {
+  // Characters & Themes
+  GN: ['gn', 'gnanime', 'gnfall', 'gnpreviz'],
+  ENA: ['ena'],
+  Miku: ['miku'],
+  Teto: ['teto', 'tetonmiku'],
+  Mesmerizer: ['mesmerizer'],
+  Anby: ['anby'],
+  ZZZ: ['anby', 'zzz'],
+  Shiji: ['shiji'],
+  Solina: ['solina'],
+  Celadine: ['celadine'],
+  Aljarra: ['aljarra'],
+  Aeliana: ['aeliana'],
+  Calamari: ['calamari'],
+  Glorp: ['glorp'],
+  Robot: ['robot'],
+  Previz: ['previz'],
+  JC: ['jc'],
+  Niko: ['niko'],
+
+  // Actions
+  Dance: ['dance', 'gangnam', 'california'],
+  Locomotion: ['walk', 'run', 'slowwalk', 'sprint', 'climb', 'fly', 'swim', 'locomotion'],
+  Combat: ['attack', 'slam', 'stab', 'swing', 'kick', 'block', 'combat'],
+};
+
 function formatName(filename) {
   // Strip extension
   let base = filename.replace(/\.[^/.]+$/, '');
@@ -51,35 +84,30 @@ function formatName(filename) {
   return formatted.join(' ');
 }
 
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function deriveTags(filename, name) {
-  const lower = (filename + ' ' + name).toLowerCase();
-  const tags = new Set(['Animation']);
+  // Normalize filename + formatted name (strip extension, split camelCase & separators)
+  const base = filename.replace(/\.[^/.]+$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+  const searchable = `${base} ${name}`.toLowerCase();
+  const tags = new Set(DEFAULT_TAGS);
 
-  // Character & Theme tags
-  if (/\bgn\b|gnanime|gnfall|gnpreviz|gnundam/i.test(lower)) tags.add('GN');
-  if (/\bena\b/i.test(lower)) tags.add('ENA');
-  if (/\bmiku\b|miku\d+/i.test(lower)) tags.add('Miku');
-  if (/\bteto\b|tetonmiku/i.test(lower)) tags.add('Teto');
-  if (/\bmesmerizer\b/i.test(lower)) tags.add('Mesmerizer');
-  if (/\banby\b/i.test(lower)) {
-    tags.add('Anby');
-    tags.add('ZZZ');
+  for (const [tag, keywords] of Object.entries(TAG_KEYWORDS)) {
+    const matched = keywords.some((keyword) => {
+      const normalizedKeyword = keyword.trim().toLowerCase();
+      if (!normalizedKeyword) return false;
+      // Match at word start so short keywords like "gn" match "gnfall" / "gn walk"
+      // without falsely matching inside unrelated words like "gangnam"
+      const pattern = new RegExp(`(?:^|[^a-z])${escapeRegex(normalizedKeyword)}`);
+      return pattern.test(searchable);
+    });
+
+    if (matched) {
+      tags.add(tag);
+    }
   }
-  if (/\bshiji\b/i.test(lower)) tags.add('Shiji');
-  if (/\bsolina\b/i.test(lower)) tags.add('Solina');
-  if (/\bceladine\b/i.test(lower)) tags.add('Celadine');
-  if (/\baljarra\b/i.test(lower)) tags.add('Aljarra');
-  if (/\baeliana\b/i.test(lower)) tags.add('Aeliana');
-  if (/\bcalamari\b/i.test(lower)) tags.add('Calamari');
-  if (/\bglorp\b/i.test(lower)) tags.add('Glorp');
-  if (/\brobot\b/i.test(lower)) tags.add('Robot');
-  if (/\bpreviz\b/i.test(lower)) tags.add('Previz');
-  if (/\bjc\b/i.test(lower)) tags.add('JC');
-
-  // Action tags
-  if (/\bdance\b|gangnam|california/i.test(lower)) tags.add('Dance');
-  if (/\b(walk|run|slowwalk|climb|fly|swim|locomotion)\b/i.test(lower)) tags.add('Locomotion');
-  if (/\b(attack|slam|stab|swing|kick|block|combat)\b/i.test(lower)) tags.add('Combat');
 
   return Array.from(tags);
 }
@@ -141,14 +169,27 @@ function main() {
     }
   }
 
+  const retagExisting = process.argv.includes('--retag');
+
   // 3. Build merged items list: preserve existing valid items & add new files
   let addedCount = 0;
+  let retaggedCount = 0;
   const mergedItems = [];
 
   for (const filename of files) {
     if (existingMap.has(filename)) {
+      const existing = existingMap.get(filename);
+      if (retagExisting) {
+        const derived = deriveTags(filename, existing.name || formatName(filename));
+        const mergedTags = Array.from(new Set([...(existing.tags || []), ...derived]));
+        if (mergedTags.length !== (existing.tags || []).length) {
+          existing.tags = mergedTags;
+          console.log(`[Retagged] ${existing.name} -> [${mergedTags.join(', ')}]`);
+          retaggedCount++;
+        }
+      }
       // Preserve existing entry and all custom metadata
-      mergedItems.push(existingMap.get(filename));
+      mergedItems.push(existing);
     } else {
       // New animation entry
       const name = formatName(filename);
@@ -176,6 +217,9 @@ function main() {
   console.log('\n--- Scan Summary ---');
   console.log(`Total files in public/animations: ${files.length}`);
   console.log(`Newly added to animations.json:    ${addedCount}`);
+  if (retagExisting) {
+    console.log(`Retagged existing entries:        ${retaggedCount}`);
+  }
   console.log(`Removed from animations.json:     ${removedItems.length}`);
   console.log(`Total entries in animations.json: ${mergedItems.length}`);
   console.log(`Updated manifest:                 ${ARCHIVES_JSON_PATH}\n`);

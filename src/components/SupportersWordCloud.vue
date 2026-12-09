@@ -39,7 +39,7 @@ const roster = computed<Supporter[]>(() => {
   return rawList.map((s) => {
     // Continuous power-scaled curve so mid-tier values transition smoothly
     const normalized = max === min ? 1 : (s.total - min) / (max - min);
-    const t = Math.pow(normalized, 0.55);
+    const t = Math.pow(normalized, 0.5);
 
     // Interpolate from dark-gray rgb(75, 92, 108) to bright-green rgb(153, 230, 95)
     const r = Math.round(75 + t * (153 - 75));
@@ -81,7 +81,7 @@ const roster = computed<Supporter[]>(() => {
   grid-template-columns: repeat(5, 1fr);
   gap: 0.55rem 1.5rem;
   padding: 1.25rem 0.5rem 0.5rem;
-  text-align: center;
+  text-align: left;
 }
 
 .roster-item {

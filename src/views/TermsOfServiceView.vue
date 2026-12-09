@@ -1,0 +1,1039 @@
+<template>
+  <div>
+    <ContentPanel :width="68" class="archives-panel">
+      <section class="archive-controls">
+        <div class="controls-top-row">
+          <div class="search-input-wrap">
+            <Icon icon="material-symbols:search" width="18" class="search-icon" />
+            <input
+              v-model="searchQuery"
+              type="text"
+              placeholder="Search archives by name, desc, tags..."
+              class="gn-input search-input"
+            />
+            <button
+              v-if="searchQuery"
+              type="button"
+              class="search-clear-btn"
+              @click="searchQuery = ''"
+              title="Clear search"
+              aria-label="Clear search"
+            >
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="2" y1="2" x2="10" y2="10" />
+                <line x1="10" y1="2" x2="2" y2="10" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="tag-dropdown-container" ref="dropdownRef">
+            <button
+              type="button"
+              class="tag-dropdown-btn"
+              :class="{ 'is-open': isDropdownOpen, 'has-active': activeTags.length > 0 }"
+              @click="isDropdownOpen = !isDropdownOpen"
+              title="Filter by tag"
+            >
+              INSERT TAG
+            </button>
+
+            <Transition name="dropdown-fade">
+              <div v-if="isDropdownOpen" class="tag-dropdown-menu">
+                <div class="dropdown-header">
+                  <span class="dropdown-title">AVAILABLE TAGS</span>
+                  <span class="dropdown-count">{{ availableTags.length }}</span>
+                </div>
+
+                <div v-if="allUniqueTags.length > 5" class="dropdown-search-box">
+                  <Icon icon="material-symbols:search" width="14" class="mini-search-icon" />
+                  <input
+                    v-model="tagFilterInput"
+                    type="text"
+                    placeholder="Filter tags..."
+                    class="dropdown-mini-input"
+                    @click.stop
+                  />
+                </div>
+
+                <div class="dropdown-tags-list">
+                  <button
+                    v-for="tag in filteredAvailableTags"
+                    :key="tag.name"
+                    type="button"
+                    class="dropdown-tag-item"
+                    @click="addTag(tag.name)"
+                  >
+                    <span class="tag-dot" :style="{ backgroundColor: tag.color }"></span>
+                    <span class="dropdown-tag-name">{{ tag.name }}</span>
+                    <span class="dropdown-tag-count">{{ tag.count }}</span>
+                  </button>
+
+                  <div v-if="filteredAvailableTags.length === 0" class="dropdown-empty">
+                    {{ availableTags.length === 0 ? 'All tags currently selected' : 'No matching tags found' }}
+                  </div>
+                </div>
+              </div>
+            </Transition>
+          </div>
+        </div>
+
+        <div v-if="activeTags.length > 0 || searchQuery" class="active-filters-row">
+          <div class="filters-indicator">
+            <span class="filters-indicator-label">ACTIVE:</span>
+          </div>
+
+          <div class="active-chips-wrap">
+            <div v-if="searchQuery" class="active-chip search-chip">
+              <Icon icon="material-symbols:search" width="13" />
+              <span class="chip-text">"{{ searchQuery }}"</span>
+              <button
+                type="button"
+                class="chip-remove-btn"
+                @click="searchQuery = ''"
+                title="Remove search filter"
+                aria-label="Remove search filter"
+              >
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="2" y1="2" x2="10" y2="10" />
+                  <line x1="10" y1="2" x2="2" y2="10" />
+                </svg>
+              </button>
+            </div>
+
+            <div
+              v-for="tag in activeTags"
+              :key="tag"
+              class="active-chip"
+            >
+              <span class="tag-dot" :style="{ backgroundColor: getTagColor(tag) }"></span>
+              <span class="chip-text">{{ tag }}</span>
+              <button
+                type="button"
+                class="chip-remove-btn"
+                @click="removeTag(tag)"
+                :title="`Remove ${tag} tag filter`"
+                aria-label="Remove tag filter"
+              >
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="2" y1="2" x2="10" y2="10" />
+                  <line x1="10" y1="2" x2="2" y2="10" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="share-filters-btn"
+              :class="{ 'is-copied': copiedLink }"
+              @click="copyShareLink"
+              title="Copy shareable link with current filters to clipboard"
+            >
+              <Icon :icon="copiedLink ? 'material-symbols:check-small' : 'material-symbols:share'" width="13" />
+              <span>{{ copiedLink ? 'COPIED!' : 'SHARE' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="clear-all-filters-btn"
+              @click="clearAllFilters"
+              title="Clear all active filters"
+            >
+              <span>CLEAR ALL</span>
+            </button>
+          </div>
+
+          <div class="filter-results-counter">
+            {{ totalFilteredCount }} / {{ totalItemsCount }} ENTRIES
+          </div>
+        </div>
+      </section>
+
+      <section v-if="filteredCategories.length === 0" class="gn-section-box empty-state-box">
+        <div class="empty-state-content">
+          <Icon icon="material-symbols:search-off" width="44" class="empty-icon" />
+          <h3 class="empty-title">NO MATCHING ARCHIVES</h3>
+          <button type="button" class="gn-btn empty-reset-btn" @click="clearAllFilters">
+            <span class="gn-btn-pattern"></span>
+            <span class="gn-btn-label">RESET FILTERS</span>
+          </button>
+        </div>
+      </section>
+
+      <div
+        class="category"
+        v-for="(category, index) in filteredCategories"
+        :key="category.name"
+        :id="category.name.toLowerCase().replace(/[^a-z0-9]/g, '-')"
+      >
+        <div class="gn-section-head">
+          <div class="gn-head-left">
+            <span class="gn-head-num">0{{ index + 1 }}</span>
+            <h2 class="gn-head-title">{{ category.name }}</h2>
+          </div>
+          <span class="gn-head-badge">
+            <template v-if="searchQuery || activeTags.length > 0">
+              {{ category.items.length }} / {{ category.totalCount }} ENTRIES
+            </template>
+            <template v-else>
+              {{ category.items.length }} ENTRIES
+            </template>
+          </span>
+        </div>
+        <p class="category-desc">{{ category.description }}</p>
+        <div class="thumbnails" :class="`cols-${category.columns}`">
+          <ThumbnailButton
+            v-for="(item, itemIdx) in category.items" 
+            :key="item.name || (item.images && item.images[0]) || itemIdx"
+            :title="item.name"
+            :images="item.images"
+            :tags="item.tags"
+            :links="item.links"
+            :description="item.description"
+            @tag-click="addTag"
+            @click="openPreview(item)"
+          />
+        </div>
+      </div>
+    </ContentPanel>
+
+    <ArchivePreviewModal
+      :is-open="isModalOpen"
+      :item="selectedItem"
+      @close="closePreview"
+      @tag-click="addTag"
+      @update-description="handleUpdateDescription"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import ContentPanel from '@/components/ContentPanel.vue';
+import ThumbnailButton from '@/components/buttons/ThumbnailButton.vue';
+import ArchivePreviewModal from '@/components/ArchivePreviewModal.vue';
+import { Icon } from '@iconify/vue';
+
+import { archiveCategories, type ArchiveItem } from '@/data/archives';
+
+const categories = archiveCategories;
+
+const route = useRoute();
+const router = useRouter();
+
+const selectedItem = ref<ArchiveItem | null>(null);
+const isModalOpen = ref(false);
+
+function handleUpdateDescription(payload: { item: ArchiveItem; description: string[] }) {
+  payload.item.description = payload.description;
+}
+
+function openPreview(item: ArchiveItem) {
+  selectedItem.value = item;
+  isModalOpen.value = true;
+  syncFiltersToUrl(true);
+}
+
+function closePreview() {
+  isModalOpen.value = false;
+  selectedItem.value = null;
+  syncFiltersToUrl(true);
+}
+
+const searchQuery = ref('');
+const activeTags = ref<string[]>([]);
+const isDropdownOpen = ref(false);
+const dropdownRef = ref<HTMLElement | null>(null);
+const tagFilterInput = ref('');
+const copiedLink = ref(false);
+
+function parseFromRoute() {
+  const qParam = (route.query.q ?? route.query.search ?? '') as string;
+  const qStr = typeof qParam === 'string' ? qParam.trim() : '';
+  if (searchQuery.value !== qStr) {
+    searchQuery.value = qStr;
+  }
+
+  let tagsFromUrl: string[] = [];
+  const tagsParam = route.query.tags ?? route.query.tag;
+  if (tagsParam) {
+    if (Array.isArray(tagsParam)) {
+      tagsFromUrl = tagsParam.flatMap(t => (typeof t === 'string' ? t.split(',') : []));
+    } else if (typeof tagsParam === 'string') {
+      tagsFromUrl = tagsParam.split(',');
+    }
+  }
+  const cleanTags = tagsFromUrl.map(t => t.trim()).filter(Boolean);
+  if (activeTags.value.join(',') !== cleanTags.join(',')) {
+    activeTags.value = cleanTags;
+  }
+
+  const itemParam = (route.query.item || '') as string;
+  if (itemParam) {
+    for (const cat of categories) {
+      const match = cat.items.find(i => (i.name || '').toLowerCase() === itemParam.toLowerCase());
+      if (match) {
+        selectedItem.value = match;
+        isModalOpen.value = true;
+        break;
+      }
+    }
+  } else if (!itemParam && isModalOpen.value && selectedItem.value) {
+    isModalOpen.value = false;
+    selectedItem.value = null;
+  }
+}
+
+// Initialize filters from URL on component load
+parseFromRoute();
+
+let updateTimeout: ReturnType<typeof setTimeout> | null = null;
+function syncFiltersToUrl(immediate = false) {
+  if (updateTimeout) {
+    clearTimeout(updateTimeout);
+    updateTimeout = null;
+  }
+
+  const performUpdate = () => {
+    const newQuery: Record<string, string> = {};
+    for (const [key, val] of Object.entries(route.query)) {
+      if (typeof val === 'string') {
+        newQuery[key] = val;
+      }
+    }
+    const trimmed = searchQuery.value.trim();
+
+    if (trimmed) {
+      newQuery.q = trimmed;
+      delete newQuery.search;
+    } else {
+      delete newQuery.q;
+      delete newQuery.search;
+    }
+
+    if (activeTags.value.length > 0) {
+      newQuery.tags = activeTags.value.join(',');
+      delete newQuery.tag;
+    } else {
+      delete newQuery.tags;
+      delete newQuery.tag;
+    }
+
+    if (selectedItem.value && selectedItem.value.name) {
+      newQuery.item = selectedItem.value.name;
+    } else {
+      delete newQuery.item;
+    }
+
+    const currentQ = (route.query.q ?? route.query.search ?? '') as string;
+    const currentTags = (route.query.tags ?? route.query.tag ?? '') as string;
+    const currentItem = (route.query.item ?? '') as string;
+    const nextQ = newQuery.q ?? '';
+    const nextTags = newQuery.tags ?? '';
+    const nextItem = newQuery.item ?? '';
+
+    if (currentQ !== nextQ || currentTags !== nextTags || currentItem !== nextItem) {
+      router.replace({
+        path: route.path,
+        query: newQuery,
+        hash: route.hash,
+      });
+    }
+  };
+
+  if (immediate) {
+    performUpdate();
+  } else {
+    updateTimeout = setTimeout(performUpdate, 150);
+  }
+}
+
+watch(searchQuery, () => {
+  syncFiltersToUrl(false);
+});
+
+watch(activeTags, () => {
+  syncFiltersToUrl(true);
+}, { deep: true });
+
+// React to browser back/forward buttons
+watch(() => route.query, () => {
+  parseFromRoute();
+});
+
+watch(
+  [isModalOpen, selectedItem],
+  ([open, item]) => {
+    if (route.name !== 'archives') return;
+    if (open && item?.name) {
+      document.title = `GN on Top - ${item.name}`;
+    } else {
+      document.title = 'GN on Top - Archives';
+    }
+  },
+  { immediate: true }
+);
+
+async function copyShareLink() {
+  try {
+    syncFiltersToUrl(true);
+    await navigator.clipboard.writeText(window.location.href);
+    copiedLink.value = true;
+    setTimeout(() => {
+      copiedLink.value = false;
+    }, 1800);
+  } catch (err) {
+    console.error('Failed to copy share link:', err);
+  }
+}
+
+function getTagColor(tag: string) {
+  let hash = 0;
+  for (let i = 0; i < tag.length; i++) {
+    hash = (hash * 31 + tag.charCodeAt(i)) | 0;
+  }
+  const hue = Math.abs(hash) % 360;
+  return `hsl(${hue}, 40%, 60%)`;
+}
+
+function handleClickOutside(event: MouseEvent) {
+  if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
+    isDropdownOpen.value = false;
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+  if (updateTimeout) clearTimeout(updateTimeout);
+  window.removeEventListener('click', handleClickOutside);
+});
+
+function addTag(tag: string) {
+  const trimmed = tag.trim();
+  if (!trimmed) return;
+  if (!activeTags.value.some(t => t.toLowerCase() === trimmed.toLowerCase())) {
+    activeTags.value.push(trimmed);
+  }
+  isDropdownOpen.value = false;
+  tagFilterInput.value = '';
+  syncFiltersToUrl(true);
+}
+
+function removeTag(tag: string) {
+  activeTags.value = activeTags.value.filter(t => t.toLowerCase() !== tag.toLowerCase());
+  syncFiltersToUrl(true);
+}
+
+function clearAllFilters() {
+  activeTags.value = [];
+  searchQuery.value = '';
+  tagFilterInput.value = '';
+  syncFiltersToUrl(true);
+}
+
+const allUniqueTags = computed(() => {
+  const map = new Map<string, { name: string; count: number }>();
+  for (const cat of categories) {
+    for (const item of cat.items) {
+      if (item.tags && Array.isArray(item.tags)) {
+        for (const t of item.tags) {
+          const trimmed = t.trim();
+          if (!trimmed) continue;
+          const key = trimmed.toLowerCase();
+          if (!map.has(key)) {
+            const canonical = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+            map.set(key, { name: canonical, count: 1 });
+          } else {
+            map.get(key)!.count++;
+          }
+        }
+      }
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+});
+
+const availableTags = computed(() => {
+  const activeSet = new Set(activeTags.value.map(t => t.toLowerCase()));
+  return allUniqueTags.value
+    .filter(t => !activeSet.has(t.name.toLowerCase()))
+    .map(t => ({
+      name: t.name,
+      count: t.count,
+      color: getTagColor(t.name),
+    }));
+});
+
+const filteredAvailableTags = computed(() => {
+  const q = tagFilterInput.value.trim().toLowerCase();
+  if (!q) return availableTags.value;
+  return availableTags.value.filter(t => t.name.toLowerCase().includes(q));
+});
+
+const totalItemsCount = computed(() => {
+  return categories.reduce((sum, cat) => sum + cat.items.length, 0);
+});
+
+const filteredCategories = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase();
+  const filterTags = activeTags.value.map(t => t.toLowerCase());
+
+  return categories.map(category => {
+    const matchingItems = category.items.filter(item => {
+      // Tag filter: item must include all selected tags
+      if (filterTags.length > 0) {
+        if (!item.tags || item.tags.length === 0) return false;
+        const itemTagsLower = item.tags.map(t => t.toLowerCase());
+        const hasAllTags = filterTags.every(ft => itemTagsLower.includes(ft));
+        if (!hasAllTags) return false;
+      }
+
+      // Search query filter: check name, description, tags, and category name
+      if (query) {
+        const nameMatch = (item.name || '').toLowerCase().includes(query);
+        const descText = Array.isArray(item.description) ? item.description.join(' ') : (item.description || '');
+        const descMatch = descText.toLowerCase().includes(query);
+        const tagMatch = (item.tags || []).some(t => t.toLowerCase().includes(query));
+        const catMatch = category.name.toLowerCase().includes(query);
+        if (!nameMatch && !descMatch && !tagMatch && !catMatch) return false;
+      }
+
+      return true;
+    });
+
+    return {
+      ...category,
+      items: matchingItems,
+      totalCount: category.items.length,
+    };
+  }).filter(cat => cat.items.length > 0 || (!query && filterTags.length === 0));
+});
+
+const totalFilteredCount = computed(() => {
+  return filteredCategories.value.reduce((sum, cat) => sum + cat.items.length, 0);
+});
+</script>
+
+<style scoped>
+.archives-panel {
+  padding-bottom: 4rem;
+}
+
+/* Archive Controls: Search & Tag Filter */
+.archive-controls {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.controls-top-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  position: relative;
+}
+
+/* Search Input */
+.search-input-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.search-input {
+  padding-left: 2.35rem !important;
+  padding-right: 2.2rem !important;
+  height: 2.5rem;
+  background: rgba(14, 18, 24, 0.92) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.search-input::placeholder {
+  color: #728096;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus) !important;
+  box-shadow: 0 0 12px rgba(153, 230, 95, 0.28) !important;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color 0.12s ease;
+}
+
+.search-clear-btn:hover {
+  color: var(--text-accent);
+}
+
+/* Tag Insert Dropdown */
+.tag-dropdown-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tag-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.5rem;
+  padding: 0 0.95rem;
+  background: rgba(14, 18, 24, 0.92);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+  justify-content: center;
+}
+
+.tag-dropdown-btn:hover,
+.tag-dropdown-btn.is-open {
+  border-color: var(--border-focus);
+  color: var(--text-accent);
+  background: rgba(153, 230, 95, 0.08);
+}
+
+.tag-dropdown-btn.has-active {
+  border-color: var(--border-active);
+}
+
+.dropdown-active-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 2px;
+  background: var(--text-accent);
+  color: #000;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.dropdown-chevron {
+  transition: transform 0.15s ease;
+}
+
+.dropdown-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.tag-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 17.5rem;
+  background: #0e1218;
+  border: 1px solid var(--border-focus);
+  border-radius: 4px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
+  z-index: 100;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  background: rgba(10, 13, 18, 0.95);
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.dropdown-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  letter-spacing: 0.05em;
+}
+
+.dropdown-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.dropdown-search-box {
+  position: relative;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--border-divider);
+  display: flex;
+  align-items: center;
+}
+
+.mini-search-icon {
+  position: absolute;
+  left: 1.1rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.dropdown-mini-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.35rem 0.6rem 0.35rem 1.8rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.dropdown-mini-input:focus {
+  border-color: var(--text-accent);
+}
+
+.dropdown-tags-list {
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.dropdown-tag-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  transition: all 0.1s ease;
+}
+
+.dropdown-tag-item:hover {
+  background: rgba(153, 230, 95, 0.1);
+  border-color: rgba(153, 230, 95, 0.3);
+  color: var(--text-accent);
+}
+
+.tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dropdown-tag-name {
+  flex: 1 1 auto;
+}
+
+.dropdown-tag-count {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+}
+
+.dropdown-empty {
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Active Filters Row */
+.active-filters-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  background: rgba(10, 13, 18, 0.65);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 3px;
+}
+
+.filters-indicator-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  letter-spacing: 0.06em;
+}
+
+.active-chips-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+
+.active-chip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.5rem 0.2rem 0.55rem;
+  background: var(--bg-btn);
+  border: 1px solid rgba(153, 230, 95, 0.4);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.search-chip {
+  border-color: rgba(14, 241, 255, 0.4);
+  color: var(--light-blue);
+}
+
+.chip-text {
+  letter-spacing: 0.02em;
+}
+
+.chip-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  margin-left: 0.1rem;
+  background: none;
+  border: none;
+  border-radius: 2px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.chip-remove-btn:hover {
+  background: rgba(245, 85, 93, 0.25);
+  color: var(--light-red);
+}
+
+.share-filters-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.12s ease;
+}
+
+.share-filters-btn:hover,
+.share-filters-btn.is-copied {
+  border-color: var(--text-accent);
+  color: var(--text-accent);
+  background: rgba(144, 255, 128, 0.08);
+}
+
+.clear-all-filters-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.12s ease;
+}
+
+.clear-all-filters-btn:hover {
+  border-color: var(--light-red);
+  color: var(--light-red);
+  background: rgba(245, 85, 93, 0.08);
+}
+
+.filter-results-counter {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Empty State Box */
+.empty-state-box {
+  margin-top: 2.5rem;
+  padding: 3rem 1.5rem !important;
+  text-align: center;
+}
+
+.empty-state-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.empty-icon {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.empty-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.empty-desc {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.empty-reset-btn {
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.8rem;
+}
+
+/* Dropdown Animation */
+.dropdown-fade-enter-active,
+.dropdown-fade-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.dropdown-fade-enter-from,
+.dropdown-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.category {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.5rem;
+}
+
+.category-desc {
+  margin: -0.25rem 0 1rem 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.thumbnails {
+  display: grid;
+  gap: 1.15rem;
+  width: 100%;
+}
+
+.thumbnails.cols-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.thumbnails.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.thumbnails.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .thumbnails.cols-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .thumbnails.cols-3,
+  .thumbnails.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .controls-top-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tag-dropdown-menu {
+    width: 100%;
+    right: auto;
+    left: 0;
+  }
+  .filter-results-counter {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--border-divider);
+  }
+}
+
+@media (max-width: 560px) {
+  .thumbnails.cols-3,
+  .thumbnails.cols-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

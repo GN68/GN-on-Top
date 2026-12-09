@@ -73,7 +73,8 @@
     "tags": [
       "Animation",
       "Anby",
-      "ZZZ"
+      "ZZZ",
+      "Locomotion"
     ]
   },
   {
@@ -95,7 +96,8 @@
     "tags": [
       "Animation",
       "Anby",
-      "ZZZ"
+      "ZZZ",
+      "Locomotion"
     ]
   },
   {
@@ -123,45 +125,46 @@
     ]
   },
   {
+    "name": "Celadine Blocking",
+    "images": [
+      "/animations/celadine%20blocking.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Celadine",
+      "Combat"
+    ]
+  },
+  {
+    "name": "Celadine Walk",
+    "images": [
+      "/animations/celadine%20walk.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Celadine",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Celadine Walk Spin",
+    "images": [
+      "/animations/celadine%20walk%20spin.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Celadine",
+      "Locomotion"
+    ]
+  },
+  {
     "name": "Celadine Wolf",
     "images": [
-      "/animations/celadine_wolf.gif"
+      "/animations/celadine%20wolf.gif"
     ],
     "tags": [
       "Animation",
       "Celadine"
-    ]
-  },
-  {
-    "name": "Celadine2 Blocking",
-    "images": [
-      "/animations/celadine2_blocking.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Celadine"
-    ]
-  },
-  {
-    "name": "Celadine2 Walk",
-    "images": [
-      "/animations/celadine2_walk.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Celadine",
-      "Locomotion"
-    ]
-  },
-  {
-    "name": "Celadine2 Walk2",
-    "images": [
-      "/animations/celadine2_walk2.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Celadine",
-      "Locomotion"
     ]
   },
   {
@@ -261,6 +264,16 @@
     ]
   },
   {
+    "name": "Ena Bbq Demo",
+    "images": [
+      "/animations/ena%20bbq%20demo.gif"
+    ],
+    "tags": [
+      "Animation",
+      "ENA"
+    ]
+  },
+  {
     "name": "Ena Climb",
     "images": [
       "/animations/ena%20climb.gif"
@@ -269,15 +282,6 @@
       "Animation",
       "ENA",
       "Locomotion"
-    ]
-  },
-  {
-    "name": "ENA FULL PREVIEW",
-    "images": [
-      "/animations/ezgif-3d6866825d36e1.gif"
-    ],
-    "tags": [
-      "Animation"
     ]
   },
   {
@@ -303,18 +307,28 @@
     ]
   },
   {
-    "name": "FIGSHIPS THUMBNAIL",
+    "name": "Figships",
     "images": [
-      "/animations/ezgif-833ad762c6363092.gif"
+      "/animations/figships.gif"
     ],
     "tags": [
       "Animation"
     ]
   },
   {
-    "name": "Glorp1",
+    "name": "Generic Run",
     "images": [
-      "/animations/glorp1.gif"
+      "/animations/generic%20run.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Glorpie Explode",
+    "images": [
+      "/animations/glorpie%20explode.gif"
     ],
     "tags": [
       "Animation",
@@ -322,33 +336,25 @@
     ]
   },
   {
-    "name": "Glorp2",
+    "name": "Glorpie Gangnam",
     "images": [
-      "/animations/glorp2.gif"
+      "/animations/glorpie%20gangnam.gif"
     ],
     "tags": [
       "Animation",
-      "Glorp"
+      "Glorp",
+      "Dance"
     ]
   },
   {
-    "name": "Glorp3",
+    "name": "Glorpie Gangnam 2",
     "images": [
-      "/animations/glorp3.gif"
+      "/animations/glorpie%20gangnam%202.gif"
     ],
     "tags": [
       "Animation",
-      "Glorp"
-    ]
-  },
-  {
-    "name": "Glorp4",
-    "images": [
-      "/animations/glorp4.gif"
-    ],
-    "tags": [
-      "Animation",
-      "Glorp"
+      "Glorp",
+      "Dance"
     ]
   },
   {
@@ -522,24 +528,6 @@
     ]
   },
   {
-    "name": "Kick",
-    "images": [
-      "/animations/kick.gif"
-    ],
-    "tags": [
-      "Animation"
-    ]
-  },
-  {
-    "name": "Kick2",
-    "images": [
-      "/animations/kick2.gif"
-    ],
-    "tags": [
-      "Animation"
-    ]
-  },
-  {
     "name": "Mack Sit",
     "images": [
       "/animations/mack_sit.gif"
@@ -549,13 +537,24 @@
     ]
   },
   {
-    "name": "Maskwalk",
+    "name": "Masolk Walk",
     "images": [
-      "/animations/maskwalk.gif"
+      "/animations/masolk%20walk.gif"
     ],
     "tags": [
       "Animation",
       "Locomotion"
+    ]
+  },
+  {
+    "name": "Mesmerizer Miku Demo",
+    "images": [
+      "/animations/mesmerizer%20miku%20demo.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Miku",
+      "Mesmerizer"
     ]
   },
   {
@@ -607,13 +606,25 @@
     ]
   },
   {
-    "name": "Miku49",
+    "name": "Niko Kick",
     "images": [
-      "/animations/miku49.gif"
+      "/animations/niko%20kick.gif"
     ],
     "tags": [
       "Animation",
-      "Miku"
+      "Niko",
+      "Combat"
+    ]
+  },
+  {
+    "name": "Niko Silly Dance",
+    "images": [
+      "/animations/niko%20silly%20dance.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Niko",
+      "Dance"
     ]
   },
   {
@@ -622,17 +633,8 @@
       "/animations/niko%20wave.gif"
     ],
     "tags": [
-      "Animation"
-    ]
-  },
-  {
-    "name": "Playerrun",
-    "images": [
-      "/animations/playerrun.gif"
-    ],
-    "tags": [
       "Animation",
-      "Locomotion"
+      "Niko"
     ]
   },
   {
@@ -719,6 +721,16 @@
     ]
   },
   {
+    "name": "Shiji Intro",
+    "images": [
+      "/animations/shiji%20intro.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Shiji"
+    ]
+  },
+  {
     "name": "Shiji Naruto",
     "images": [
       "/animations/shiji%20naruto.gif"
@@ -780,13 +792,13 @@
     ]
   },
   {
-    "name": "Silly Dance",
+    "name": "Solina Drop",
     "images": [
-      "/animations/silly%20dance.gif"
+      "/animations/solina%20drop.gif"
     ],
     "tags": [
       "Animation",
-      "Dance"
+      "Solina"
     ]
   },
   {
@@ -796,7 +808,63 @@
     ],
     "tags": [
       "Animation",
-      "Solina"
+      "Solina",
+      "Dance"
+    ]
+  },
+  {
+    "name": "Solina Sneak Walk",
+    "images": [
+      "/animations/solina%20sneak%20walk.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Solina",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Solina Sprint",
+    "images": [
+      "/animations/solina%20sprint.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Solina",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Solina Swim",
+    "images": [
+      "/animations/solina%20swim.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Solina",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Solina Swim Stand",
+    "images": [
+      "/animations/solina%20swim%20stand.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Solina",
+      "Locomotion"
+    ]
+  },
+  {
+    "name": "Solina Walk",
+    "images": [
+      "/animations/solina%20walk.gif"
+    ],
+    "tags": [
+      "Animation",
+      "Solina",
+      "Locomotion"
     ]
   },
   {
@@ -818,19 +886,20 @@
     ]
   },
   {
-    "name": "Tetonmiku",
+    "name": "Teto And Miku",
     "images": [
-      "/animations/tetonmiku.gif"
+      "/animations/teto%20and%20miku.gif"
     ],
     "tags": [
       "Animation",
-      "Miku"
+      "Miku",
+      "Teto"
     ]
   },
   {
-    "name": "TF2Sniperwalk",
+    "name": "TF2 Sniper Walk",
     "images": [
-      "/animations/TF2Sniperwalk.gif"
+      "/animations/TF2%20Sniper%20Walk.gif"
     ],
     "tags": [
       "Animation",

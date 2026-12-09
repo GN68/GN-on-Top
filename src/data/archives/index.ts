@@ -2,6 +2,7 @@ import games from './games.json'
 import webProjects from './web-projects.json'
 import resourcePacks from './resource-packs.json'
 import avatarsStore from './avatars-store.json'
+import avatarsFree from './avatars-free.json'
 import privateAvatars from './private-avatars.json'
 import animations from './animations.json'
 import wallpapers from './wallpapers.json'
@@ -35,6 +36,12 @@ export const archiveCategories: ArchiveCategory[] = [
     description: 'Collection of 3D character animations, walk cycles, combat clips, and previz',
     columns: 4,
     items: animations as unknown as ArchiveItem[]
+  },
+  {
+    name: 'Avatars Store',
+    description: 'Free Avatars I made for the Figura Mod',
+    columns: 3,
+    items: avatarsFree as unknown as ArchiveItem[]
   },
   {
     name: 'My Web Projects',

@@ -49,7 +49,7 @@
       "https://ko-fi.com/s/ba0e6c2e09"
     ],
     "images": [
-      "/animations/miku49.gif",
+      "/animations/mesmerizer miku demo.gif",
       "/animations/tetonmiku.gif",
       "https://storage.ko-fi.com/cdn/useruploads/display/e79f0f9b-47f4-48a6-994e-d23d96350a06_2026-07-08_02.52.58.png"
     ],
@@ -137,7 +137,7 @@
       "https://ko-fi.com/s/fc64b59ab2"
     ],
     "images": [
-      "/animations/ezgif-3d6866825d36e1.gif",
+      "/animations/ena bbq demo.gif",
       "https://storage.ko-fi.com/cdn/useruploads/display/2b80a6c0-d85c-41cc-ba50-392caca8c34b_2026-07-09_00.01.17.jpg"
     ],
     "tags": [
@@ -167,134 +167,6 @@
       "I made this model long ago, it has been public and my most successful post ever in the FiguraMC discord",
       "",
       "(Blender project file not included)"
-    ]
-  },
-  {
-    "name": "RC Car [Legacy]",
-    "links": [
-      "https://github.com/lua-gods/RC-Car-Reborn"
-    ],
-    "images": [
-      "https://storage.ko-fi.com/cdn/useruploads/display/a5b956a7-cdbc-4197-8acf-6b82eb089080_2026-08-01_01.23.51.png"
-    ],
-    "tags": [
-      "Github",
-      "Free",
-      "Physics"
-    ],
-    "description": [
-      "###  The return of the prewrite RC Car",
-      "## 🏎️ How to Use 🏁",
-      "* Upon equipping the avatar, the RC Car itself would spawn where you stand.",
-      "* Pressing `Backtick` will toggle between being able to control the car or not, also called **Control mode**",
-      "```md",
-      "# Keybind #",
-      "backtick [`]    Toggles between Control mode     ",
-      "W / S             Throttles the RC",
-      "W & S             Tire Burning",
-      "A / D           Steers the RC",
-      "F               Honk",
-      "Spacebar        Jump ",
-      "backtick [`] x2 Respawn Car         ",
-      "```",
-      "",
-      "# Download",
-      "https://github.com/lua-gods/RC-Car-Reborn/releases/tag/v2.4"
-    ]
-  },
-  {
-    "name": "PvZ Demake",
-    "links": [
-      "https://discord.com/channels/1129805506354085959/1388339874779762688"
-    ],
-    "images": [
-      "https://file.garden/amzn9DRaFl15oZ6U/pvz.png"
-    ],
-    "tags": [
-      "Figura Contest Winner",
-      "Demake Game"
-    ],
-    "description": [
-      "- a mashup of PvZ NDS and the original PvZ game",
-      "- once you upload the Avatar, you can share your head with friends so they can try it out!",
-      "# How to Use",
-      "## Obtaining the Player Head",
-      "assuming its you who uploads the avatar, replace `USERNAME` with your in game name",
-      " ### Figura Plaza",
-      "1. send the following command `/get skull USERNAME`",
-      "### Vanilla Commands:",
-      "1. run the command for your Minecraft version",
-      "- `1.20.1` and bellow `/give @s minecraft:player_head{SkullOwner:\"USERNAME\"}`",
-      "- `1.20.5+` `/give @s minecraft:player_head[minecraft:profile={name:\"USERNAME\"}]`",
-      "> ## NOTE",
-      "> dont forget to set your avatar's permission to Max, this is to avoid loosing all progress. though if you do, rename the player head to the level you last played in, eg. `lvl3` `bowling` `endless`",
-      "## Using the Game",
-      "- Simply put the head in your offhand and you're good to go!",
-      "# Special Levels:",
-      "Renaming the player head to the level name will make that level load!",
-      "### Wall-nut Bowling",
-      "- Rename the player head to `bowling`",
-      "### Endless Gamemode",
-      "- Rename the player head to `endless`",
-      "### Sandbox",
-      "- Rename the player head to `sandbox`",
-      "# Credits",
-      "## Music (NBS / MIDI)",
-      "### Karl Zuñiga",
-      "- Grasswalk : https://www.youtube.com/watch?v=HPk9AVTppHs&list=PLJ9wZfmM8_qtb9-8vUZEYu4VTdrWeO77N",
-      "- Loonboom : https://www.youtube.com/watch?v=93eF6Y3UXYU&list=PLJ9wZfmM8_qtb9-8vUZEYu4VTdrWeO77N&index=2",
-      "- converted to NBS format (Note Block Studio) and modified to remove notes that sounded horrible with minecraft sounds",
-      "### Plants Vs. Zombies-MIDI",
-      "-  : https://www.youtube.com/watch?v=KhDHhaC2KBU",
-      "## Textures",
-      "- Assets HEAVILY reordered and compressed",
-      "### The Spriter's Resource",
-      "- https://www.spriters-resource.com/pc_computer/plantsvszombies/",
-      "### DeSmuME Emulator-Screenshots",
-      "- http://desmume.org/",
-      "## Game mechanics-Wiki",
-      "- https://www.youtube.com/watch?v=JcNHpMMA_Lw",
-      "- https://plantsvszombies.wiki.gg/",
-      "# [Download](https://discord.com/channels/1129805506354085959/1388339874779762688/1389132191501520916)"
-    ]
-  },
-  {
-    "name": "FigShips",
-    "links": [
-      "https://www.youtube.com/watch?v=WEvnVpFa6as"
-    ],
-    "images": [
-      "/animations/ezgif-833ad762c6363092.gif"
-    ],
-    "tags": [
-      "Figura Contest Winner",
-      "Tech Demo"
-    ],
-    "description": [
-      "Build ships and set sail through the newly flooded world!",
-      "",
-      "> NOTE",
-      "> this is made for Figura 0.1.6 with Minecraft 1.21.1, other versions arent verified to work",
-      "",
-      "# [Watch the Demo/Trailer here!](https://www.youtube.com/watch?v=WEvnVpFa6as)",
-      "",
-      "# Credits",
-      "-# External assets used in this avatar that arent mine",
-      "[zlib](https://safeteewow.github.io/LibDeflate/source/LibDeflate.lua.html)",
-      "[Ocean Sounds](https://www.youtube.com/watch?v=B3ZbsOhNTas)",
-      "[Bad Piggies Midi](https://onlinesequencer.net/2070279)",
-      "## In House Credits",
-      "-# assets used before the contest started thats made by me",
-      "GN NBS Library",
-      "GN Line Library",
-      "GN Macros Library",
-      "GN Syncing Library",
-      "GN Event Library",
-      "GN Tween Library",
-      "-# I shit 500 libraries an hour",
-      "More info at the github repository",
-      "https://github.com/lua-gods/fig-ships/",
-      "# [Download](https://cdn.discordapp.com/attachments/1521300973329317979/1532980426979803256/FigShips_v0.5_-_Figura_Ship_Building_Game_-_by_GNanimates.zip?ex=6a6ed2c7&is=6a6d8147&hm=33b852304213f55efc602f01f311c38101e94e6d16e897fb17262fc20151b718&)"
     ]
   }
 ]

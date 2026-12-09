@@ -991,6 +991,10 @@ const totalFilteredCount = computed(() => {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.thumbnails.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .thumbnails.cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -1031,6 +1035,7 @@ const totalFilteredCount = computed(() => {
 }
 
 @media (max-width: 560px) {
+  .thumbnails.cols-2,
   .thumbnails.cols-3,
   .thumbnails.cols-4 {
     grid-template-columns: minmax(0, 1fr);
