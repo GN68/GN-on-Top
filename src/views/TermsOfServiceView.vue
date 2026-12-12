@@ -11,7 +11,7 @@ By commissioning **GN** (\`GNanimates\` / \`GNUI\` / \`GN68s\`), you agree that 
 - **Scope:** Figura / Blockbench animations & light-to-moderate Lua scripting. No NSFW, hate speech, or extreme gore. I reserve the right to decline any request.
 - **Payment:** USD via **[Ko-fi](https://ko-fi.com/gn_)** only (no gift cards, crypto, or trades). First-time clients pay a small upfront deposit; the rest is paid after final preview approval before files are delivered.
 - **Revisions & Deadlines:** Small WIP tweaks are included; major redos or extra additions cost extra. Turnaround depends on my schedule mention strict deadlines upfront.
-- **Usage & Portfolio:** Personal use only (streaming/YouTube is fine); no reselling or redistributing without agreeing on commercial rights first. I may post completed clips to my portfolio unless you ask for privacy beforehand.
+- **Usage & Portfolio:** Personal use only (streaming/YouTube is fine); no reselling or redistributing without agreeing on commercial rights first. I will always ask for your permission before posting completed clips to my portfolio.
 - **Refunds:** **100%** before work starts, **partial** if canceled mid-way (you receive the current project state), and **non-refundable** after completion & delivery. Always message me directly instead of filing a chargeback.
 
 ---
@@ -82,7 +82,7 @@ Starting reference rates (final price adjusts based on complexity):
 - **Personal Use:** By default, commissioned animations and scripts are for **personal, non-commercial use** (using your avatar in-game, casual streaming, YouTube videos, etc. is totally fine!).
 - **No Resale or Redistribution:** You may **not** resell, redistribute, or claim my animations/scripts as your own work. Credit (\`GN\` / \`GNanimates\`) is always appreciated.
 - **Commercial Use:** Using my work for commercial purposes (such as paid avatar packs, storefronts, or monetized redistribution) is **not** included by default. If you need commercial rights, please discuss it upfront additional commercial fees may apply.
-- **Portfolio Rights:** I retain credit as the creator and reserve the right to showcase completed animations/GIFs on my [website archives](https://gnon.top/archives) and social media. If you want your commission kept **private**, please let me know beforehand and I will respect that.
+- **Portfolio Rights:** I retain credit as the creator, and I will **always ask for your permission** before showcasing completed animations/GIFs on my [website archives](https://gnon.top/archives) or social media. If you prefer to keep your commission private, it will stay private.
 
 ---
 
