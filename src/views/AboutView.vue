@@ -90,39 +90,58 @@ const isOpen = ref(false)
 
 <template>
   <ContentPanel :width="54" class="about-page">
-    <section class="gn-section-box profile-box">
-      <div class="profile-content">
-        <div class="avatar-wrap">
-          <img src="@/assets/icons/gn pfp.png" v-if="isOpen" alt="GN Profile" class="profile-icon" />
-          <img src="@/assets/icons/gn.webp" v-else alt="GN Profile" class="profile-icon" />
-          <button @click="isOpen = !isOpen" class="pfp-btn-toggle"></button>
-        </div>
-        <div class="side-info">
-          <div class="gn-hero-logo">
-            <div class="gn-hero-labels">
-              <span class="gn-hero-primary">GN</span>
-              <span class="gn-hero-separator">.</span>
-              <span class="gn-hero-secondary">ANIMATES</span>
-            </div>
-          </div>
-
-          <div class="profile-meta">
-            <span class="meta-slash">///</span>
-            <span>FILIPINO</span>
-            <span class="meta-sep">·</span>
-            <span>HE/HIM</span>
-            <span class="meta-sep">·</span>
-            <span>21</span>
-          </div>
-
-          <p class="profile-bio">
-            Sup, I'm Marc; aka <strong class="hl">GN</strong>. You may know me as
-            <strong class="hl">GNUI</strong>, <strong class="hl">GN68s</strong>, or
-            <strong class="hl">GNanimates</strong>.
-          </p>
-        </div>
+    <div class="bigassmargin"></div>
+    <div class="profile-content">
+      <div class="avatar-wrap">
+        <img src="@/assets/icons/gn pfp.png" v-if="isOpen" alt="GN Profile" class="profile-icon" />
+        <img src="@/assets/icons/gn.webp" v-else alt="GN Profile" class="profile-icon" />
+        <button @click="isOpen = !isOpen" class="pfp-btn-toggle"></button>
       </div>
-    </section>
+      <div class="side-info">
+        <div class="gn-hero-logo">
+          <div class="gn-hero-labels">
+            <span class="gn-hero-primary">GN</span>
+            <span class="gn-hero-separator">.</span>
+            <span class="gn-hero-secondary">ANIMATES</span>
+          </div>
+        </div>
+
+        <div class="profile-meta">
+          <span class="meta-slash">///</span>
+          <span>FILIPINO</span>
+          <span class="meta-sep">·</span>
+          <span>HE/HIM</span>
+          <span class="meta-sep">·</span>
+          <span>21</span>
+        </div>
+
+        <p class="profile-bio">
+          Sup, I'm Marc; aka <strong class="hl">GN</strong>. You may know me as
+          <strong class="hl">GNUI</strong>, <strong class="hl">GN68s</strong>, or
+          <strong class="hl">GNanimates</strong>.
+        </p>
+      </div>
+    </div>
+    
+    <div class="gn-callout">
+      <div class="gn-callout-icon">
+        <Icon icon="simple-icons:sketchfab" width="24" />
+      </div>
+      <div class="gn-callout-info">
+        <div class="gn-callout-tag">SHOWCASE ARCHIVE</div>
+        <p class="gn-callout-msg">
+          pls out the <strong>Gallery</strong> section for the things I proudly made! All my
+          work comes from hours of blood, sweat, and washing machines.
+        </p>
+      </div>
+      <SmartLink to="/archives" class="gn-btn">
+        <span class="btn-title-row">
+          <span>VIEW ARCHIVE</span>
+          <Icon icon="material-symbols:arrow-forward" width="14" />
+        </span>
+        <span class="btn-subtag">/archive</span>
+      </SmartLink>
+    </div>
 
     <section class="gn-section-box">
       <div class="gn-section-head">
@@ -166,26 +185,6 @@ const isOpen = ref(false)
         </a>
       </div>
     </section>
-
-    <div class="gn-callout">
-      <div class="gn-callout-icon">
-        <Icon icon="simple-icons:sketchfab" width="24" />
-      </div>
-      <div class="gn-callout-info">
-        <div class="gn-callout-tag">SHOWCASE ARCHIVE</div>
-        <p class="gn-callout-msg">
-          pls out the <strong>Gallery</strong> section for the things I proudly made! All my
-          work comes from hours of blood, sweat, and washing machines.
-        </p>
-      </div>
-      <SmartLink to="/archives" class="gn-btn">
-        <span class="btn-title-row">
-          <span>VIEW ARCHIVE</span>
-          <Icon icon="material-symbols:arrow-forward" width="14" />
-        </span>
-        <span class="btn-subtag">/archive</span>
-      </SmartLink>
-    </div>
 
     <section class="gn-section-box">
       <div class="gn-section-head">
@@ -241,11 +240,12 @@ const isOpen = ref(false)
         <div class="gn-head-left">
           <span class="gn-head-num">04</span>
           <h1 class="gn-head-title">MY SUPPORTERS</h1>
-          thankyou to all my ko-fi supporters!
         </div>
-
+        <a class="support-link" href="https://ko-fi.com/gn_" >Support me! on Ko-fi</a>
+        
         <span class="gn-head-badge">&lt;3</span>
       </div>
+      thankyou to all my ko-fi supporters! they make my passion worth doing!
       <SupportersWordCloud />
 
     </section>
@@ -288,6 +288,18 @@ const isOpen = ref(false)
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+}
+
+.bigassmargin {
+  height: 11rem;
+}
+
+.support-link {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 15rem;
 }
 
 /* Highlights */

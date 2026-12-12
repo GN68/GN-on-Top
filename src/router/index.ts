@@ -14,6 +14,7 @@ import BackgroundHollow from '@/components/backgrounds/BackgroundHollow.vue'
 import BackgroundCorrupted from '@/components/backgrounds/BackgroundCorrupted.vue'
 import BackgroundBauhaus from '@/components/backgrounds/BackgroundBauhaus.vue'
 import BackgroundMissing from '@/components/backgrounds/BackgroundMissing.vue'
+import TermsOfServiceView from '@/views/TermsOfServiceView.vue'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -87,6 +88,15 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: 'Script'
     }
+  },
+  {
+    path: '/tos',
+    name: 'termsofservice',
+    meta: {
+      title: 'Terms of Service',
+      background: BackgroundAgent
+    },
+    component: TermsOfServiceView
   },
   { 
     path: '/:pathMatch(.*)*', 
