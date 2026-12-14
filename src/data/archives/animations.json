@@ -945,6 +945,15 @@
     ]
   },
   {
+    "name": "Venomsdue Jump",
+    "images": [
+      "/animations/venomsdue%20jump.webp"
+    ],
+    "tags": [
+      "Animation"
+    ]
+  },
+  {
     "name": "Venomsdue Run",
     "images": [
       "/animations/venomsdue%20run.webp"
