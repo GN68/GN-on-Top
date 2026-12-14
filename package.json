@@ -10,6 +10,8 @@
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "scan:animations": "node scripts/scan-animations.js",
+    "convert:animations": "node scripts/convert-animations.js",
+    "sync:animations": "npm run convert:animations && npm run scan:animations",
     "lint:oxlint": "oxlint . --fix -D correctness --ignore-path .gitignore",
     "lint:eslint": "eslint . --fix",
     "lint": "run-s lint:*"

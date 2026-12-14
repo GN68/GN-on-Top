@@ -24,6 +24,7 @@ function archiveSaverPlugin(): Plugin {
             'web-projects.json',
             'resource-packs.json',
             'avatars-store.json',
+            'avatars-free.json',
             'private-avatars.json',
             'animations.json',
             'wallpapers.json'
@@ -76,10 +77,42 @@ function archiveSaverPlugin(): Plugin {
   }
 }
 
+const MIME_TYPES: Record<string, string> = {
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.mp4': 'video/mp4',
+}
+
+function localCdnPlugin(): Plugin {
+  const cdnAnimDir = path.resolve(__dirname, 'cdn/animations')
+  const serveAnim = (req: any, res: any, next: any) => {
+    const reqUrl = (req.url || '').split('?')[0]
+    const filename = decodeURIComponent(reqUrl.replace(/^\/+/, ''))
+    const filePath = path.resolve(cdnAnimDir, filename)
+    if (!filePath.startsWith(cdnAnimDir + path.sep) || !fs.existsSync(filePath)) {
+      return next()
+    }
+    const ext = path.extname(filePath).toLowerCase()
+    res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream')
+    fs.createReadStream(filePath).pipe(res)
+  }
+
+  return {
+    name: 'vite-plugin-local-cdn',
+    configureServer(server) {
+      server.middlewares.use('/animations', serveAnim)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     archiveSaverPlugin(),
+    localCdnPlugin(),
     vue({
       ...templateCompilerOptions,
     }),

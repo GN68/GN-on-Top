@@ -19,23 +19,6 @@
 import { RouterLink } from 'vue-router'
 import LogoGN from './LogoGN.vue';
 import ContentPanel from './ContentPanel.vue';
-import musicFile from '@/assets/Port Elpis OST - Loop.ogg'
-
-import { ref } from 'vue'
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const audio: any = ref(null)
-const isPlaying = ref(false)
-
-function toggleMusic() {
-  if (isPlaying.value) {
-    audio.value.pause()
-    isPlaying.value = false
-  } else {
-    audio.value.play()
-    isPlaying.value = true
-  }
-}
 
 
 </script>

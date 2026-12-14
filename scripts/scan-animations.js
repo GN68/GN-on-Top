@@ -6,11 +6,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const PUBLIC_ANIM_DIR = path.join(ROOT_DIR, 'public', 'animations');
+const ANIM_DIR = path.join(ROOT_DIR, 'cdn', 'animations');
 const DIST_ANIM_DIR = path.join(ROOT_DIR, 'dist', 'animations');
 const ARCHIVES_JSON_PATH = path.join(ROOT_DIR, 'src', 'data', 'archives', 'animations.json');
 
-// Acronyms and capitalization overrides for names
 const SPECIAL_WORDS = {
   gn: 'GN',
   zzz: 'ZZZ',
@@ -21,14 +20,9 @@ const SPECIAL_WORDS = {
   v3: 'V3',
 };
 
-// Default tag applied to every scanned animation
 const DEFAULT_TAGS = ['Animation'];
 
-// Tag dictionary:
-// Key   = Tag name to assign
-// Value = Array of lowercase keywords; if any keyword appears in the filename, the tag is added
 const TAG_KEYWORDS = {
-  // Characters & Themes
   GN: ['gn', 'gnanime', 'gnfall', 'gnpreviz'],
   ENA: ['ena'],
   Miku: ['miku'],
@@ -48,26 +42,20 @@ const TAG_KEYWORDS = {
   JC: ['jc'],
   Niko: ['niko'],
 
-  // Actions
   Dance: ['dance', 'gangnam', 'california'],
   Locomotion: ['walk', 'run', 'slowwalk', 'sprint', 'climb', 'fly', 'swim', 'locomotion'],
   Combat: ['attack', 'slam', 'stab', 'swing', 'kick', 'block', 'combat'],
 };
 
 function formatName(filename) {
-  // Strip extension
   let base = filename.replace(/\.[^/.]+$/, '');
 
-  // Handle camelCase separation (e.g. commanderSolina -> commander Solina)
   base = base.replace(/([a-z])([A-Z])/g, '$1 $2');
 
-  // Replace underscores and dashes with spaces
   base = base.replace(/[_-]+/g, ' ').trim();
 
-  // Format words
   const words = base.split(/\s+/).filter(Boolean);
   const formatted = words.map((w) => {
-    // Check if bracketed like [WIP]
     const bracketMatch = w.match(/^\[(.*)\]$/);
     if (bracketMatch) {
       const inner = bracketMatch[1].toLowerCase();
@@ -89,7 +77,6 @@ function escapeRegex(str) {
 }
 
 function deriveTags(filename, name) {
-  // Normalize filename + formatted name (strip extension, split camelCase & separators)
   const base = filename.replace(/\.[^/.]+$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
   const searchable = `${base} ${name}`.toLowerCase();
   const tags = new Set(DEFAULT_TAGS);
@@ -98,8 +85,6 @@ function deriveTags(filename, name) {
     const matched = keywords.some((keyword) => {
       const normalizedKeyword = keyword.trim().toLowerCase();
       if (!normalizedKeyword) return false;
-      // Match at word start so short keywords like "gn" match "gnfall" / "gn walk"
-      // without falsely matching inside unrelated words like "gangnam"
       const pattern = new RegExp(`(?:^|[^a-z])${escapeRegex(normalizedKeyword)}`);
       return pattern.test(searchable);
     });
@@ -120,18 +105,16 @@ function getFilenameFromItem(item) {
 }
 
 function main() {
-  if (!fs.existsSync(PUBLIC_ANIM_DIR)) {
-    console.error(`Error: ${PUBLIC_ANIM_DIR} does not exist!`);
+  if (!fs.existsSync(ANIM_DIR)) {
+    console.error(`Error: ${ANIM_DIR} does not exist!`);
     process.exit(1);
   }
 
-  // 1. Scan public/animations directory for actual media files
   const files = fs
-    .readdirSync(PUBLIC_ANIM_DIR)
+    .readdirSync(ANIM_DIR)
     .filter((f) => !f.startsWith('.') && /\.(gif|webp|png|mp4)$/i.test(f));
-  const publicFilesSet = new Set(files);
+  const animFilesSet = new Set(files);
 
-  // 2. Read existing animations manifest
   let existingItems = [];
   if (fs.existsSync(ARCHIVES_JSON_PATH)) {
     try {
@@ -141,25 +124,21 @@ function main() {
     }
   }
 
-  // Map existing items by their decoded first image filename
   const existingMap = new Map();
   const removedItems = [];
 
   for (const item of existingItems) {
     const filename = getFilenameFromItem(item);
     if (!filename) {
-      // Keep items without standard animation filenames
       continue;
     }
 
-    if (publicFilesSet.has(filename)) {
+    if (animFilesSet.has(filename)) {
       existingMap.set(filename, item);
     } else {
-      // File no longer exists in public/animations -> remove entry
       removedItems.push({ item, filename });
-      console.log(`[Removed] "${item.name}" (file "${filename}" was deleted from public/animations)`);
+      console.log(`[Removed] "${item.name}" (file "${filename}" was deleted from cdn/animations)`);
 
-      // Also clean up stale file in dist/animations if present
       if (fs.existsSync(DIST_ANIM_DIR)) {
         const distFile = path.join(DIST_ANIM_DIR, filename);
         if (fs.existsSync(distFile)) {
@@ -171,7 +150,6 @@ function main() {
 
   const retagExisting = process.argv.includes('--retag');
 
-  // 3. Build merged items list: preserve existing valid items & add new files
   let addedCount = 0;
   let retaggedCount = 0;
   const mergedItems = [];
@@ -188,10 +166,8 @@ function main() {
           retaggedCount++;
         }
       }
-      // Preserve existing entry and all custom metadata
       mergedItems.push(existing);
     } else {
-      // New animation entry
       const name = formatName(filename);
       const tags = deriveTags(filename, name);
       const imagePath = encodeURI(`/animations/${filename}`);
@@ -208,14 +184,12 @@ function main() {
     }
   }
 
-  // 4. Sort alphabetically by name
   mergedItems.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 
-  // 5. Write back to animations.json
   fs.writeFileSync(ARCHIVES_JSON_PATH, JSON.stringify(mergedItems, null, 2) + '\n', 'utf8');
 
   console.log('\n--- Scan Summary ---');
-  console.log(`Total files in public/animations: ${files.length}`);
+  console.log(`Total files in cdn/animations:    ${files.length}`);
   console.log(`Newly added to animations.json:    ${addedCount}`);
   if (retagExisting) {
     console.log(`Retagged existing entries:        ${retaggedCount}`);
