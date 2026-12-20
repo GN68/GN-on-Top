@@ -359,49 +359,6 @@ export function resolveLibraryDependencies(
   return resolved
 }
 
-export async function downloadLibraryBundle(
-  lib: FiguraLibrary,
-  deps: FiguraLibrary[],
-  onProgress?: (loaded: number, total: number) => void
-): Promise<void> {
-  const seenUrls = new Set<string>()
-  const allFiles: LibraryFile[] = []
-
-  for (const item of [lib, ...deps]) {
-    for (const file of item.files) {
-      if (seenUrls.has(file.rawUrl)) continue
-      seenUrls.add(file.rawUrl)
-      allFiles.push(file)
-    }
-  }
-
-  const total = allFiles.length
-  if (total === 0) return
-
-  let completed = 0
-  onProgress?.(0, total)
-
-  const entries: ZipEntry[] = await Promise.all(
-    allFiles.map(async (file) => {
-      const res = await fetch(file.rawUrl)
-      if (!res.ok) {
-        throw new Error(`Failed to fetch ${file.relativePath} (${res.status})`)
-      }
-      const buffer = await res.arrayBuffer()
-      completed += 1
-      onProgress?.(completed, total)
-      return {
-        name: file.relativePath,
-        data: new Uint8Array(buffer),
-      }
-    })
-  )
-
-  const zipBlob = createZipBlob(entries)
-  const safeZipName = `${lib.name.replace(/[^\w.-]+/g, '_')}_with_deps.zip`
-  triggerBlobDownload(zipBlob, safeZipName)
-}
-
 export async function downloadLibrary(
   lib: FiguraLibrary,
   onProgress?: (loaded: number, total: number) => void
