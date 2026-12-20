@@ -16,13 +16,13 @@ function onPageEnter(el: Element) {
 
 <template>
   <NavigationBar />
-  <div class="background">
+  <main class="background">
     <RouterView v-slot="{ Component }">
       <Transition name="fade" mode="out-in" appear @enter="onPageEnter">
         <component :is="Component" :key="route.path" />
       </Transition>
     </RouterView>
-  </div>
+  </main>
   <Transition name="fade" mode="out-in" >
     <component :is="currentBackground" />
   </Transition>

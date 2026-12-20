@@ -133,7 +133,7 @@ Refunds will **not** be granted in the following cases:
     <section class="gn-section-box tos-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <h2 class="gn-head-title">COMMISSION TERMS & REFUND POLICY</h2>
+          <h1 class="gn-head-title">COMMISSION TERMS &amp; REFUND POLICY</h1>
         </div>
         <span class="gn-head-badge">TOS</span>
       </div>

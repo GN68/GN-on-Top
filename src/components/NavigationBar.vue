@@ -1,16 +1,16 @@
 <!-- src/components/NavBar.vue -->
 <template>
-  <div class="navigation-bar">
+  <header class="navigation-bar">
     <audio ref="audio" :src="musicFile" loop />
     <ContentPanel class="separator">
       <LogoGN />
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Main navigation">
         <RouterLink to="/" class="link">Home</RouterLink>
         <RouterLink to="/about" class="link">About</RouterLink>
         <RouterLink to="/archives" class="link">Archives</RouterLink>
-      </div>
+      </nav>
     </ContentPanel>
-  </div>
+  </header>
   <div class="navigation-bar-margin"></div>
 </template>
 

@@ -1,21 +1,9 @@
-User-agent: Googlebot
-Disallow: 
-User-agent: Googlebot-Image
-Disallow: /
-User-agent: Bingbot
-Disallow: 
-User-agent: Yandex
-Disallow: 
-User-agent: Baiduspider
-Disallow: 
-User-agent: Applebot
-Disallow: 
-User-agent: DuckDuckBot
-Disallow: 
-User-agent: Slurp
-Disallow: 
-User-agent: archive.org_bot
-Disallow: 
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /vent
+Disallow: /input
+Disallow: /widgets
+Disallow: /script
 Disallow: /cgi-bin/
+
+Sitemap: https://gnon.top/sitemap.xml

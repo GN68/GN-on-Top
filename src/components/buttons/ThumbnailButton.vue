@@ -53,7 +53,7 @@ function tagColor(tag: string) {
         :src="primaryImage"
         loading="lazy"
         class="thumbnail"
-        alt=""
+        :alt="title ? `${title} preview` : 'Archive item by GN'"
       />
       <div v-else class="thumbnail" />
 
@@ -63,9 +63,9 @@ function tagColor(tag: string) {
     </div>
 
     <div v-if="hasContent" class="card-content">
-      <h1 v-if="title" class="title">
+      <h3 v-if="title" class="title">
         {{ title }}
-      </h1>
+      </h3>
 
       <div class="tag-list">
         <button
@@ -253,7 +253,7 @@ function tagColor(tag: string) {
   min-width: 0;
 }
 
-h1 {
+h3.title {
   font-family: var(--font-title);
   font-size: 1.15rem;
   font-weight: 700;
@@ -267,5 +267,7 @@ h1 {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  border-bottom: none;
+  padding: 0;
 }
 </style>

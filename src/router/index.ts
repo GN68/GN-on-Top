@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory, RouteRecordInfo, RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import GalleryView from '@/views/GalleryView.vue'
 import GalleryItemView from '@/views/GalleryItemView.vue'
@@ -10,11 +10,11 @@ import BackgroundGrid from '@/components/backgrounds/BackgroundGrid.vue'
 import BackgroundWidgets from '@/components/backgrounds/backgroundWidgets.vue'
 import BackgroundAbout from '@/components/backgrounds/backgroundAbout.vue'
 import BackgroundAgent from '@/components/backgrounds/BackgroundAgent.vue'
-import BackgroundHollow from '@/components/backgrounds/BackgroundHollow.vue'
 import BackgroundCorrupted from '@/components/backgrounds/BackgroundCorrupted.vue'
 import BackgroundBauhaus from '@/components/backgrounds/BackgroundBauhaus.vue'
 import BackgroundMissing from '@/components/backgrounds/BackgroundMissing.vue'
 import TermsOfServiceView from '@/views/TermsOfServiceView.vue'
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, updateSeoMeta } from '@/utils/seo'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -22,7 +22,8 @@ const routes: RouteRecordRaw[] = [
     name: 'home',
     component: HomeView,
     meta: {
-      title: 'Home',
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
       background: BackgroundBauhaus
     },
   },
@@ -30,8 +31,11 @@ const routes: RouteRecordRaw[] = [
     path: '/about',
     name: 'about',
     component: () => import('../views/AboutView.vue'),
-     meta: {
+    meta: {
       title: 'About',
+      description:
+        'Learn about GNanimates (GN / GNUI / GN68s, aka Marc) - Filipino 3D digital artist, Blockbench & Figura animator, game developer, and Computer Science student.',
+      ogType: 'profile',
       background: BackgroundBauhaus
     },
   },
@@ -41,6 +45,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/KebabView.vue'),
     meta: {
       title: 'Vent',
+      description: 'Personal note by GNanimates.',
+      robots: 'noindex, nofollow',
       background: BackgroundCorrupted
     },
   },
@@ -50,6 +56,8 @@ const routes: RouteRecordRaw[] = [
     component: GalleryView,
     meta: {
       title: 'Archives',
+      description:
+        'Browse GN’s portfolio archive of 3D character animations, Figura Minecraft avatars, custom resource packs, Godot games, and interactive web projects.',
       background: BackgroundAgent
     },
   },
@@ -57,8 +65,10 @@ const routes: RouteRecordRaw[] = [
     path: '/input',
     name: 'input',
     component: InputView,
-     meta: {
+    meta: {
       title: 'Input',
+      description: 'Personal clipboard sync utility.',
+      robots: 'noindex, nofollow',
       background: BackgroundAbout
     },
   },
@@ -67,6 +77,8 @@ const routes: RouteRecordRaw[] = [
     name: 'widgets',
     meta: {
       title: 'Widgets',
+      description: 'GNUI design system component showcase.',
+      robots: 'noindex, nofollow',
       background: BackgroundWidgets
     },
     component: WidgetsView
@@ -78,6 +90,7 @@ const routes: RouteRecordRaw[] = [
     props: true,
     meta: {
       title: 'Gallery',
+      robots: 'noindex, nofollow',
       background: BackgroundGrid
     },
   },
@@ -86,14 +99,18 @@ const routes: RouteRecordRaw[] = [
     name: 'script',
     component: DownloadView,
     meta: {
-      title: 'Script'
+      title: 'Script',
+      description: 'Lua script viewer and downloader.',
+      robots: 'noindex, nofollow'
     }
   },
   {
     path: '/tos',
     name: 'termsofservice',
     meta: {
-      title: 'Terms of Service',
+      title: 'Commission Terms & Refund Policy',
+      description:
+        'Commission Terms of Service, pricing, usage rights, and refund policy for 3D / Figura animations and Lua scripting by GN (GNanimates).',
       background: BackgroundAgent
     },
     component: TermsOfServiceView
@@ -103,7 +120,9 @@ const routes: RouteRecordRaw[] = [
     name: 'NotFound', 
     component: NotFoundView,
     meta: {
-      title: 'Not Found',
+      title: '404 Not Found',
+      description: 'The requested page could not be found on GN on Top.',
+      robots: 'noindex, nofollow',
       background: BackgroundMissing
     }
   }, // last resort fallback 404
@@ -149,16 +168,31 @@ router.beforeEach(async (to, from, next) => {
 
 
 
-const BASE_TITLE = 'GN on Top'
-
 router.afterEach((to) => {
+  const pageTitle = typeof to.meta.title === 'string' ? to.meta.title : undefined
+  const description = typeof to.meta.description === 'string' ? to.meta.description : undefined
+  const robots = typeof to.meta.robots === 'string' ? to.meta.robots : 'index, follow'
+  const ogType = typeof to.meta.ogType === 'string' ? to.meta.ogType : 'website'
+
   if (to.name === 'archives' && typeof to.query.item === 'string' && to.query.item.trim()) {
-    document.title = `${BASE_TITLE} - ${to.query.item.trim()}`
+    const itemName = to.query.item.trim()
+    updateSeoMeta({
+      title: itemName,
+      description: description || `View ${itemName} in GN’s portfolio archives.`,
+      path: `/archives?item=${encodeURIComponent(itemName)}`,
+      robots,
+      ogType,
+    })
     return
   }
 
-  const pageTitle = typeof to.meta.title === 'string' ? to.meta.title : ''
-  document.title = pageTitle ? `${BASE_TITLE} - ${pageTitle}` : BASE_TITLE
+  updateSeoMeta({
+    title: pageTitle,
+    description,
+    path: to.path,
+    robots,
+    ogType,
+  })
 })
 
 export default router

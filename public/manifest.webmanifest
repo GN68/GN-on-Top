@@ -1,0 +1,22 @@
+{
+  "name": "GN on Top",
+  "short_name": "GN",
+  "description": "Personal website and portfolio of GNanimates (GN / GNUI / GN68s) - 3D digital artist, animator, and programmer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0f14",
+  "theme_color": "#99e65f",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "256x256 128x128 64x64 32x32 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

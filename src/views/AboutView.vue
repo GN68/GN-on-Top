@@ -95,15 +95,15 @@ const isOpen = ref(false)
       <div class="avatar-wrap">
         <img src="@/assets/icons/gn pfp.png" v-if="isOpen" alt="GN Profile" class="profile-icon" />
         <img src="@/assets/icons/gn.webp" v-else alt="GN Profile" class="profile-icon" />
-        <button @click="isOpen = !isOpen" class="pfp-btn-toggle"></button>
+        <button @click="isOpen = !isOpen" class="pfp-btn-toggle" type="button" aria-label="Toggle profile picture"></button>
       </div>
       <div class="side-info">
         <div class="gn-hero-logo">
-          <div class="gn-hero-labels">
+          <h1 class="gn-hero-labels">
             <span class="gn-hero-primary">GN</span>
             <span class="gn-hero-separator">.</span>
             <span class="gn-hero-secondary">ANIMATES</span>
-          </div>
+          </h1>
         </div>
 
         <div class="profile-meta">
@@ -239,7 +239,7 @@ const isOpen = ref(false)
       <div class="gn-section-head">
         <div class="gn-head-left">
           <span class="gn-head-num">04</span>
-          <h1 class="gn-head-title">MY SUPPORTERS</h1>
+          <h2 class="gn-head-title">MY SUPPORTERS</h2>
         </div>
         <a class="support-link" href="https://ko-fi.com/gn_" >Support me! on Ko-fi</a>
         
@@ -369,6 +369,8 @@ const isOpen = ref(false)
 
 .gn-hero-labels {
   font-size: 3.2rem;
+  margin: 0;
+  border-bottom: none;
 }
 
 .profile-meta {

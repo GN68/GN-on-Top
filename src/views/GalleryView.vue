@@ -1,6 +1,7 @@
 <template>
   <div>
     <ContentPanel :width="68" class="archives-panel">
+      <h1 class="sr-only">GN Archives - 3D Animations, Figura Avatars, Games &amp; Projects</h1>
       <section class="archive-controls">
         <div class="controls-top-row">
           <div class="search-input-wrap">
@@ -215,6 +216,7 @@ import ArchivePreviewModal from '@/components/ArchivePreviewModal.vue';
 import { Icon } from '@iconify/vue';
 
 import { archiveCategories, type ArchiveItem } from '@/data/archives';
+import { updateSeoMeta } from '@/utils/seo';
 
 const categories = archiveCategories;
 
@@ -365,10 +367,32 @@ watch(
   [isModalOpen, selectedItem],
   ([open, item]) => {
     if (route.name !== 'archives') return;
+    const defaultArchivesDesc =
+      typeof route.meta.description === 'string'
+        ? route.meta.description
+        : 'Browse GN’s portfolio archive of 3D character animations, Figura Minecraft avatars, custom resource packs, Godot games, and interactive web projects.';
+
     if (open && item?.name) {
-      document.title = `GN on Top - ${item.name}`;
+      const descText =
+        item.description && item.description.length > 0
+          ? item.description.join(' ').slice(0, 160)
+          : item.tags && item.tags.length > 0
+            ? `${item.name} - ${item.tags.join(', ')} by GN (GNanimates).`
+            : `${item.name} in GN’s portfolio archives.`;
+
+      updateSeoMeta({
+        title: item.name,
+        description: descText,
+        path: `/archives?item=${encodeURIComponent(item.name)}`,
+        image: item.images && item.images.length > 0 ? item.images[0] : undefined,
+        imageAlt: `${item.name} preview`,
+      });
     } else {
-      document.title = 'GN on Top - Archives';
+      updateSeoMeta({
+        title: 'Archives',
+        description: defaultArchivesDesc,
+        path: '/archives',
+      });
     }
   },
   { immediate: true }
@@ -1017,15 +1041,7 @@ const totalFilteredCount = computed(() => {
 }
 
 @media (max-width: 640px) {
-  .controls-top-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .tag-dropdown-menu {
-    width: 100%;
-    right: auto;
-    left: 0;
-  }
+  
   .filter-results-counter {
     margin-left: 0;
     width: 100%;
@@ -1040,5 +1056,17 @@ const totalFilteredCount = computed(() => {
   .thumbnails.cols-4 {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 </style>

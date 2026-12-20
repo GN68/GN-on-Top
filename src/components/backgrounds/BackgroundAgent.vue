@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Agent Screen Background — Full Viewport (Top Band + Middle Margin + Bottom Band) with GN's Website & About Me Terms
+// Agent Screen Background - Full Viewport (Top Band + Middle Margin + Bottom Band) with GN's Website & About Me Terms
 </script>
 
 <template>
