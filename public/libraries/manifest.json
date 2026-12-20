@@ -1,0 +1,340 @@
+{
+  "defaultRepo": "lua-gods/GNs-Avatar-5",
+  "defaultBranch": "future",
+  "libraries": [
+    {
+      "id": "gnui",
+      "name": "GNUI",
+      "version": "5.x",
+      "badge": "FRAMEWORK",
+      "featured": true,
+      "description": "Modular, framework-agnostic UI library built for Figura and LÖVE - separating layout (Core), styling (Shared), and rendering (Renderer).",
+      "repo": "GN68/GNUI",
+      "branch": "v5.x",
+      "templateUrl": "https://github.com/GN68/GNUI-Template",
+      "githubUrl": "https://github.com/GN68/GNUI",
+      "docs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "path": "README.md"
+        },
+        {
+          "id": "template",
+          "label": "Template Setup",
+          "path": "https://raw.githubusercontent.com/GN68/GNUI-Template/main/README.md"
+        }
+      ],
+      "files": [],
+      "tags": [
+        "Lua",
+        "UI",
+        "Framework",
+        "LÖVE",
+        "Docs"
+      ]
+    },
+    {
+      "id": "gn-common",
+      "name": "GNcommon",
+      "version": "1.1.0",
+      "description": "Contains all sorts of goodies that are generally useful.",
+      "license": "MIT",
+      "icon": "assets/.icons/gncommon_hd.png",
+      "readme": "lib/GNcommon.md",
+      "files": [
+        "lib/GNcommon.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Utility",
+        "Docs"
+      ]
+    },
+    {
+      "id": "gn-event",
+      "name": "GNEvent",
+      "version": "1.1.1",
+      "description": "Acts the same way as Figura events, but as instantiatable objects.",
+      "license": "MPL-2.0",
+      "icon": "assets/.icons/gnevent_hd.png",
+      "readme": "lib/GNEvent.md",
+      "files": [
+        "lib/GNEvent.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Events",
+        "Docs"
+      ]
+    },
+    {
+      "id": "gn-line",
+      "name": "GNLine",
+      "version": "2.2.1",
+      "description": "Allows you to draw lines in the world at ease.",
+      "readme": "lib/GNLine.md",
+      "files": [
+        "lib/GNLine.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Rendering",
+        "Docs"
+      ]
+    },
+    {
+      "id": "gn-macros",
+      "name": "GNMacros",
+      "version": "2.2.0",
+      "description": "Encapsulates events and initialization into a togglable macro.",
+      "license": "MPL-2.0",
+      "icon": "assets/.icons/gnmacros_hd.png",
+      "readme": "lib/GNMacros.md",
+      "files": [
+        "lib/GNMacros.lua"
+      ],
+      "dependencies": [
+        "GNEvent"
+      ],
+      "tags": [
+        "Lua",
+        "Macros",
+        "Docs"
+      ]
+    },
+    {
+      "id": "gn-procedural-texture",
+      "name": "GNProceduralTexture",
+      "version": "1.0.0",
+      "description": "Makes procedural generation of textures gradual with a partial quadtree approximation display.",
+      "license": "MPL-2.0",
+      "icon": "assets/.icons/gnproceduraltexture_hd.png",
+      "readme": "lib/GNProceduralTexture.md",
+      "files": [
+        "lib/GNProceduralTexture.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Textures",
+        "Docs"
+      ]
+    },
+    {
+      "id": "gn-spring",
+      "name": "GNSpring",
+      "version": "1.0.1",
+      "description": "An implementation of a 2nd-order spring physics system.",
+      "license": "MPL-2.0",
+      "icon": "assets/.icons/gnspring_hd.png",
+      "readme": "https://raw.githubusercontent.com/lua-gods/figura-libraries/main/gn-spring/GNspring.md",
+      "files": [
+        "lib/GNSpring.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Physics",
+        "Docs"
+      ]
+    },
+    {
+      "id": "nbs",
+      "name": "NBS Player",
+      "version": "1.4",
+      "description": "Note Block Studio file reader and player for Figura avatars.",
+      "readme": "lib/nbs.md",
+      "files": [
+        "lib/nbs.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Audio",
+        "Docs"
+      ]
+    },
+    {
+      "id": "gn-tween",
+      "name": "GNtween",
+      "version": "2.0.0",
+      "description": "A simple tweening library for smooth animations and value interpolation.",
+      "license": "MPL-2.0",
+      "files": [
+        "lib/GNtween.lua"
+      ],
+      "dependencies": [
+        "GNEasings"
+      ],
+      "tags": [
+        "Lua",
+        "Animation"
+      ]
+    },
+    {
+      "id": "gn-easings",
+      "name": "GNEasings",
+      "version": "1.0.0",
+      "description": "Contains all the common easing functions for animations and transitions.",
+      "license": "MIT",
+      "files": [
+        "lib/GNEasings.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Animation",
+        "Math"
+      ]
+    },
+    {
+      "id": "gn-sync",
+      "name": "GNSync",
+      "version": "2.0.0",
+      "description": "Schema-backed, dirty-queued data syncer for Figura pings.",
+      "license": "MPL-2.0",
+      "files": [
+        "lib/GNSync.lua"
+      ],
+      "dependencies": [
+        "GNEvent"
+      ],
+      "tags": [
+        "Lua",
+        "Networking"
+      ]
+    },
+    {
+      "id": "gn-particles",
+      "name": "GNParticles",
+      "version": "1.1.0",
+      "description": "A lightweight custom particle library for Figura avatars.",
+      "license": "MPL-2.0",
+      "files": [
+        "lib/GNParticles.lua"
+      ],
+      "dependencies": [
+        "GNcommon"
+      ],
+      "tags": [
+        "Lua",
+        "Rendering"
+      ]
+    },
+    {
+      "id": "gn-gradient",
+      "name": "GNgradient",
+      "version": "1.2.0",
+      "description": "A library for anything color gradients.",
+      "license": "MPL-2.0",
+      "files": [
+        "lib/GNgradient.lua"
+      ],
+      "dependencies": [
+        "GNcommon"
+      ],
+      "tags": [
+        "Lua",
+        "Color",
+        "Utility"
+      ]
+    },
+    {
+      "id": "sparse-set",
+      "name": "SparseSet",
+      "version": "1.0.0",
+      "description": "An implementation of a sparse set data structure in Lua.",
+      "license": "MIT",
+      "files": [
+        "lib/SparseSet.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Data Structures"
+      ]
+    },
+    {
+      "id": "astar",
+      "name": "AStar",
+      "version": "1.0.0",
+      "description": "A* pathfinding algorithm library in Lua.",
+      "license": "MPL-2.0",
+      "files": [
+        "lib/AStar.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Algorithms"
+      ]
+    },
+    {
+      "id": "quaternion",
+      "name": "Quaternion",
+      "description": "Quaternion math library for smooth 3D rotations without gimbal lock.",
+      "files": [
+        "lib/quaternion.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Math"
+      ]
+    },
+    {
+      "id": "sequencer",
+      "name": "Sequencer",
+      "description": "Makes it easier to create timed sequences of actions and keyframes.",
+      "files": [
+        "lib/sequencer.lua"
+      ],
+      "dependencies": [
+        "GNEvent"
+      ],
+      "tags": [
+        "Lua",
+        "Animation"
+      ]
+    },
+    {
+      "id": "model-utils",
+      "name": "ModelUtils",
+      "version": "1.1.0",
+      "description": "Useful helper functions for working with Figura models.",
+      "files": [
+        "lib/modelUtils.lua"
+      ],
+      "tags": [
+        "Lua",
+        "Utility"
+      ]
+    },
+    {
+      "id": "gn-aw-util",
+      "name": "GNAWUtil",
+      "version": "1.0.0",
+      "description": "Useful API utilities for the Figura action wheel.",
+      "license": "MPL-2.0",
+      "files": [
+        "lib/GNAWUtil.lua"
+      ],
+      "tags": [
+        "Lua",
+        "UI",
+        "Utility"
+      ]
+    },
+    {
+      "id": "local-checker",
+      "name": "LocalChecker",
+      "version": "1.0.0",
+      "description": "Simple service to check if your avatar is local on non-host clients.",
+      "license": "MPL-2.0",
+      "files": [
+        "lib/localChecker.lua"
+      ],
+      "dependencies": [
+        "GNEvent"
+      ],
+      "tags": [
+        "Lua",
+        "Utility"
+      ]
+    }
+  ]
+}
