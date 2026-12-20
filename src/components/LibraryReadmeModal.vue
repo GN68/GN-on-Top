@@ -171,16 +171,6 @@ function tagColor(tag: string) {
                 <Icon icon="material-symbols:description-outline" width="14" class="topbar-icon" />
                 <span>{{ activeDoc?.path || library.readmePath || library.primaryLuaPath || 'Overview' }}</span>
               </div>
-
-              <button
-                type="button"
-                class="modal-close-btn mobile-only-close"
-                @click="emit('close')"
-                aria-label="Close library documentation"
-                title="Close (Esc)"
-              >
-                <Icon icon="material-symbols:close" width="18" />
-              </button>
             </div>
 
             <div ref="modalBodyRef" class="lib-modal-body">
@@ -224,7 +214,7 @@ function tagColor(tag: string) {
 
                 <button
                   type="button"
-                  class="modal-close-btn desktop-only-close"
+                  class="modal-close-btn"
                   @click="emit('close')"
                   aria-label="Close library documentation"
                   title="Close (Esc)"
@@ -459,10 +449,6 @@ function tagColor(tag: string) {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
-}
-
-.mobile-only-close {
-  display: none;
 }
 
 .sidebar-identity {
@@ -989,14 +975,6 @@ function tagColor(tag: string) {
     border-bottom: 1px solid var(--border-subtle);
     overflow-y: visible;
     flex-shrink: 0;
-  }
-
-  .desktop-only-close {
-    display: inline-flex;
-  }
-
-  .mobile-only-close {
-    display: none;
   }
 
   .sidebar-footer {
