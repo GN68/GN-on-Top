@@ -1,5 +1,3 @@
-import { createZipBlob, type ZipEntry } from '@/utils/zip'
-
 export const MANIFEST_REPO = 'GN68/GN-on-Top'
 export const MANIFEST_BRANCH = 'master'
 export const MANIFEST_PATH = 'public/libraries/manifest.json'
@@ -141,7 +139,7 @@ function buildLibrariesFromManifest(manifest: LibrariesManifest): FiguraLibrary[
     const repo = entry.repo || defaultRepo
     const branch = entry.branch || defaultBranch
     const files = (entry.files || []).map((f) => resolveLibraryFile(f, repo, branch))
-    const primaryLua = files.find((f) => f.relativePath.toLowerCase().endsWith('.lua')) || files[0] || null
+    const primaryLua = files.find((f) => f.relativePath.toLowerCase().endsWith('.lua')) || null
 
     const docs: LibraryDocTab[] = (entry.docs || []).map((doc) => ({
       id: doc.id,
@@ -162,7 +160,7 @@ function buildLibrariesFromManifest(manifest: LibrariesManifest): FiguraLibrary[
     const previewImage = entry.icon ? getRawFileUrl(entry.icon, repo, branch) : null
     const githubUrl =
       entry.githubUrl ||
-      (primaryLua ? primaryLua.githubUrl : `https://github.com/${repo}/tree/${branch}`)
+      (primaryLua ? primaryLua.githubUrl : files[0]?.githubUrl || `https://github.com/${repo}/tree/${branch}`)
 
     const luaFileCount = files.filter((f) => f.relativePath.toLowerCase().endsWith('.lua')).length
     const hasBlockbench = files.some((f) => f.relativePath.toLowerCase().endsWith('.bbmodel'))
@@ -309,7 +307,7 @@ export async function fetchLibraryReadme(
       const luaSource = await res.text()
       const fileName = lib.primaryLuaPath?.split('/').pop() || `${lib.name}.lua`
       const preview = [
-        `> This library doesn't have a \`README.md\` yet. Here's a preview of \`${fileName}\`:`,
+        `> No readme counterpart found, previewing \`${fileName}\`:`,
         '',
         '```lua',
         luaSource.trimEnd(),
@@ -321,7 +319,7 @@ export async function fetchLibraryReadme(
   }
 
   return {
-    content: '> No `README.md` found for this library. Use the GitHub or Download buttons above to inspect the files.',
+    content: '> No `README.md` found for this library.',
     isGeneratedFallback: true,
   }
 }
@@ -359,47 +357,17 @@ export function resolveLibraryDependencies(
   return resolved
 }
 
-export async function downloadLibrary(
-  lib: FiguraLibrary,
-  onProgress?: (loaded: number, total: number) => void
-): Promise<void> {
-  const total = lib.files.length
-  if (total === 0) return
+export async function downloadLibrary(lib: FiguraLibrary): Promise<void> {
+  const luaFiles = lib.files.filter((f) => f.relativePath.toLowerCase().endsWith('.lua'))
+  if (luaFiles.length === 0) return
 
-  if (total === 1) {
-    const file = lib.files[0]
-    onProgress?.(0, 1)
+  for (const file of luaFiles) {
     const res = await fetch(file.rawUrl)
-    if (!res.ok) throw new Error(`Failed to download ${file.relativePath}`)
+    if (!res.ok) throw new Error(`Failed to download ${file.relativePath} (${res.status})`)
     const blob = await res.blob()
-    onProgress?.(1, 1)
     const fileName = file.relativePath.split('/').pop() || `${lib.name}.lua`
     triggerBlobDownload(blob, fileName)
-    return
   }
-
-  let completed = 0
-  onProgress?.(0, total)
-
-  const entries: ZipEntry[] = await Promise.all(
-    lib.files.map(async (file) => {
-      const res = await fetch(file.rawUrl)
-      if (!res.ok) {
-        throw new Error(`Failed to fetch ${file.relativePath} (${res.status})`)
-      }
-      const buffer = await res.arrayBuffer()
-      completed += 1
-      onProgress?.(completed, total)
-      return {
-        name: `${lib.name}/${file.relativePath}`,
-        data: new Uint8Array(buffer),
-      }
-    })
-  )
-
-  const zipBlob = createZipBlob(entries)
-  const safeZipName = `${lib.name.replace(/[^\w.-]+/g, '_')}.zip`
-  triggerBlobDownload(zipBlob, safeZipName)
 }
 
 function triggerBlobDownload(blob: Blob, filename: string) {

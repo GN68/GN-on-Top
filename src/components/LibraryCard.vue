@@ -14,7 +14,6 @@ const emit = defineEmits<{
 
 const isDownloading = ref(false)
 const downloadDone = ref(false)
-const downloadProgress = ref('')
 
 function tagColor(tag: string) {
   let hash = 0
@@ -30,12 +29,9 @@ async function handleInstantDownload(e: Event) {
   if (isDownloading.value) return
   isDownloading.value = true
   downloadDone.value = false
-  downloadProgress.value = ''
 
   try {
-    await downloadLibrary(props.library, (loaded, total) => {
-      downloadProgress.value = total > 1 ? `${loaded}/${total}` : '...'
-    })
+    await downloadLibrary(props.library)
     downloadDone.value = true
     setTimeout(() => {
       downloadDone.value = false
@@ -44,7 +40,6 @@ async function handleInstantDownload(e: Event) {
     console.error('Library download failed:', err)
   } finally {
     isDownloading.value = false
-    downloadProgress.value = ''
   }
 }
 </script>
@@ -119,13 +114,13 @@ async function handleInstantDownload(e: Event) {
 
     <div class="lib-actions" @click.stop>
       <button
-        v-if="library.files.length > 0"
+        v-if="library.luaFileCount > 0"
         type="button"
         class="lib-action-btn primary"
         :class="{ 'is-done': downloadDone }"
         :disabled="isDownloading"
         @click="handleInstantDownload"
-        :title="library.files.length === 1 ? 'Download Lua file' : 'Download folder as ZIP'"
+        title="Download Lua file"
       >
         <Icon
           :icon="
@@ -143,10 +138,8 @@ async function handleInstantDownload(e: Event) {
             downloadDone
               ? 'SAVED'
               : isDownloading
-                ? downloadProgress || '...'
-                : library.files.length === 1
-                  ? 'LUA'
-                  : 'ZIP'
+                ? '...'
+                : 'LUA'
           }}
         </span>
       </button>
@@ -278,8 +271,8 @@ async function handleInstantDownload(e: Event) {
 }
 
 .lib-icon-box {
-  width: 3.15rem;
-  height: 3.15rem;
+  width: 5rem;
+  height: 5rem;
   flex-shrink: 0;
   border-radius: 3px;
   border: 1px solid var(--border-subtle);

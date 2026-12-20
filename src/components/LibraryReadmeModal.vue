@@ -29,7 +29,6 @@ const isGeneratedFallback = ref(false)
 
 const isDownloading = ref(false)
 const downloadDone = ref(false)
-const downloadProgress = ref('')
 const depDownloading = ref<Record<string, boolean>>({})
 const depDownloaded = ref<Record<string, boolean>>({})
 const activeDocId = ref<string | null>(null)
@@ -107,12 +106,9 @@ async function handleDownload() {
   if (!props.library || isDownloading.value) return
   isDownloading.value = true
   downloadDone.value = false
-  downloadProgress.value = ''
 
   try {
-    await downloadLibrary(props.library, (loaded, total) => {
-      downloadProgress.value = total > 1 ? `${loaded}/${total}` : '...'
-    })
+    await downloadLibrary(props.library)
     downloadDone.value = true
     setTimeout(() => {
       downloadDone.value = false
@@ -121,7 +117,6 @@ async function handleDownload() {
     console.error('Failed to download library:', err)
   } finally {
     isDownloading.value = false
-    downloadProgress.value = ''
   }
 }
 
@@ -244,7 +239,7 @@ function tagColor(tag: string) {
             <div class="sidebar-section">
               <div class="sidebar-actions">
                 <button
-                  v-if="library.files.length > 0"
+                  v-if="library.luaFileCount > 0"
                   type="button"
                   class="sidebar-btn primary"
                   :class="{ 'is-done': downloadDone }"
@@ -267,10 +262,8 @@ function tagColor(tag: string) {
                       downloadDone
                         ? 'DOWNLOADED'
                         : isDownloading
-                          ? `LOADING ${downloadProgress}`
-                          : library.files.length === 1
-                            ? 'DOWNLOAD .LUA'
-                            : 'DOWNLOAD FILES'
+                          ? 'DOWNLOADING...'
+                          : 'DOWNLOAD .LUA'
                     }}
                   </span>
                 </button>
@@ -340,13 +333,13 @@ function tagColor(tag: string) {
                     <span class="dep-row-name">{{ dep.name }}</span>
                   </button>
                   <button
-                    v-if="dep.files.length > 0"
+                    v-if="dep.luaFileCount > 0"
                     type="button"
                     class="dep-row-dl"
                     :class="{ 'is-done': depDownloaded[dep.id] }"
                     :disabled="depDownloading[dep.id]"
                     @click="handleDownloadDep(dep)"
-                    :title="`Download ${dep.files[0]?.relativePath || dep.name}`"
+                    :title="`Download ${dep.primaryLuaPath?.split('/').pop() || `${dep.name}.lua`}`"
                   >
                     <Icon
                       :icon="

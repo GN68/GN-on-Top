@@ -7,7 +7,7 @@
       "name": "GNUI",
       "version": "5.x",
       "badge": "FRAMEWORK",
-      "featured": true,
+      "featured": false,
       "description": "Modular, framework-agnostic UI library built for Figura and LÖVE - separating layout (Core), styling (Shared), and rendering (Renderer).",
       "repo": "GN68/GNUI",
       "branch": "v5.x",
@@ -158,8 +158,9 @@
       "version": "2.0.0",
       "description": "A simple tweening library for smooth animations and value interpolation.",
       "license": "MPL-2.0",
+      "readme":"lib/GNTween.md",
       "files": [
-        "lib/GNtween.lua"
+        "lib/GNTween.lua"
       ],
       "dependencies": [
         "GNEasings"
