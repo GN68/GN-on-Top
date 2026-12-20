@@ -159,9 +159,9 @@
       "description": "A simple tweening library for smooth animations and value interpolation.",
       "license": "MPL-2.0",
       "icon":"assets/.icons/gntween.png",
-      "readme":"lib/GNTween.md",
+      "readme":"lib/GNtween.md",
       "files": [
-        "lib/GNTween.lua"
+        "lib/GNtween.lua"
       ],
       "dependencies": [
         "GNEasings"
