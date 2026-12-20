@@ -34,8 +34,7 @@ import SmartLink from './utils/SmartLink.vue'
 
 <style scoped>
 .footer-bar {
-  background-color: rgba(12, 15, 20, 0.88);
-  backdrop-filter: blur(8px);
+  background-image: linear-gradient(rgba(12, 15, 20, 0.88), rgba(20, 32, 12, 0.863));
   border-top: 1px solid var(--border-subtle);
   padding: 1.5rem 0 1.25rem;
   margin-top: 3rem;
