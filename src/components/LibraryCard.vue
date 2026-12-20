@@ -294,6 +294,8 @@ async function handleInstantDownload(e: Event) {
   object-fit: contain;
   padding: 0.2rem;
   display: block;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
 }
 
 .lib-fallback-icon {

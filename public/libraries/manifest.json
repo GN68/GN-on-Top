@@ -7,7 +7,6 @@
       "name": "GNUI",
       "version": "5.x",
       "badge": "FRAMEWORK",
-      "featured": false,
       "description": "Modular, framework-agnostic UI library built for Figura and LÖVE - separating layout (Core), styling (Shared), and rendering (Renderer).",
       "repo": "GN68/GNUI",
       "branch": "v5.x",
@@ -143,6 +142,7 @@
       "version": "1.4",
       "description": "Note Block Studio file reader and player for Figura avatars.",
       "readme": "lib/nbs.md",
+      "icon": "assets/.icons/nbs.png",
       "files": [
         "lib/nbs.lua"
       ],
@@ -158,6 +158,7 @@
       "version": "2.0.0",
       "description": "A simple tweening library for smooth animations and value interpolation.",
       "license": "MPL-2.0",
+      "icon":"assets/.icons/gntween.png",
       "readme":"lib/GNTween.md",
       "files": [
         "lib/GNTween.lua"

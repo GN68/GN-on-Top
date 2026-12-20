@@ -460,6 +460,8 @@ function tagColor(tag: string) {
   background: #05070a;
   padding: 0.14rem;
   border-radius: 2px;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
 }
 
 .sidebar-title-wrap {

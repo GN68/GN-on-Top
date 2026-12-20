@@ -166,8 +166,10 @@
         </div>
       </section>
 
-      <!-- LIBRARIES TAB -->
-      <template v-if="activeTab === 'libraries'">
+      <Transition name="tab-fade" mode="out-in" @enter="onTabEnter">
+        <div :key="activeTab" class="tab-content-wrap">
+          <!-- LIBRARIES TAB -->
+          <template v-if="activeTab === 'libraries'">
         <div class="category libraries-section">
           <div class="gn-section-head">
             <div class="gn-head-left">
@@ -326,6 +328,8 @@
           </div>
         </div>
       </template>
+        </div>
+      </Transition>
     </ContentPanel>
 
     <ArchivePreviewModal
@@ -366,6 +370,7 @@ import {
   type FiguraLibrary,
 } from '@/services/figuraLibraries';
 import { updateSeoMeta } from '@/utils/seo';
+import { triggerPageEnter } from '@/utils/pageEnterAnimation';
 
 type ArchiveTab = 'avatars' | 'libraries' | 'games' | 'tools';
 const VALID_TABS: ArchiveTab[] = ['avatars', 'libraries', 'games', 'tools'];
@@ -450,6 +455,10 @@ function selectTab(tab: ArchiveTab) {
   tagFilterInput.value = '';
   isDropdownOpen.value = false;
   syncFiltersToUrl(true);
+}
+
+function onTabEnter(el: Element) {
+  triggerPageEnter(el);
 }
 
 function handleUpdateDescription(payload: { item: ArchiveItem; description: string[] }) {
@@ -1582,6 +1591,16 @@ const totalFilteredCount = computed(() => {
   .showcase-grid.variant-games {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.tab-fade-enter-active,
+.tab-fade-leave-active {
+  transition: opacity 0.1s ease;
+}
+
+.tab-fade-enter-from,
+.tab-fade-leave-to {
+  opacity: 0;
 }
 
 .sr-only {

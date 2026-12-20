@@ -91,9 +91,6 @@ function tagColor(tag: string) {
       <h3 class="card-title">{{ item.name }}</h3>
 
       <p v-if="excerpt" class="card-excerpt">{{ excerpt }}</p>
-      <p v-else class="card-excerpt muted">
-        {{ variant === 'game' ? 'Playable game project by GNanimates.' : 'Interactive browser project by GNanimates.' }}
-      </p>
 
       <div class="card-footer">
         <div class="tag-list">
