@@ -33,8 +33,11 @@ export interface ArchiveItem {
   description?: string[]
 }
 
+export type ArchiveGroup = 'avatars' | 'games' | 'tools' | 'hidden'
+
 export interface ArchiveCategory {
-  id?: string
+  id: string
+  group: ArchiveGroup
   name: string
   description?: string
   columns: number
@@ -43,48 +46,64 @@ export interface ArchiveCategory {
 
 export const archiveCategories: ArchiveCategory[] = [
   {
+    id: 'avatars-store',
+    group: 'avatars',
     name: 'Avatars Store',
     description: 'Avatars I made for the Figura Mod, that are downloadable, note that some are paid and some are free, check the tags',
     columns: 4,
     items: withResolvedMedia(avatarsStore)
   },
   {
+    id: 'animations',
+    group: 'avatars',
     name: '3D Animations',
     description: 'Collection of 3D character animations, walk cycles, combat clips, and previz',
     columns: 4,
     items: withResolvedMedia(animations)
   },
   {
-    name: 'Avatars Store',
+    id: 'avatars-free',
+    group: 'avatars',
+    name: 'Free Avatars',
     description: 'Free Avatars I made for the Figura Mod',
     columns: 3,
     items: withResolvedMedia(avatarsFree)
   },
   {
-    name: 'My Web Projects',
-    description: 'online projects you can play around with!',
-    columns: 3,
-    items: withResolvedMedia(webProjects)
-  },
-  {
-    name: 'Wallpapers',
-    description: 'Click them to view at full screen',
-    columns: 1,
-    items: withResolvedMedia(wallpapers)
-  },
-  {
+    id: 'private-avatars',
+    group: 'avatars',
     name: 'Private Avatars',
     description: 'My Personal Avatars for the Figura mod, or Avatar Commissions that allowed me to display their avatars here, most did not agree',
     columns: 4,
     items: withResolvedMedia(privateAvatars)
   },
   {
+    id: 'games',
+    group: 'games',
     name: 'My Games',
-    description: 'Games I made during game jams! they are all completely free to play',
+    description: 'Games I made during game jams! They are all completely free to play',
     columns: 3,
     items: withResolvedMedia(games)
   },
   {
+    id: 'web-projects',
+    group: 'tools',
+    name: 'Web Projects & Tools',
+    description: 'Interactive online projects, sandboxes, and browser tools you can play around with!',
+    columns: 3,
+    items: withResolvedMedia(webProjects)
+  },
+  {
+    id: 'wallpapers',
+    group: 'hidden',
+    name: 'Wallpapers',
+    description: 'Click them to view at full screen',
+    columns: 1,
+    items: withResolvedMedia(wallpapers)
+  },
+  {
+    id: 'resource-packs',
+    group: 'hidden',
     name: 'Minecraft Resource Packs',
     description: 'Resource packs I made for Minecraft',
     columns: 3,

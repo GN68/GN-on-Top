@@ -1,7 +1,6 @@
 <!-- src/components/NavBar.vue -->
 <template>
   <header class="navigation-bar">
-    <audio ref="audio" :src="musicFile" loop />
     <ContentPanel class="separator">
       <LogoGN />
       <nav class="nav-links" aria-label="Main navigation">
