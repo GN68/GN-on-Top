@@ -10,10 +10,17 @@ import manifest from './manifest.json'
 
 const JSDELIVR_ANIMATIONS_BASE =
   'https://cdn.jsdelivr.net/gh/GN68/GN-on-Top@master/cdn/animations/'
+const JSDELIVR_WALLPAPERS_BASE =
+  'https://cdn.jsdelivr.net/gh/GN68/GN-on-Top@master/cdn/wallpapers/'
 
 function resolveMediaUrl(url: string): string {
-  if (!import.meta.env.DEV && url.startsWith('/animations/')) {
-    return JSDELIVR_ANIMATIONS_BASE + url.slice('/animations/'.length)
+  if (!import.meta.env.DEV) {
+    if (url.startsWith('/animations/')) {
+      return JSDELIVR_ANIMATIONS_BASE + url.slice('/animations/'.length)
+    }
+    if (url.startsWith('/wallpapers/')) {
+      return JSDELIVR_WALLPAPERS_BASE + url.slice('/wallpapers/'.length)
+    }
   }
   return url
 }
@@ -22,6 +29,7 @@ function withResolvedMedia(items: unknown[]): ArchiveItem[] {
   return (items as ArchiveItem[]).map((item) => ({
     ...item,
     images: (item.images || []).map(resolveMediaUrl),
+    ...(item.links ? { links: item.links.map(resolveMediaUrl) } : {}),
   }))
 }
 
@@ -33,7 +41,7 @@ export interface ArchiveItem {
   description?: string[]
 }
 
-export type ArchiveGroup = 'avatars' | 'games' | 'tools' | 'hidden'
+export type ArchiveGroup = 'avatars' | 'games' | 'tools' | 'hidden' | 'wallpapers'
 
 export interface ArchiveCategory {
   id: string
@@ -95,10 +103,10 @@ export const archiveCategories: ArchiveCategory[] = [
   },
   {
     id: 'wallpapers',
-    group: 'hidden',
+    group: 'wallpapers',
     name: 'Wallpapers',
     description: 'Click them to view at full screen',
-    columns: 1,
+    columns: 2,
     items: withResolvedMedia(wallpapers)
   },
   {

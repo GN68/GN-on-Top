@@ -87,12 +87,11 @@ const MIME_TYPES: Record<string, string> = {
 }
 
 function localCdnPlugin(): Plugin {
-  const cdnAnimDir = path.resolve(__dirname, 'cdn/animations')
-  const serveAnim = (req: any, res: any, next: any) => {
+  const serveFromDir = (baseDir: string) => (req: any, res: any, next: any) => {
     const reqUrl = (req.url || '').split('?')[0]
     const filename = decodeURIComponent(reqUrl.replace(/^\/+/, ''))
-    const filePath = path.resolve(cdnAnimDir, filename)
-    if (!filePath.startsWith(cdnAnimDir + path.sep) || !fs.existsSync(filePath)) {
+    const filePath = path.resolve(baseDir, filename)
+    if (!filePath.startsWith(baseDir + path.sep) || !fs.existsSync(filePath)) {
       return next()
     }
     const ext = path.extname(filePath).toLowerCase()
@@ -103,7 +102,8 @@ function localCdnPlugin(): Plugin {
   return {
     name: 'vite-plugin-local-cdn',
     configureServer(server) {
-      server.middlewares.use('/animations', serveAnim)
+      server.middlewares.use('/animations', serveFromDir(path.resolve(__dirname, 'cdn/animations')))
+      server.middlewares.use('/wallpapers', serveFromDir(path.resolve(__dirname, 'cdn/wallpapers')))
     },
   }
 }

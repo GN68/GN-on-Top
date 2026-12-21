@@ -372,8 +372,8 @@ import {
 import { updateSeoMeta } from '@/utils/seo';
 import { triggerPageEnter } from '@/utils/pageEnterAnimation';
 
-type ArchiveTab = 'avatars' | 'libraries' | 'games' | 'tools';
-const VALID_TABS: ArchiveTab[] = ['avatars', 'libraries', 'games', 'tools'];
+type ArchiveTab = 'avatars' | 'libraries' | 'games' | 'tools' | 'wallpapers';
+const VALID_TABS: ArchiveTab[] = ['avatars', 'libraries', 'games', 'tools', 'wallpapers'];
 
 const categories = archiveCategories;
 
@@ -407,6 +407,11 @@ const toolsCount = computed(() =>
     .filter((c) => c.group === 'tools')
     .reduce((sum, c) => sum + c.items.length, 0)
 );
+const wallpapersCount = computed(() =>
+  categories
+    .filter((c) => c.group === 'wallpapers')
+    .reduce((sum, c) => sum + c.items.length, 0)
+);
 
 const categoryTabs = computed(() => [
   {
@@ -432,6 +437,12 @@ const categoryTabs = computed(() => [
     label: 'Tools',
     icon: 'material-symbols:build',
     count: toolsCount.value,
+  },
+  {
+    id: 'wallpapers' as ArchiveTab,
+    label: 'Wallpapers',
+    icon: 'material-symbols:image',
+    count: wallpapersCount.value,
   },
 ]);
 
@@ -534,8 +545,14 @@ function parseFromRoute() {
 
   const itemParam = (route.query.item || '') as string;
   if (itemParam) {
-    for (const cat of categories) {
-      const match = cat.items.find(i => (i.name || '').toLowerCase() === itemParam.toLowerCase());
+    const targetName = itemParam.toLowerCase();
+    const targetTab = tabFromUrl || activeTab.value;
+    const orderedCategories = [
+      ...categories.filter((c) => c.group === targetTab),
+      ...categories.filter((c) => c.group !== targetTab),
+    ];
+    for (const cat of orderedCategories) {
+      const match = cat.items.find(i => (i.name || '').toLowerCase() === targetName);
       if (match) {
         if (!tabFromUrl && cat.group !== 'hidden') {
           activeTab.value = cat.group;
@@ -713,6 +730,7 @@ watch(
       libraries: 'Figura Libraries',
       games: 'Games',
       tools: 'Web Tools',
+      wallpapers: 'Wallpapers',
     };
 
     updateSeoMeta({
@@ -1438,7 +1456,7 @@ const totalFilteredCount = computed(() => {
 /* Modrinth-inspired GNUI Category Tabs */
 .category-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.35rem;
   padding: 0.25rem;
   background: rgba(10, 13, 18, 0.85);

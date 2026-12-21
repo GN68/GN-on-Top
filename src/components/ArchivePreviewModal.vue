@@ -259,10 +259,17 @@ function getLinkInfo(url: string) {
   if (lower.includes('youtube.com') || lower.includes('youtu.be')) {
     return { label: 'Watch on YouTube', icon: 'simple-icons:youtube' }
   }
+  if (/\.(png|jpe?g|webp|gif)$/i.test(lower)) {
+    return { label: 'Full Resolution', icon: 'material-symbols:image-outline' }
+  }
   if (url.startsWith('/')) {
     return { label: 'Launch Web App', icon: 'material-symbols:rocket-launch' }
   }
   return { label: 'Open Link', icon: 'material-symbols:open-in-new' }
+}
+
+function isExternalAssetLink(url: string) {
+  return url.startsWith('http') || /\.(png|jpe?g|webp|gif)$/i.test(url)
 }
 
 function getTagColor(tag: string) {
@@ -420,18 +427,18 @@ function getTagColor(tag: string) {
             <!-- Links Row -->
             <div v-if="links.length > 0" class="details-links-row">
               <component
-                :is="link.startsWith('http') ? 'a' : SmartLink"
+                :is="isExternalAssetLink(link) ? 'a' : SmartLink"
                 v-for="link in links"
                 :key="link"
-                :href="link.startsWith('http') ? link : undefined"
-                :to="!link.startsWith('http') ? link : undefined"
-                :target="link.startsWith('http') ? '_blank' : undefined"
-                :rel="link.startsWith('http') ? 'noopener noreferrer' : undefined"
+                :href="isExternalAssetLink(link) ? link : undefined"
+                :to="!isExternalAssetLink(link) ? link : undefined"
+                :target="isExternalAssetLink(link) ? '_blank' : undefined"
+                :rel="isExternalAssetLink(link) ? 'noopener noreferrer' : undefined"
                 class="modal-action-btn"
               >
                 <Icon :icon="getLinkInfo(link).icon" width="16" />
                 <span>{{ getLinkInfo(link).label }}</span>
-                <Icon v-if="link.startsWith('http')" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
+                <Icon v-if="isExternalAssetLink(link)" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
               </component>
             </div>
             
@@ -494,18 +501,18 @@ function getTagColor(tag: string) {
 
               <div v-if="links.length > 0" class="details-links-row no-border">
                 <component
-                  :is="link.startsWith('http') ? 'a' : SmartLink"
+                  :is="isExternalAssetLink(link) ? 'a' : SmartLink"
                   v-for="link in links"
                   :key="link"
-                  :href="link.startsWith('http') ? link : undefined"
-                  :to="!link.startsWith('http') ? link : undefined"
-                  :target="link.startsWith('http') ? '_blank' : undefined"
-                  :rel="link.startsWith('http') ? 'noopener noreferrer' : undefined"
+                  :href="isExternalAssetLink(link) ? link : undefined"
+                  :to="!isExternalAssetLink(link) ? link : undefined"
+                  :target="isExternalAssetLink(link) ? '_blank' : undefined"
+                  :rel="isExternalAssetLink(link) ? 'noopener noreferrer' : undefined"
                   class="modal-action-btn"
                 >
                   <Icon :icon="getLinkInfo(link).icon" width="16" />
                   <span>{{ getLinkInfo(link).label }}</span>
-                  <Icon v-if="link.startsWith('http')" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
+                  <Icon v-if="isExternalAssetLink(link)" icon="material-symbols:arrow-outward" width="13" class="btn-arrow" />
                 </component>
               </div>
             </div>

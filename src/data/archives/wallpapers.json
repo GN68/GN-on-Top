@@ -1,46 +1,284 @@
 [
   {
+    "name": "Earth 2",
     "links": [
-      "https://file.garden/amzn9DRaFl15oZ6U/gn-itch-io-paint-favor-2560x1080.png"
+      "/wallpapers/gnanimates-earth-2.png"
     ],
     "images": [
-      "https://file.garden/amzn9DRaFl15oZ6U/gn-itch-io-paint-favor-2560x1080.png"
+      "/wallpapers/previews/gnanimates-earth-2.webp"
     ],
     "tags": [
-      "Wallpaper"
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2026",
+      "> [!NOTE]",
+      "> I BARELY had enough VRAM to render two 16k resolution earths, let alone render the atmosphere realistically, this took 30 minutes to render."
     ]
   },
   {
+    "name": "Codescreen 2",
     "links": [
-      "https://file.garden/amzn9DRaFl15oZ6U/blackhole.png"
+      "/wallpapers/gnanimates-codescreen-2.png"
     ],
     "images": [
-      "https://file.garden/amzn9DRaFl15oZ6U/blackhole.png"
+      "/wallpapers/previews/gnanimates-codescreen-2.webp"
     ],
     "tags": [
-      "Wallpaper"
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2026",
+      "",
+      "A screenshot of my VSCode setup of my golden child library GNUI! though it dosent actually look like this, I intentionally placed so many tabs so it looks cool"
     ]
   },
   {
+    "name": "Blender Me",
     "links": [
-      "https://file.garden/amzn9DRaFl15oZ6U/reforged.jpg"
+      "/wallpapers/gnanimates-blender-me.png"
     ],
     "images": [
-      "https://file.garden/amzn9DRaFl15oZ6U/reforged.jpg"
+      "/wallpapers/previews/gnanimates-blender-me.webp"
     ],
     "tags": [
-      "Wallpaper"
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2026",
+      "",
+      "My first low poly model that looks great! and somehow fits under 60kb, this is my first OC! his name is **GN**,"
     ]
   },
   {
+    "name": "Paint Favor",
     "links": [
-      "https://file.garden/amzn9DRaFl15oZ6U/blenderme.png"
+      "/wallpapers/gnanimates-paint-favor.png"
     ],
     "images": [
-      "https://file.garden/amzn9DRaFl15oZ6U/blenderme.png"
+      "/wallpapers/previews/gnanimates-paint-favor.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2026"
+    ]
+  },
+  {
+    "name": "Reforged Server",
+    "links": [
+      "/wallpapers/gnanimates-reforged-server.jpg"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-reforged-server.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Minecraft"
+    ],
+    "description": [
+      "2026",
+      "",
+      "this is a screenshot of a spot in the conquest reforged minecraft server, using Bliss Shaders, my favorite shaders for Minecraft!"
+    ]
+  },
+  {
+    "name": "Blackhole Minecraft",
+    "links": [
+      "/wallpapers/gnanimates-blackhole-minecraft.png"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-blackhole-minecraft.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Minecraft"
+    ],
+    "description": [
+      "2026"
+    ]
+  },
+  {
+    "name": "Forest",
+    "links": [
+      "/wallpapers/gnanimates-forest.png"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-forest.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Minecraft"
+    ],
+    "description": [
+      "2025"
+    ]
+  },
+  {
+    "name": "Lillypad",
+    "links": [
+      "/wallpapers/gnanimates-lillypad.jpg"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-lillypad.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2024",
+      "",
+      "this is random wallpaper I made for My Mom! its meant to give off an Instagram feel, so it feels like home"
+    ]
+  },
+  {
+    "name": "Codescreen",
+    "links": [
+      "/wallpapers/gnanimates-codescreen.jpg"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-codescreen.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2024",
+      "",
+      "A blender render of a closeup on a screen! the code you see is a very early version of GNUI!"
+    ]
+  },
+  {
+    "name": "Blackhole",
+    "links": [
+      "/wallpapers/gnanimates-blackhole.jpg"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-blackhole.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2023",
+      "",
+      "ill admit, I dint make this by brains and farts, I followed this tutorial here:  ",
+      "https://www.youtube.com/watch?v=XWv1Ajc3tfU",
+      "",
+      "it looks awesome, took forever to render!"
+    ]
+  },
+  {
+    "name": "Coffee Table",
+    "links": [
+      "/wallpapers/gnanimates-coffee-table.jpg"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-coffee-table.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2023",
+      "",
+      "I literally have no idea why I made this, all I can say is the spilling tea is metaballsss"
+    ]
+  },
+  {
+    "name": "Earth",
+    "links": [
+      "/wallpapers/gnanimates-earth.png"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-earth.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2023",
+      "",
+      "recreation of earth! the atmosphere uses a really hacky method to make it look fuzzy, somehow nobody in the blender earth recreation society has figured out how to do distance based atmosphere density falloff!! But my latest Earth 2 wallpaper surely does! and both use completely unique assets, mostly stolen from NASA's gallery"
+    ]
+  },
+  {
+    "name": "Sword",
+    "links": [
+      "/wallpapers/gnanimates-sword.png"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-sword.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2023",
+      "",
+      "A really really primitive render of my first sword model, I got a newer sword, and it looks way cooler, I dont have a render of it tho.. YET"
+    ]
+  },
+  {
+    "name": "Threee Cubes",
+    "links": [
+      "/wallpapers/gnanimates-threee-cubes.png"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-threee-cubes.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Blender"
+    ],
+    "description": [
+      "2022"
+    ]
+  },
+  {
+    "name": "Bliss Hill",
+    "links": [
+      "/wallpapers/gnanimates-bliss-hill.png"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-bliss-hill.webp"
+    ],
+    "tags": [
+      "Wallpaper",
+      "Minecraft"
+    ],
+    "description": [
+      "2022",
+      "",
+      "A screenshot of my house in an SMP using SEUS PTGI HHR 2 GFME Shader, yes its really called that"
+    ]
+  },
+  {
+    "name": "Shack Interior",
+    "links": [
+      "/wallpapers/gnanimates-shack-interior.png"
+    ],
+    "images": [
+      "/wallpapers/previews/gnanimates-shack-interior.webp"
     ],
     "tags": [
       "Wallpaper"
+    ],
+    "description": [
+      "2022",
+      "",
+      "I have no memory of where this was built, all I know is this is screenshotted with SEUS PTGI HRR 2, with a Hardtop resource pack"
     ]
   }
 ]

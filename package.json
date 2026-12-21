@@ -12,6 +12,7 @@
     "scan:animations": "node scripts/scan-animations.js",
     "convert:animations": "node scripts/convert-animations.js",
     "sync:animations": "npm run convert:animations && npm run scan:animations",
+    "sync:wallpapers": "node scripts/sync-wallpapers.js",
     "lint:oxlint": "oxlint . --fix -D correctness --ignore-path .gitignore",
     "lint:eslint": "eslint . --fix",
     "lint": "run-s lint:*"
