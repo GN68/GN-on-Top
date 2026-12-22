@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import ContentPanel from '@/components/ContentPanel.vue'
-import ButtonSecondary from '@/components/buttons/ButtonSecondary.vue'
 import SmartLink from '@/components/utils/SmartLink.vue'
 import SupportersWordCloud from '@/components/SupportersWordCloud.vue'
 import { Icon } from '@iconify/vue'
 import { ref } from 'vue'
 
-interface ToolItem {
+interface CardItem {
   num: string
   name: string
   role: string
@@ -15,7 +14,7 @@ interface ToolItem {
   icon: string
 }
 
-const weapons: ToolItem[] = [
+const weapons: CardItem[] = [
   {
     num: '01',
     name: 'Blender 3D',
@@ -85,6 +84,76 @@ const weapons: ToolItem[] = [
   },
 ]
 
+const shops: CardItem[] = [
+  {
+    num: '01',
+    name: 'Ko-fi',
+    role: 'GN_',
+    desc: 'Figura Avatars [+3 new]',
+    url: 'https://ko-fi.com/gn_',
+    icon: 'simple-icons:kofi',
+  },
+  {
+    num: '02',
+    name: 'Itch.io',
+    role: 'gnui.itch.io',
+    desc: 'My Games [+1 new]',
+    url: 'https://gnui.itch.io',
+    icon: 'simple-icons:itchdotio',
+  },
+  {
+    num: '03',
+    name: 'Modrinth',
+    role: 'GN',
+    desc: 'My MC Resource Packs',
+    url: 'https://modrinth.com/user/GN',
+    icon: 'simple-icons:modrinth',
+  },
+  {
+    num: '04',
+    name: 'Youtube',
+    role: 'GNanimates',
+    desc: 'My Animations',
+    url: 'https://www.youtube.com/@GN68s',
+    icon: 'simple-icons:youtube',
+  },
+]
+
+const socials: CardItem[] = [
+  {
+    num: '01',
+    name: 'Bluesky',
+    role: 'gnon.top',
+    desc: 'Rarely used',
+    url: 'https://bsky.app/profile/gnon.top',
+    icon: 'simple-icons:bluesky',
+  },
+  {
+    num: '02',
+    name: 'Discord',
+    role: '@GN68s',
+    desc: 'My Discord',
+    url: 'https://discord.com/',
+    icon: 'simple-icons:discord',
+  },
+  {
+    num: '03',
+    name: 'Email',
+    role: 'gn@gnon.top',
+    desc: 'My Work Email',
+    url: 'mailto:mail@gnon.top',
+    icon: 'simple-icons:gmail',
+  },
+  {
+    num: '04',
+    name: 'Github',
+    role: 'GN68',
+    desc: 'My Repositories',
+    url: 'https://github.com/GN68',
+    icon: 'simple-icons:github',
+  },
+]
+
 const isOpen = ref(false)
 </script>
 
@@ -134,7 +203,7 @@ const isOpen = ref(false)
           work comes from hours of blood, sweat, and washing machines.
         </p>
       </div>
-      <SmartLink to="/archives" class="gn-btn">
+      <SmartLink to="/archives" class="gn-btn about-action-btn">
         <span class="btn-title-row">
           <span>VIEW ARCHIVE</span>
           <Icon icon="material-symbols:arrow-forward" width="14" />
@@ -165,7 +234,7 @@ const isOpen = ref(false)
 
       <div class="tools-grid">
         <a v-for="tool in weapons" :key="tool.num" :href="tool.url" target="_blank" rel="noopener noreferrer"
-          class="gn-card">
+          class="gn-card about-card">
           <div class="gn-card-left">
             <div class="gn-card-icon">
               <Icon :icon="tool.icon" width="22" />
@@ -202,14 +271,31 @@ const isOpen = ref(false)
             <h3 class="col-title">SHOPS</h3>
           </div>
           <div class="buttons-stack">
-            <ButtonSecondary class="linkBtns" icon="simple-icons:kofi"
-              title="Ko-fi    | Figura Avatars, as GN_ [+3 new]" to="https://ko-fi.com/gn_" />
-            <ButtonSecondary class="linkBtns" icon="simple-icons:itchdotio"
-              title="Itch.io  | My Games, as gnui.itch.io [+1 new]" to="https://gnui.itch.io" />
-            <ButtonSecondary class="linkBtns" icon="simple-icons:modrinth" title="Modrinth | My MC Resource Packs, GN"
-              to="https://modrinth.com/user/GN" />
-            <ButtonSecondary class="linkBtns" icon="simple-icons:sketchfab" title="Fab      | My Models [Empty]"
-              to="https://modrinth.com/user/GN" />
+            <a
+              v-for="item in shops"
+              :key="item.name"
+              :href="item.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gn-card about-card"
+            >
+              <div class="gn-card-left">
+                <div class="gn-card-icon">
+                  <Icon :icon="item.icon" width="22" />
+                </div>
+                <div class="gn-card-content">
+                  <div class="gn-card-title-row">
+                    <span class="gn-card-title">{{ item.name }}</span>
+                    <span class="gn-card-role">{{ item.role }}</span>
+                  </div>
+                  <p class="gn-card-desc">{{ item.desc }}</p>
+                </div>
+              </div>
+              <div class="gn-card-right">
+                <span class="gn-card-num">{{ item.num }}</span>
+                <Icon icon="material-symbols:arrow-outward" width="14" class="gn-card-arrow" />
+              </div>
+            </a>
           </div>
         </div>
 
@@ -220,16 +306,31 @@ const isOpen = ref(false)
             <h3 class="col-title">SOCIALS</h3>
           </div>
           <div class="buttons-stack">
-            <ButtonSecondary class="linkBtns" icon="simple-icons:bluesky" title="Bluesky  | Rarely used, as gnon.top"
-              to="https://bsky.app/profile/gnon.top" />
-            <ButtonSecondary class="linkBtns" icon="simple-icons:discord" title="Discord  | My Discord, as @GN68s"
-              to="https://discord.com/" />
-            <ButtonSecondary class="linkBtns" icon="simple-icons:gmail" title="Email    | My Work Email, as gn@gnon.top"
-              to="mailto:mail@gnon.top" />
-            <ButtonSecondary class="linkBtns" icon="simple-icons:github" title="Github   | My Repositories, as GN68"
-              to="https://github.com/GN68" />
-            <ButtonSecondary class="linkBtns" icon="simple-icons:youtube"
-              title="Youtube  | My Animations, as GNanimates" to="https://www.youtube.com/@GN68s" />
+            <a
+              v-for="item in socials"
+              :key="item.name"
+              :href="item.url"
+              :target="item.url.startsWith('mailto:') ? undefined : '_blank'"
+              :rel="item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
+              class="gn-card about-card"
+            >
+              <div class="gn-card-left">
+                <div class="gn-card-icon">
+                  <Icon :icon="item.icon" width="22" />
+                </div>
+                <div class="gn-card-content">
+                  <div class="gn-card-title-row">
+                    <span class="gn-card-title">{{ item.name }}</span>
+                    <span class="gn-card-role">{{ item.role }}</span>
+                  </div>
+                  <p class="gn-card-desc">{{ item.desc }}</p>
+                </div>
+              </div>
+              <div class="gn-card-right">
+                <span class="gn-card-num">{{ item.num }}</span>
+                <Icon icon="material-symbols:arrow-outward" width="14" class="gn-card-arrow" />
+              </div>
+            </a>
           </div>
         </div>
       </div>
@@ -241,7 +342,10 @@ const isOpen = ref(false)
           <span class="gn-head-num">04</span>
           <h2 class="gn-head-title">MY SUPPORTERS</h2>
         </div>
-        <a class="support-link" href="https://ko-fi.com/gn_" >Support me! on Ko-fi</a>
+        <a class="support-link" href="https://ko-fi.com/gn_" target="_blank" rel="noopener noreferrer">
+          <Icon icon="simple-icons:kofi" width="15" />
+          <span>Support me! on Ko-fi</span>
+        </a>
         
         <span class="gn-head-badge">&lt;3</span>
       </div>
@@ -295,11 +399,99 @@ const isOpen = ref(false)
 }
 
 .support-link {
-  display: flex;
+  display: inline-flex;
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  width: 15rem;
+  gap: 0.45rem;
+  height: 2.25rem;
+  padding: 0 0.9rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: all 0.12s ease;
+}
+
+.support-link:hover {
+  opacity: 1;
+  animation: buttonPress 0.2s;
+  border-color: var(--border-focus);
+  color: var(--text-accent);
+  background: rgba(153, 230, 95, 0.08);
+}
+
+/* Unified About Buttons & Cards (gn-card structure + tag-dropdown-btn hover) */
+.gn-btn.about-action-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  transition: all 0.12s ease;
+}
+
+.gn-btn.about-action-btn:hover {
+  opacity: 1;
+  animation: buttonPress 0.2s;
+  border-color: var(--border-focus);
+  color: var(--text-accent);
+  background: rgba(153, 230, 95, 0.08);
+}
+
+.gn-btn.about-action-btn:hover .btn-subtag {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.gn-card.about-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  transition: all 0.12s ease;
+}
+
+.gn-card.about-card::before {
+  display: none;
+}
+
+.gn-card.about-card:hover {
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+  animation: buttonPress 0.2s;
+  border-color: var(--border-focus);
+  color: var(--text-accent);
+  background: rgba(153, 230, 95, 0.08);
+}
+
+.gn-card.about-card .gn-card-title {
+  transition: color 0.12s ease;
+}
+
+.gn-card.about-card:hover .gn-card-title {
+  color: inherit;
+}
+
+.gn-card.about-card:hover .gn-card-icon {
+  color: inherit;
+  border-color: var(--border-focus);
+  background: rgba(153, 230, 95, 0.1);
+}
+
+.gn-card.about-card:hover .gn-card-arrow {
+  color: inherit;
+  transform: translate(2px, -2px);
+}
+
+.gn-card.about-card:hover .gn-card-num {
+  color: inherit;
+  opacity: 0.75;
 }
 
 /* Highlights */
@@ -469,7 +661,7 @@ const isOpen = ref(false)
 .buttons-stack {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.85rem;
 }
 
 /* Education Card */
