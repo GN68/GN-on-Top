@@ -154,6 +154,65 @@ const socials: CardItem[] = [
   },
 ]
 
+const openSourceProjects: CardItem[] = [
+  {
+    num: '01',
+    name: 'Vue.js',
+    role: 'FRAMEWORK',
+    desc: 'Reactive UI framework & client routing',
+    url: 'https://vuejs.org/',
+    icon: 'simple-icons:vuedotjs',
+  },
+  {
+    num: '02',
+    name: 'Vite',
+    role: 'BUILD TOOL',
+    desc: 'Blazing-fast dev server and bundler',
+    url: 'https://vite.dev/',
+    icon: 'simple-icons:vite',
+  },
+  {
+    num: '03',
+    name: 'Iconify',
+    role: 'ICONS',
+    desc: 'Unified icon framework across the site',
+    url: 'https://iconify.design/',
+    icon: 'simple-icons:iconify',
+  },
+  {
+    num: '04',
+    name: 'Three.js',
+    role: '3D & WEBGL',
+    desc: '3D WebGL backgrounds with TresJS',
+    url: 'https://threejs.org/',
+    icon: 'simple-icons:threedotjs',
+  },
+  {
+    num: '06',
+    name: 'Unified',
+    role: 'MARKDOWN',
+    desc: 'Remark & Rehype docs rendering engine',
+    url: 'https://unifiedjs.com/',
+    icon: 'simple-icons:markdown',
+  },
+  {
+    num: '07',
+    name: 'ESLint & Oxlint',
+    role: 'LINTING',
+    desc: 'Catching bugs before they hit prod',
+    url: 'https://eslint.org/',
+    icon: 'simple-icons:eslint',
+  },
+  {
+    num: '08',
+    name: 'Google Fonts',
+    role: 'TYPOGRAPHY',
+    desc: 'Space Mono, JetBrains Mono & Inter',
+    url: 'https://fonts.google.com/',
+    icon: 'simple-icons:googlefonts',
+  },
+]
+
 const isOpen = ref(false)
 </script>
 
@@ -194,7 +253,7 @@ const isOpen = ref(false)
     
     <div class="gn-callout">
       <div class="gn-callout-icon">
-        <Icon icon="simple-icons:sketchfab" width="24" />
+        <Icon icon="boxicons:triangle" width="64" />
       </div>
       <div class="gn-callout-info">
         <div class="gn-callout-tag">SHOWCASE ARCHIVE</div>
@@ -215,7 +274,7 @@ const isOpen = ref(false)
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">02</span>
+          <span class="gn-head-num"><Icon icon="boxicons:light-bulb-alt-2" width="32" /></span>
           <h2 class="gn-head-title">INTERESTS N' HOBBIES</h2>
         </div>
       </div>
@@ -258,7 +317,7 @@ const isOpen = ref(false)
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">03</span>
+          <span class="gn-head-num"><Icon icon="at-icons:anvil" width="32" /></span>
           <h2 class="gn-head-title">NETWORKS & REPOSITORIES</h2>
         </div>
         <span class="gn-head-badge">CHANNELS</span>
@@ -339,7 +398,7 @@ const isOpen = ref(false)
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">04</span>
+          <span class="gn-head-num"><Icon icon="simple-icons:kofi" width="32" /></span>
           <h2 class="gn-head-title">MY SUPPORTERS</h2>
         </div>
         <a class="support-link" href="https://ko-fi.com/gn_" target="_blank" rel="noopener noreferrer">
@@ -353,11 +412,32 @@ const isOpen = ref(false)
       <SupportersWordCloud />
 
     </section>
+    
+    <section class="gn-section-box">
+      <div class="gn-section-head">
+        <div class="gn-head-left">
+          <span class="gn-head-num">
+            <Icon icon="uix:friend-request-game" width="32" />
+          </span>
+          <h2 class="gn-head-title">Friends</h2>
+        </div>
+        <span class="gn-head-badge">BAZINGA</span>
+      </div>
+      <p>Check out the websites of my friends, more people should have their own personal websites</p>
+      <div class="cards">
+        <a class="card" href="https://solstice.gay" target="_blank" rel="noopener noreferrer"><img src="/friends/solstice.gay.png" /></a>
+        <a class="card" href="https://beangal.dev/" target="_blank" rel="noopener noreferrer"><img src="/friends/beangal.dev.png" /></a>
+        <a class="card" href="https://applejuiceyy.github.io/" target="_blank" rel="noopener noreferrer">Applejuice</a>
+        <a class="card" href="https://4p5.nz/" target="_blank" rel="noopener noreferrer">4P5</a>
+        <a class="card" href="https://notamoderator.codeberg.page/" target="_blank" rel="noopener noreferrer">NotAMod</a>
+      
+      </div>
+    </section>
 
     <section class="gn-section-box">
       <div class="gn-section-head">
         <div class="gn-head-left">
-          <span class="gn-head-num">05</span>
+          <span class="gn-head-num"><Icon icon="material-symbols:school" width="32" /></span>
           <h2 class="gn-head-title">EDUCATION</h2>
         </div>
         <span class="gn-head-badge">ACADEMICS</span>
@@ -377,7 +457,49 @@ const isOpen = ref(false)
       </div>
     </section>
 
+    <section class="gn-section-box">
+      <div class="gn-section-head">
+        <div class="gn-head-left">
+          <span class="gn-head-num"><Icon icon="material-symbols:terminal" width="32" /></span>
+          <h2 class="gn-head-title">OPEN SOURCE</h2>
+        </div>
+        <span class="gn-head-badge">BUILT_WITH</span>
+      </div>
 
+      <div class="arsenal-intro">
+        <p class="intro-main">
+          Hella massive thankyou to the open-source projects and their respective maintainers for making my abomination website possible!
+        </p>
+      </div>
+
+      <div class="tools-grid oss-grid">
+        <a
+          v-for="project in openSourceProjects"
+          :key="project.num"
+          :href="project.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gn-card about-card"
+        >
+          <div class="gn-card-left">
+            <div class="gn-card-icon">
+              <Icon :icon="project.icon" width="22" />
+            </div>
+            <div class="gn-card-content">
+              <div class="gn-card-title-row">
+                <span class="gn-card-title">{{ project.name }}</span>
+                <span class="gn-card-role">{{ project.role }}</span>
+              </div>
+              <p class="gn-card-desc">{{ project.desc }}</p>
+            </div>
+          </div>
+          <div class="gn-card-right">
+            <span class="gn-card-num">{{ project.num }}</span>
+            <Icon icon="material-symbols:arrow-outward" width="14" class="gn-card-arrow" />
+          </div>
+        </a>
+      </div>
+    </section>
 
     <div class="secret-spacer">
       <a href="vent/" class="ven">...</a>
@@ -386,6 +508,21 @@ const isOpen = ref(false)
 </template>
 
 <style scoped>
+.cards {
+  display: flex;
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  box-sizing:border-box;
+  border: 1px solid rgba(100, 209, 58, 0.144);
+  width: 88px; 
+  height: 31px;
+  justify-content: center;
+  align-items: center;
+}
+
 .about-page {
   padding-top: 1.5rem;
   padding-bottom: 2rem;
@@ -560,7 +697,7 @@ const isOpen = ref(false)
 }
 
 .gn-hero-labels {
-  font-size: 3.2rem;
+  font-size: 4rem;
   margin: 0;
   border-bottom: none;
 }
@@ -616,6 +753,10 @@ const isOpen = ref(false)
   grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
   margin-bottom: 1.25rem;
+}
+
+.oss-grid {
+  margin-bottom: 0;
 }
 
 /* Shops & Socials Grid */

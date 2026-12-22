@@ -285,6 +285,7 @@ textarea {
   font-family: var(--font-mono);
   font-size: 1.2rem;
   font-weight: 900;
+  transform: translateY(5px);
   color: var(--text-accent);
   letter-spacing: 0.05em;
 }
