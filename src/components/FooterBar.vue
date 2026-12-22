@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { Icon } from '@iconify/vue'
 import ContentPanel from './ContentPanel.vue'
 import LogoGN from './LogoGN.vue'
 import SmartLink from './utils/SmartLink.vue'
@@ -18,9 +17,8 @@ import SmartLink from './utils/SmartLink.vue'
           <span class="link-sep" aria-hidden="true">/</span>
           <SmartLink to="/tos" class="footer-link">Commission Terms &amp; Refund Policy</SmartLink>
           <span class="link-sep" aria-hidden="true">/</span>
-          <SmartLink to="https://github.com/GN68/GN-on-Top" class="footer-link">
-            <span>View Source</span>
-            <Icon icon="material-symbols:arrow-outward" width="13" class="ext-icon" />
+          <SmartLink to="https://ko-fi.com/gn_/shop" class="footer-link">
+            <span>Support me!</span>
           </SmartLink>
         </nav>
       </div>

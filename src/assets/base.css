@@ -74,6 +74,13 @@ body {
   padding: 0;
 }
 
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 ::selection {
   background-color: var(--text-accent);
   color: #000000;

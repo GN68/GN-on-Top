@@ -30,6 +30,9 @@ function onPageEnter(el: Element) {
 </template>
 
 <style scoped>
+main.background {
+  flex: 1 0 auto;
+}
 
 .fade-enter-active,
 .fade-leave-active {
